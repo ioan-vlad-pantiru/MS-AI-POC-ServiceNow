@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_client_script">
+    <sys_ux_client_script action="INSERT_OR_UPDATE">
+        <controller_preset/>
+        <includes>c59b03fa777121103da5e297cd5a99ac</includes>
+        <macroponent display_value="Notify Conference Dialog SNC">a1c4ef5e2bb172505bfbf6ccce91bf11</macroponent>
+        <name>Pre populate participants</name>
+        <preset/>
+        <required_translations>[]</required_translations>
+        <script><![CDATA[/**
+ * @param {params} params
+ * @param {api} params.api
+ * @param {any} params.event
+ * @param {any} params.imports
+ * @param {ApiHelpers} params.helpers
+ */
+function handler({
+    api,
+    event,
+    helpers,
+    imports
+}) {
+    const participantsData = api.data.notify_fetch_participants.output;
+    const notifyConfUtils = imports["sn_uib_notify.NotifyConferenceUxfClientUtil"]();
+    let filteredRecommendations = api.state.recommendations;
+
+    let filteredParticipants = participantsData;
+    const selectedParticipants = [...api.state.selectedParticipantsAndGroups];
+
+    let participants = [];
+
+    for (let index in filteredParticipants) {
+        if (notifyConfUtils.isValidParticipant(filteredParticipants[index], api)) {
+            if (notifyConfUtils.inSelectedParticipantsAndGroups(filteredParticipants[index].id, api)) {
+                continue;
+            }
+            const inRecommended = notifyConfUtils.inRecommendation(filteredParticipants[index].id, api);
+            if (inRecommended) {
+                participants.push(notifyConfUtils.convertPillToMutilAhead(inRecommended));
+                filteredRecommendations = notifyConfUtils.removeFromRecommendation(inRecommended, filteredRecommendations, api);
+                continue;
+            }
+            let user = notifyConfUtils.buildParticipantObjectForMutilAhead(filteredParticipants[index], "user");
+            participants.push(user);
+        } else {
+            //Do not show error message, gracefully continue
+            continue;
+        }
+    }
+    api.setState("recommendations", [...filteredRecommendations]);
+    const resultantSelectedParticipants = [...api.state.selectedParticipantsAndGroups, ...participants];
+    api.setState("selectedParticipantsAndGroups", resultantSelectedParticipants);
+    if (api.context.props.type == notifyConfUtils.ALLOWED_PAGE_TYPES.sendSms){
+        api.setState("disableStart", resultantSelectedParticipants.length === 0 || (api.state.message.length ==0));
+    }
+    else {
+        api.setState("disableStart", resultantSelectedParticipants.length === 0);
+    }
+    api.setState("showLoader", false);
+}]]></script>
+        <script_api_version>2.0.0</script_api_version>
+        <sys_class_name>sys_ux_client_script</sys_class_name>
+        <sys_created_by>system</sys_created_by>
+        <sys_created_on>2025-12-16 09:16:53</sys_created_on>
+        <sys_id>35c4ef5e2bb172505bfbf6ccce91bf5a</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Pre populate participants</sys_name>
+        <sys_package display_value="MS AI PoC" source="x_mukl_ms_ai_poc">44f512472b28ba105bfbf6ccce91bf21</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="MS AI PoC">44f512472b28ba105bfbf6ccce91bf21</sys_scope>
+        <sys_update_name>sys_ux_client_script_35c4ef5e2bb172505bfbf6ccce91bf5a</sys_update_name>
+        <sys_updated_by>system</sys_updated_by>
+        <sys_updated_on>2025-12-16 09:16:53</sys_updated_on>
+        <target>macroponent</target>
+        <type>default</type>
+    </sys_ux_client_script>
+</record_update>

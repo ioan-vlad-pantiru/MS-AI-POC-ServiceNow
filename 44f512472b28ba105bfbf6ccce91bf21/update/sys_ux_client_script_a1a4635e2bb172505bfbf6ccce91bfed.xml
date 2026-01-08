@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_client_script">
+    <sys_ux_client_script action="INSERT_OR_UPDATE">
+        <controller_preset/>
+        <includes/>
+        <macroponent display_value="Record information - Walk-up interaction SNC">99a4635e2bb172505bfbf6ccce91bfe9</macroponent>
+        <name>Aggregate New Card Info</name>
+        <preset/>
+        <required_translations>[]</required_translations>
+        <script><![CDATA[/**
+ * @param {params} params
+ * @param {api} params.api
+ * @param {any} params.event
+ * @param {any} params.imports
+ * @param {ApiHelpers} params.helpers
+ */
+function handler({
+    api,
+    event,
+    helpers,
+    imports
+}) {
+    var content = [];
+    const {
+        NowDateTime
+    } = imports['sn_uxf.core_libraries']();
+    var timezone = api.data.record_information_walkup_interaction.output?.openedForInfo?.time_zone;
+
+
+    var timeFormat = api.context.session.user.timeFormat;
+    var response = '';
+
+    if (api.data.record_information_walkup_interaction.output?.openedForInfo?.city) {
+        response = api.data.record_information_walkup_interaction.output?.openedForInfo?.city;
+    }
+    if (timezone) {
+        if (response)
+            response += ' · ';
+        response += NowDateTime().tz(timezone).format(timeFormat) + ' ' + timezone;
+        content.push(response);
+    }
+
+    var subHeadingList = [];
+    
+    const title = api.data.record_information_walkup_interaction.output?.openedForInfo?.title;
+    const department = api.data.record_information_walkup_interaction.output?.openedForInfo?.department;
+
+    if (title) {
+        subHeadingList.push(title);
+    }
+
+    if (department) {
+        subHeadingList.push(department);
+    }
+    
+
+    api.setState("newContactField", [{
+            'label': subHeadingList.join(' · ')
+        },
+        {
+            "label": content.join(' · ')
+        }
+    ]);
+}]]></script>
+        <script_api_version>2.0.0</script_api_version>
+        <sys_class_name>sys_ux_client_script</sys_class_name>
+        <sys_created_by>system</sys_created_by>
+        <sys_created_on>2025-12-16 09:16:19</sys_created_on>
+        <sys_id>a1a4635e2bb172505bfbf6ccce91bfed</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Aggregate New Card Info</sys_name>
+        <sys_package display_value="MS AI PoC" source="x_mukl_ms_ai_poc">44f512472b28ba105bfbf6ccce91bf21</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="MS AI PoC">44f512472b28ba105bfbf6ccce91bf21</sys_scope>
+        <sys_update_name>sys_ux_client_script_a1a4635e2bb172505bfbf6ccce91bfed</sys_update_name>
+        <sys_updated_by>system</sys_updated_by>
+        <sys_updated_on>2025-12-16 09:16:19</sys_updated_on>
+        <target>macroponent</target>
+        <type>default</type>
+    </sys_ux_client_script>
+</record_update>

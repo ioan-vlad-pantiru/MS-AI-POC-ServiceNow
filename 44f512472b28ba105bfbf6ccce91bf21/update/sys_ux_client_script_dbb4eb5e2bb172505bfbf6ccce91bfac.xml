@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_client_script">
+    <sys_ux_client_script action="INSERT_OR_UPDATE">
+        <controller_preset/>
+        <includes>c59b03fa777121103da5e297cd5a99ac</includes>
+        <macroponent display_value="Conference calls SNC">83b4eb5e2bb172505bfbf6ccce91bf1b</macroponent>
+        <name>Add new conference call</name>
+        <preset/>
+        <required_translations>[
+    {
+        "message": "Active ({0})"
+    }
+]</required_translations>
+        <script><![CDATA[/**
+ * @param {params} params
+ * @param {api} params.api
+ * @param {any} params.event
+ * @param {any} params.imports
+ * @param {ApiHelpers} params.helpers
+ */
+async function handler({
+    api,
+    event,
+    helpers,
+    imports
+}) {
+    const notifyConfUtils = imports["sn_uib_notify.NotifyConferenceUxfClientUtil"]();
+    const newCallData = api.data.fetch_conference_call_details.output;
+    const allCalls = api.data.fetch_conference_calls.output;
+    if (!newCallData || !allCalls)
+        return;
+    const ACTIVE_CALL_INDEX = allCalls.conferenceCallTypeIndex.ACTIVE;
+    const newConfCall = newCallData.call;
+    const loggedInUserActiveParticipantSessionsPerCallNew = newCallData.loggedInUserActiveParticipantSessionsPerCall;
+    const conferenceCalls = api.state.conferenceCalls;
+    const loggedInUserActiveParticipantSessionsPerCall = api.state.loggedInUserActiveParticipantSessionsPerCall;
+    if (newConfCall) {
+        conferenceCalls[ACTIVE_CALL_INDEX].callRecords.splice(0, 0, newConfCall);
+        conferenceCalls[ACTIVE_CALL_INDEX].callStatus = await helpers.translate("Active ({0})", conferenceCalls[ACTIVE_CALL_INDEX].callRecords.length);
+    }
+    if (loggedInUserActiveParticipantSessionsPerCallNew)
+        loggedInUserActiveParticipantSessionsPerCall[newConfCall.callID] = loggedInUserActiveParticipantSessionsPerCallNew[newConfCall.callID];
+
+    api.setState("conferenceCalls", [...conferenceCalls]);
+    api.setState("loggedInUserActiveParticipantSessionsPerCall", loggedInUserActiveParticipantSessionsPerCall);
+
+    if (api.state.isSearchingAndFiltering === true)
+        await notifyConfUtils.searchAndFilterCallCards(api.state.searchQuery, api.state.filterQuery, api, helpers);
+}]]></script>
+        <script_api_version>2.0.0</script_api_version>
+        <sys_class_name>sys_ux_client_script</sys_class_name>
+        <sys_created_by>system</sys_created_by>
+        <sys_created_on>2025-12-16 09:16:43</sys_created_on>
+        <sys_id>dbb4eb5e2bb172505bfbf6ccce91bfac</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Add new conference call</sys_name>
+        <sys_package display_value="MS AI PoC" source="x_mukl_ms_ai_poc">44f512472b28ba105bfbf6ccce91bf21</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="MS AI PoC">44f512472b28ba105bfbf6ccce91bf21</sys_scope>
+        <sys_update_name>sys_ux_client_script_dbb4eb5e2bb172505bfbf6ccce91bfac</sys_update_name>
+        <sys_updated_by>system</sys_updated_by>
+        <sys_updated_on>2025-12-16 09:16:43</sys_updated_on>
+        <target>macroponent</target>
+        <type>default</type>
+    </sys_ux_client_script>
+</record_update>

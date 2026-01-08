@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_client_script">
+    <sys_ux_client_script action="INSERT_OR_UPDATE">
+        <controller_preset/>
+        <includes/>
+        <macroponent display_value="On-Call Recommended SNC">ceb42b5e2bb172505bfbf6ccce91bf9c</macroponent>
+        <name>Update recommended group</name>
+        <preset/>
+        <required_translations>[]</required_translations>
+        <script><![CDATA[/**
+ * @param {params} params
+ * @param {api} params.api
+ * @param {any} params.event
+ * @param {any} params.imports
+ * @param {ApiHelpers} params.helpers
+ */
+function handler({
+    api,
+    event,
+    helpers,
+    imports
+}) {
+    if (api.data.get_recommended_groups) {
+        let recommendedGroups = [];
+        if (api.data.get_recommended_groups.output.result)
+            recommendedGroups = Object.keys(api.data.get_recommended_groups.output.result);
+        api.setState('onCallDateTime', '');
+        api.setState('recommendedGroups', recommendedGroups.join(','));
+    }
+}]]></script>
+        <script_api_version>2.0.0</script_api_version>
+        <sys_class_name>sys_ux_client_script</sys_class_name>
+        <sys_created_by>system</sys_created_by>
+        <sys_created_on>2025-12-16 09:16:39</sys_created_on>
+        <sys_id>16b42b5e2bb172505bfbf6ccce91bfdf</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Update recommended group</sys_name>
+        <sys_package display_value="MS AI PoC" source="x_mukl_ms_ai_poc">44f512472b28ba105bfbf6ccce91bf21</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="MS AI PoC">44f512472b28ba105bfbf6ccce91bf21</sys_scope>
+        <sys_update_name>sys_ux_client_script_16b42b5e2bb172505bfbf6ccce91bfdf</sys_update_name>
+        <sys_updated_by>system</sys_updated_by>
+        <sys_updated_on>2025-12-16 09:16:39</sys_updated_on>
+        <target>macroponent</target>
+        <type>default</type>
+    </sys_ux_client_script>
+</record_update>

@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_client_script">
+    <sys_ux_client_script action="INSERT_OR_UPDATE">
+        <controller_preset/>
+        <includes/>
+        <macroponent display_value="Recommendations SNC">57a4275e2bb172505bfbf6ccce91bfe9</macroponent>
+        <name>RF client action execution handler</name>
+        <preset/>
+        <required_translations>[
+    {
+        "message": "Similar incidents"
+    },
+    {
+        "message": "Unable to perform the action, please contact your system administrator."
+    }
+]</required_translations>
+        <script><![CDATA[/**
+ * @param {params} params
+ * @param {api} params.api
+ * @param {any} params.event
+ * @param {any} params.imports
+ * @param {ApiHelpers} params.helpers
+ */
+async function handler({
+    api,
+    event,
+    helpers,
+    imports
+}) {
+    let actionStatus = {
+        "actionIdentifier": event.payload.actionIdentifier
+    };
+    if (event.payload.actionKey && event.payload.actionKey == "VIEW_SIMILAR_INCIDENTS") {
+        try {
+            let clientPayload = event.payload.clientPayload;
+            clientPayload = JSON.parse(clientPayload);
+            let query = "sys_idIN" + clientPayload.sysIds.join();
+            api.emit("NAV_ITEM_SELECTED", {
+                "route": clientPayload.route,
+                "targetRoute": clientPayload.targetRoute,
+                "fields": {
+                    "table": clientPayload.table,
+                },
+                "params": {
+                    "listTitle": await helpers.translate("Similar incidents"),
+                    "listView": clientPayload.view,
+                    "query": query
+                }
+            });
+            actionStatus.status = "cancelled";
+            api.setState("actionExecutionStatus", actionStatus);
+            return;
+        } catch (e) {}
+    }
+    actionStatus.status = "error";
+    actionStatus.errorCode = 40002;
+    actionStatus.message = await helpers.translate("Unable to perform the action, please contact your system administrator.");
+    api.setState("actionExecutionStatus", actionStatus);
+}]]></script>
+        <script_api_version>2.0.0</script_api_version>
+        <sys_class_name>sys_ux_client_script</sys_class_name>
+        <sys_created_by>system</sys_created_by>
+        <sys_created_on>2025-12-16 09:16:27</sys_created_on>
+        <sys_id>efa4275e2bb172505bfbf6ccce91bff1</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>RF client action execution handler</sys_name>
+        <sys_package display_value="MS AI PoC" source="x_mukl_ms_ai_poc">44f512472b28ba105bfbf6ccce91bf21</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="MS AI PoC">44f512472b28ba105bfbf6ccce91bf21</sys_scope>
+        <sys_update_name>sys_ux_client_script_efa4275e2bb172505bfbf6ccce91bff1</sys_update_name>
+        <sys_updated_by>system</sys_updated_by>
+        <sys_updated_on>2025-12-16 09:16:27</sys_updated_on>
+        <target>macroponent</target>
+        <type>default</type>
+    </sys_ux_client_script>
+</record_update>

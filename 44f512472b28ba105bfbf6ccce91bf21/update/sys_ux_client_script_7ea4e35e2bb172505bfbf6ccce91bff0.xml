@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_client_script">
+    <sys_ux_client_script action="INSERT_OR_UPDATE">
+        <controller_preset/>
+        <includes/>
+        <macroponent display_value="related record SNC">7ea4e35e2bb172505bfbf6ccce91bfec</macroponent>
+        <name>Call Search</name>
+        <preset/>
+        <required_translations>[]</required_translations>
+        <script><![CDATA[/**
+ * @param {params} params
+ * @param {api} params.api
+ * @param {any} params.event
+ * @param {any} params.imports
+ */
+function handler({
+    api,
+    event,
+    helpers,
+    imports
+}) {
+    api.setState("searchString", event.payload.fieldValue); //need to set value for clearing later
+    if (!(api.data.fetch_related_record_defintions_1 && api.data.fetch_related_record_defintions_1.output))
+        return;
+    const oldFilter =
+        api.data.fetch_related_record_defintions_1.output
+        .find(element => element.id == api.state.selectedId)
+        .filter;
+    if (event.payload.fieldValue == '') {
+        api.setState("selectedFilter", oldFilter);
+        return;
+    }
+    api.setState("selectedFilter", oldFilter + "^123TEXTQUERY321=" + event.payload.fieldValue);
+    return;
+}]]></script>
+        <script_api_version>2.0.0</script_api_version>
+        <sys_class_name>sys_ux_client_script</sys_class_name>
+        <sys_created_by>system</sys_created_by>
+        <sys_created_on>2025-12-16 09:16:25</sys_created_on>
+        <sys_id>7ea4e35e2bb172505bfbf6ccce91bff0</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Call Search</sys_name>
+        <sys_package display_value="MS AI PoC" source="x_mukl_ms_ai_poc">44f512472b28ba105bfbf6ccce91bf21</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="MS AI PoC">44f512472b28ba105bfbf6ccce91bf21</sys_scope>
+        <sys_update_name>sys_ux_client_script_7ea4e35e2bb172505bfbf6ccce91bff0</sys_update_name>
+        <sys_updated_by>system</sys_updated_by>
+        <sys_updated_on>2025-12-16 09:16:25</sys_updated_on>
+        <target>macroponent</target>
+        <type>default</type>
+    </sys_ux_client_script>
+</record_update>

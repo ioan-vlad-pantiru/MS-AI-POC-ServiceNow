@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_macroponent">
+    <sys_ux_macroponent action="DELETE">
+        <associated_types/>
+        <bundles/>
+        <category>page</category>
+        <component_dependencies/>
+        <composition/>
+        <da_relay_models/>
+        <data/>
+        <description/>
+        <disable_auto_reflow>false</disable_auto_reflow>
+        <dispatched_events/>
+        <ext_controller_dep/>
+        <extends display_value="Page Template">19be392623033300f4b4c50947bf65ba</extends>
+        <extension_point/>
+        <form_factors>{
+    "custom_ff_1": {
+        "max-width": 640,
+        "reference": "macroponent"
+    }
+}</form_factors>
+        <handled_events/>
+        <interactions/>
+        <interfaces/>
+        <internal_event_mappings/>
+        <layout>{
+    "default": {
+        "children": null,
+        "items": [],
+        "root": null,
+        "rules": null,
+        "styles": {
+            "flex-direction": "column"
+        },
+        "templateId": "5832fd4d53c31010e6bcddeeff7b12db",
+        "type": "flex"
+    },
+    "queries": [
+        {
+            "layout": {
+                "items": [],
+                "styles": {
+                    "flex-direction": "column",
+                    "height": "auto",
+                    "min-width": null
+                },
+                "type": "flex"
+            },
+            "queryId": "custom_ff_1"
+        }
+    ],
+    "version": "3.1.0"
+}</layout>
+        <macroponent_dependencies/>
+        <name>Default</name>
+        <output_prop_mapping/>
+        <props>[]</props>
+        <required_translations>[ ]</required_translations>
+        <root_component/>
+        <root_component_config/>
+        <root_component_definition/>
+        <schema_version>1.0.0</schema_version>
+        <state_persistence_config/>
+        <state_properties/>
+        <style_config>{}</style_config>
+        <sys_class_name>sys_ux_macroponent</sys_class_name>
+        <sys_created_by>vlad.pantiru@computacenter.com</sys_created_by>
+        <sys_created_on>2025-11-18 11:59:01</sys_created_on>
+        <sys_id>675dbb51971532108d2abcfce053af19</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Default</sys_name>
+        <sys_package display_value="MS AI PoC" source="x_mukl_ms_ai_poc">44f512472b28ba105bfbf6ccce91bf21</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="MS AI PoC">44f512472b28ba105bfbf6ccce91bf21</sys_scope>
+        <sys_update_name>sys_ux_macroponent_675dbb51971532108d2abcfce053af19</sys_update_name>
+        <sys_updated_by>vlad.pantiru@computacenter.com</sys_updated_by>
+        <sys_updated_on>2025-11-18 11:59:01</sys_updated_on>
+    </sys_ux_macroponent>
+    <sys_translated_text action="DELETE" query="documentkey=675dbb51971532108d2abcfce053af19"/>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="MS AI PoC">44f512472b28ba105bfbf6ccce91bf21</application>
+        <file_path/>
+        <instance_id>3782fa9cdbaedcd05749cac50596194b</instance_id>
+        <instance_name>ven03917</instance_name>
+        <name>sys_ux_macroponent_675dbb51971532108d2abcfce053af19</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_macroponent"><sys_ux_macroponent action="INSERT_OR_UPDATE"><associated_types/><bundles/><category>page</category><component_dependencies/><composition/><da_relay_models/><data/><description/><disable_auto_reflow>false</disable_auto_reflow><dispatched_events/><ext_controller_dep/><extends display_value="Page Template">19be392623033300f4b4c50947bf65ba</extends><extension_point/><form_factors>{
+    "custom_ff_1": {
+        "max-width": 640,
+        "reference": "macroponent"
+    }
+}</form_factors><handled_events/><interactions/><interfaces/><internal_event_mappings/><layout>{
+    "default": {
+        "children": null,
+        "items": [],
+        "root": null,
+        "rules": null,
+        "styles": {
+            "flex-direction": "column"
+        },
+        "templateId": "5832fd4d53c31010e6bcddeeff7b12db",
+        "type": "flex"
+    },
+    "queries": [
+        {
+            "layout": {
+                "items": [],
+                "styles": {
+                    "flex-direction": "column",
+                    "height": "auto",
+                    "min-width": null
+                },
+                "type": "flex"
+            },
+            "queryId": "custom_ff_1"
+        }
+    ],
+    "version": "3.1.0"
+}</layout><macroponent_dependencies/><name>Default</name><output_prop_mapping/><props>[]</props><required_translations>[ ]</required_translations><root_component/><root_component_config/><root_component_definition/><schema_version>1.0.0</schema_version><state_persistence_config/><state_properties/><style_config>{}</style_config><sys_class_name>sys_ux_macroponent</sys_class_name><sys_created_by>vlad.pantiru@computacenter.com</sys_created_by><sys_created_on>2025-11-18 11:59:01</sys_created_on><sys_id>675dbb51971532108d2abcfce053af19</sys_id><sys_mod_count>0</sys_mod_count><sys_name>Default</sys_name><sys_package display_value="MS AI PoC" source="x_mukl_ms_ai_poc">44f512472b28ba105bfbf6ccce91bf21</sys_package><sys_policy/><sys_scope display_value="MS AI PoC">44f512472b28ba105bfbf6ccce91bf21</sys_scope><sys_update_name>sys_ux_macroponent_675dbb51971532108d2abcfce053af19</sys_update_name><sys_updated_by>vlad.pantiru@computacenter.com</sys_updated_by><sys_updated_on>2025-11-18 11:59:01</sys_updated_on></sys_ux_macroponent><sys_translated_text action="delete_multiple" query="documentkey=675dbb51971532108d2abcfce053af19"/></record_update>]]></payload>
+        <payload_hash>1061140753</payload_hash>
+        <record_name>Default</record_name>
+        <reverted_from/>
+        <source>90f552872b28ba105bfbf6ccce91bff8</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>vlad.pantiru@computacenter.com</sys_created_by>
+        <sys_created_on>2025-11-18 11:59:01</sys_created_on>
+        <sys_id>3b5dbb51971532108d2abcfce053af1d</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19a96d523520000001</sys_recorded_at>
+        <sys_updated_by>vlad.pantiru@computacenter.com</sys_updated_by>
+        <sys_updated_on>2025-11-18 11:59:01</sys_updated_on>
+        <type>UX Macroponent Definition</type>
+        <update_guid>3f5dbb51a71532101b86f28a25fea11c</update_guid>
+        <update_guid_history>3f5dbb51a71532101b86f28a25fea11c:1061140753</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>vlad.pantiru@computacenter.com</sys_created_by>
+        <sys_created_on>2025-11-18 13:11:39</sys_created_on>
+        <sys_db_object display_value="" name="sys_ux_macroponent">sys_ux_macroponent</sys_db_object>
+        <sys_id>6b31698a8ec448e0ba1409c0ec0a2110</sys_id>
+        <sys_metadata>675dbb51971532108d2abcfce053af19</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Default</sys_name>
+        <sys_package display_value="MS AI PoC" source="x_mukl_ms_ai_poc">44f512472b28ba105bfbf6ccce91bf21</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="MS AI PoC">44f512472b28ba105bfbf6ccce91bf21</sys_scope>
+        <sys_scope_delete display_value="">070ecba170a446d080fe519d1cc56489</sys_scope_delete>
+        <sys_update_name>sys_ux_macroponent_675dbb51971532108d2abcfce053af19</sys_update_name>
+        <sys_update_version display_value="sys_ux_macroponent_675dbb51971532108d2abcfce053af19">3b5dbb51971532108d2abcfce053af1d</sys_update_version>
+        <sys_updated_by>vlad.pantiru@computacenter.com</sys_updated_by>
+        <sys_updated_on>2025-11-18 13:11:39</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

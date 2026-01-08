@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_client_script">
+    <sys_ux_client_script action="INSERT_OR_UPDATE">
+        <controller_preset/>
+        <includes>c59b03fa777121103da5e297cd5a99ac</includes>
+        <macroponent display_value="Conference participants SNC">14b4675e2bb172505bfbf6ccce91bfba</macroponent>
+        <name>End &amp; Leave call action handlers</name>
+        <preset/>
+        <required_translations>[]</required_translations>
+        <script><![CDATA[/**
+ * @param {params} params
+ * @param {api} params.api
+ * @param {any} params.event
+ * @param {any} params.imports
+ * @param {ApiHelpers} params.helpers
+ */
+async function handler({
+    api,
+    event,
+    helpers,
+    imports
+}) {
+    if (!api.data.get_conference_initial_details.output)
+        return;
+
+    const confData = api.data.get_conference_initial_details.output.conferenceTemplate;
+    const notifyConfUtils = imports["sn_uib_notify.NotifyConferenceUxfClientUtil"]();
+    if (api.state.confDetails && api.state.confDetails.sp)
+        confData.serviceProvider = api.state.confDetails.sp.name;
+    confData.confId = api.context.props.confId;
+
+    if (event.elementId === 'end_call_confirm') {
+        confData.showAllMsgs = true;
+        const supportsPostActionsAndValidations = api.data.fetch_conf_driver_uxf_actions.output.supportsEventActionsAndIdentifiers;
+        const confDriverActions = api.data.fetch_conf_driver_uxf_actions.output.confDriverActions;
+        
+        try {
+            api.setState("isLoading", true);
+            const response = await helpers.snHttp(`/api/sn_uib_notify/notify_uib/conferenceActionGet?conferenceDetails=${encodeURIComponent(JSON.stringify(confData))}&action=${notifyConfUtils.confActions.END}`, {
+                method: "GET",
+                batch: false
+            });
+            notifyConfUtils.handleConferenceActionResponse(api, helpers, confData.serviceProvider, supportsPostActionsAndValidations, confDriverActions, false, response.response.result);
+        } catch (error) {
+            if (error.data && error.data.error && error.data.error.message) {
+                const message = error.data.error.message;
+                api.emit(notifyConfUtils.GFORM_ADD_ERROR_MESSAGE, {
+                    message: message
+                });
+            }
+        }
+    } else if (event.elementId === 'leave_end_button' || event.elementId === 'leave_call') {
+        confData.items.push({
+            "notifyParticipantId": api.state.currentUserSelected
+        });
+        confData.showAllMsgs = true;
+        api.setState("conferenceDoAction", {
+            action: notifyConfUtils.confActions.KICK,
+            confData: JSON.stringify(confData)
+        });
+        api.setState("disableLeaveCallButton", true);
+    }
+}]]></script>
+        <script_api_version>2.0.0</script_api_version>
+        <sys_class_name>sys_ux_client_script</sys_class_name>
+        <sys_created_by>system</sys_created_by>
+        <sys_created_on>2025-12-16 09:16:32</sys_created_on>
+        <sys_id>b8b4a75e2bb172505bfbf6ccce91bf49</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>End &amp; Leave call action handlers</sys_name>
+        <sys_package display_value="MS AI PoC" source="x_mukl_ms_ai_poc">44f512472b28ba105bfbf6ccce91bf21</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="MS AI PoC">44f512472b28ba105bfbf6ccce91bf21</sys_scope>
+        <sys_update_name>sys_ux_client_script_b8b4a75e2bb172505bfbf6ccce91bf49</sys_update_name>
+        <sys_updated_by>system</sys_updated_by>
+        <sys_updated_on>2025-12-16 09:16:32</sys_updated_on>
+        <target>macroponent</target>
+        <type>default</type>
+    </sys_ux_client_script>
+</record_update>

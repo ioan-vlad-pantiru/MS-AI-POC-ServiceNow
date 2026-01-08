@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="oauth_entity">
+    <oauth_entity action="DELETE">
+        <access>public</access>
+        <access_token_lifespan>1800</access_token_lifespan>
+        <active>true</active>
+        <auth_code_lifespan>60</auth_code_lifespan>
+        <auth_url/>
+        <certificate_url/>
+        <client_id>09b2618f8c054e33959f3bfdc0c4b8c3</client_id>
+        <client_secret>﷞﷟﷒cf52d4eb1b1d21104952edb8b04bcbb5﷬﷔1﷬﷭HQqEFpWXnc2bOI6WFqDRzw==yDrS_jJR_FpaQBasopOlxl025aXSXO7h0dDriMQKUhPFI_92evBK094u1eGcyedF﷮﷯</client_secret>
+        <client_type/>
+        <client_uuid>63ce949b970ef2908d2abcfce053afdc</client_uuid>
+        <code_challenge_method>S256</code_challenge_method>
+        <comments/>
+        <default_grant_type>password</default_grant_type>
+        <extend_refresh_token_expiry>false</extend_refresh_token_expiry>
+        <id_token_lifespan>86400</id_token_lifespan>
+        <inbound_grant_type>authz_code</inbound_grant_type>
+        <jwt_provider/>
+        <login_url/>
+        <logo_url/>
+        <message_signature_lifespan>60</message_signature_lifespan>
+        <mobile_client>false</mobile_client>
+        <name>VSCode Dev</name>
+        <oauth_api_script/>
+        <protocol_name/>
+        <public_client>false</public_client>
+        <redirect_url>http://localhost:3000/auth/callback</redirect_url>
+        <refresh_token_lifespan>8640000</refresh_token_lifespan>
+        <refresh_token_url/>
+        <restricted_binding>false</restricted_binding>
+        <revoke_token_url/>
+        <salt/>
+        <send_client_credentials_as>request_body_parameter</send_client_credentials_as>
+        <skip_authorize>false</skip_authorize>
+        <sub_claim>user_name</sub_claim>
+        <sys_class_name>oauth_entity</sys_class_name>
+        <sys_created_by>vlad.pantiru@computacenter.com</sys_created_by>
+        <sys_created_on>2025-12-31 07:42:22</sys_created_on>
+        <sys_id>a3ce949b970ef2908d2abcfce053afdc</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_name>VSCode Dev</sys_name>
+        <sys_package display_value="MS AI PoC" source="x_mukl_ms_ai_poc">44f512472b28ba105bfbf6ccce91bf21</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="MS AI PoC">44f512472b28ba105bfbf6ccce91bf21</sys_scope>
+        <sys_update_name>oauth_entity_a3ce949b970ef2908d2abcfce053afdc</sys_update_name>
+        <sys_updated_by>vlad.pantiru@computacenter.com</sys_updated_by>
+        <sys_updated_on>2025-12-31 08:10:45</sys_updated_on>
+        <token_format>opaque</token_format>
+        <token_url/>
+        <type>client</type>
+        <use_mutual_auth>false</use_mutual_auth>
+        <use_pkce>false</use_pkce>
+        <user/>
+    </oauth_entity>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="MS AI PoC">44f512472b28ba105bfbf6ccce91bf21</application>
+        <file_path/>
+        <instance_id>3782fa9cdbaedcd05749cac50596194b</instance_id>
+        <instance_name>ven03917</instance_name>
+        <name>oauth_entity_a3ce949b970ef2908d2abcfce053afdc</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="oauth_entity"><oauth_entity action="INSERT_OR_UPDATE"><access>public</access><access_token_lifespan>1800</access_token_lifespan><active>true</active><auth_code_lifespan>60</auth_code_lifespan><auth_url/><certificate_url/><client_id>09b2618f8c054e33959f3bfdc0c4b8c3</client_id><client_secret>﷞﷟﷒cf52d4eb1b1d21104952edb8b04bcbb5﷬﷔1﷬﷭HQqEFpWXnc2bOI6WFqDRzw==yDrS_jJR_FpaQBasopOlxl025aXSXO7h0dDriMQKUhPFI_92evBK094u1eGcyedF﷮﷯</client_secret><client_type/><client_uuid>63ce949b970ef2908d2abcfce053afdc</client_uuid><code_challenge_method>S256</code_challenge_method><comments/><default_grant_type>password</default_grant_type><extend_refresh_token_expiry>false</extend_refresh_token_expiry><id_token_lifespan>86400</id_token_lifespan><inbound_grant_type>authz_code</inbound_grant_type><jwt_provider/><login_url/><logo_url/><message_signature_lifespan>60</message_signature_lifespan><mobile_client>false</mobile_client><name>VSCode Dev</name><oauth_api_script/><protocol_name/><public_client>false</public_client><redirect_url>http://localhost:3000/auth/callback</redirect_url><refresh_token_lifespan>8640000</refresh_token_lifespan><refresh_token_url/><restricted_binding>false</restricted_binding><revoke_token_url/><salt/><send_client_credentials_as>request_body_parameter</send_client_credentials_as><skip_authorize>false</skip_authorize><sub_claim>user_name</sub_claim><sys_class_name>oauth_entity</sys_class_name><sys_created_by>vlad.pantiru@computacenter.com</sys_created_by><sys_created_on>2025-12-31 07:42:22</sys_created_on><sys_id>a3ce949b970ef2908d2abcfce053afdc</sys_id><sys_mod_count>3</sys_mod_count><sys_name>VSCode Dev</sys_name><sys_package display_value="MS AI PoC" source="x_mukl_ms_ai_poc">44f512472b28ba105bfbf6ccce91bf21</sys_package><sys_policy/><sys_scope display_value="MS AI PoC">44f512472b28ba105bfbf6ccce91bf21</sys_scope><sys_update_name>oauth_entity_a3ce949b970ef2908d2abcfce053afdc</sys_update_name><sys_updated_by>vlad.pantiru@computacenter.com</sys_updated_by><sys_updated_on>2025-12-31 08:10:45</sys_updated_on><token_format>opaque</token_format><token_url/><type>client</type><use_mutual_auth>false</use_mutual_auth><use_pkce>false</use_pkce><user/></oauth_entity></record_update>]]></payload>
+        <payload_hash>923104174</payload_hash>
+        <record_name>VSCode Dev</record_name>
+        <reverted_from/>
+        <source>90f552872b28ba105bfbf6ccce91bff8</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>vlad.pantiru@computacenter.com</sys_created_by>
+        <sys_created_on>2025-12-31 08:10:45</sys_created_on>
+        <sys_id>1f756457974ef2908d2abcfce053af2c</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19b737599bd0000001</sys_recorded_at>
+        <sys_updated_by>vlad.pantiru@computacenter.com</sys_updated_by>
+        <sys_updated_on>2025-12-31 08:10:45</sys_updated_on>
+        <type>Application Registries</type>
+        <update_guid>137564578d4ef2901854c543f16d1f2c</update_guid>
+        <update_guid_history>137564578d4ef2901854c543f16d1f2c:923104174,16452c17164ef29048c899eb0dffd68a:-112139599,cee2209f810ef2909dfdbee7da611883:1345103628,1bfed85f5a0ef2907fed67230870c443:1319334943</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete display_value="VSCode Dev">c592b057978ef2908d2abcfce053af94</sys_audit_delete>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>vlad.pantiru@computacenter.com</sys_created_by>
+        <sys_created_on>2025-12-31 09:07:57</sys_created_on>
+        <sys_db_object display_value="" name="oauth_entity">oauth_entity</sys_db_object>
+        <sys_id>0b382a6411324e8b869a9bea6e43d371</sys_id>
+        <sys_metadata>a3ce949b970ef2908d2abcfce053afdc</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>VSCode Dev</sys_name>
+        <sys_package display_value="MS AI PoC" source="x_mukl_ms_ai_poc">44f512472b28ba105bfbf6ccce91bf21</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="MS AI PoC">44f512472b28ba105bfbf6ccce91bf21</sys_scope>
+        <sys_scope_delete display_value="">070ecba170a446d080fe519d1cc56489</sys_scope_delete>
+        <sys_update_name>oauth_entity_a3ce949b970ef2908d2abcfce053afdc</sys_update_name>
+        <sys_update_version display_value="oauth_entity_a3ce949b970ef2908d2abcfce053afdc">1f756457974ef2908d2abcfce053af2c</sys_update_version>
+        <sys_updated_by>vlad.pantiru@computacenter.com</sys_updated_by>
+        <sys_updated_on>2025-12-31 09:07:57</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

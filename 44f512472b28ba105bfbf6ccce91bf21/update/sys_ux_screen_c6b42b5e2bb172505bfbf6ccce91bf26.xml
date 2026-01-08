@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_ux_screen">
+    <sys_ux_screen action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <app_config display_value="Service Operations Workspace">4d69d0ed73c4301045216238edf6a7ea</app_config>
+        <description/>
+        <disable_auto_reflow>false</disable_auto_reflow>
+        <disable_interoperable>false</disable_interoperable>
+        <event_mappings>[
+    {
+        "eventMappingId": "ckwffeeiqhaaaabbthhddeggwbwuoykox",
+        "isConfiguration": false,
+        "offRowStorageId": null,
+        "sourceEventApiName": "x_mukl_ms_ai_poc.RENDER_EXPERTS_ONCALL_RELAY_e1b4e75e2bb172505bfbf6ccce91bfcc",
+        "sourceEventCorrelationId": null,
+        "sourceEventDefinition": {
+            "apiName": "x_mukl_ms_ai_poc.RENDER_EXPERTS_ONCALL_RELAY_e1b4e75e2bb172505bfbf6ccce91bfcc",
+            "id": null,
+            "type": "UXEVENT"
+        },
+        "sourceEventSysId": null,
+        "targets": [
+            {
+                "broker": null,
+                "clientScript": null,
+                "conditional": null,
+                "declarativeAction": null,
+                "event": {
+                    "apiName": "sn_sow_on_call.RENDER_EXPERTS_ONCALL",
+                    "payload": {
+                        "container": {
+                            "source": {
+                                "binding": {
+                                    "address": [
+                                        "source"
+                                    ]
+                                },
+                                "type": "EVENT_PAYLOAD_BINDING"
+                            }
+                        },
+                        "type": "MAP_CONTAINER"
+                    },
+                    "sysId": "0ae8ef3453323010b569ddeeff7b12c8"
+                },
+                "operation": null,
+                "targetId": "ckwffeeiqgzaabbtggddeggwjkiimbziie",
+                "type": "EVENT"
+            }
+        ]
+    },
+    {
+        "eventMappingId": "ckwbbwseeebaabbggwddeggwbbccdddfwfi",
+        "isConfiguration": false,
+        "offRowStorageId": null,
+        "sourceEventApiName": "x_mukl_ms_ai_poc.RENDER_CONTACT_HOME_RELAY_e1b4e75e2bb172505bfbf6ccce91bfcc",
+        "sourceEventCorrelationId": null,
+        "sourceEventDefinition": {
+            "apiName": "x_mukl_ms_ai_poc.RENDER_CONTACT_HOME_RELAY_e1b4e75e2bb172505bfbf6ccce91bfcc",
+            "id": null,
+            "type": "UXEVENT"
+        },
+        "sourceEventSysId": null,
+        "targets": [
+            {
+                "broker": null,
+                "clientScript": null,
+                "conditional": null,
+                "declarativeAction": null,
+                "event": {
+                    "apiName": "sn_sow_on_call.RENDER_CONTACT_HOME",
+                    "payload": {
+                        "container": {
+                            "roster": {
+                                "binding": {
+                                    "address": [
+                                        "roster"
+                                    ]
+                                },
+                                "type": "EVENT_PAYLOAD_BINDING"
+                            }
+                        },
+                        "type": "MAP_CONTAINER"
+                    },
+                    "sysId": "13a6dd2853323010610bddeeff7b124a"
+                },
+                "operation": null,
+                "targetId": "ckwbbwseeebaabbggvddeggwxsaigxwv",
+                "type": "EVENT"
+            }
+        ]
+    },
+    {
+        "eventMappingId": "ckwbbtqryaaaabbgggddeggwkiiizuffl",
+        "isConfiguration": false,
+        "offRowStorageId": null,
+        "sourceEventApiName": "sn_sow_on_call.RENDER_CONTACT_HOME",
+        "sourceEventCorrelationId": null,
+        "sourceEventDefinition": {
+            "apiName": "sn_sow_on_call.RENDER_CONTACT_HOME",
+            "id": null,
+            "type": "UXEVENT"
+        },
+        "sourceEventSysId": null,
+        "targets": [
+            {
+                "broker": null,
+                "clientScript": null,
+                "conditional": null,
+                "declarativeAction": null,
+                "event": {
+                    "apiName": "sn_sow_on_call.RENDER_CONTACT_HOME",
+                    "payload": {
+                        "container": {
+                            "roster": {
+                                "binding": {
+                                    "address": [
+                                        "roster"
+                                    ]
+                                },
+                                "type": "EVENT_PAYLOAD_BINDING"
+                            }
+                        },
+                        "type": "MAP_CONTAINER"
+                    },
+                    "sysId": "13a6dd2853323010610bddeeff7b124a"
+                },
+                "operation": null,
+                "targetId": "ckwbbtqryaaaabbgghddeggwtccjaaxcbbo",
+                "type": "EVENT"
+            }
+        ]
+    },
+    {
+        "eventMappingId": "ckueeccuteeiiaaaaaauddwiiddbccmdddjhv",
+        "isConfiguration": false,
+        "offRowStorageId": null,
+        "sourceEventApiName": "x_mukl_ms_ai_poc.RENDER_EXPERTS_ONCALL_RELAY_e1b4e75e2bb172505bfbf6ccce91bfcc",
+        "sourceEventCorrelationId": null,
+        "sourceEventDefinition": {
+            "apiName": "x_mukl_ms_ai_poc.RENDER_EXPERTS_ONCALL_RELAY_e1b4e75e2bb172505bfbf6ccce91bfcc",
+            "id": null,
+            "type": "UXEVENT"
+        },
+        "sourceEventSysId": null,
+        "targets": [
+            {
+                "broker": null,
+                "clientScript": null,
+                "conditional": null,
+                "declarativeAction": null,
+                "event": {
+                    "apiName": "sn_sow_on_call.RENDER_EXPERTS_ONCALL",
+                    "payload": {
+                        "type": "JSON_LITERAL",
+                        "value": {
+                            "source": null
+                        }
+                    },
+                    "sysId": "0ae8ef3453323010b569ddeeff7b12c8"
+                },
+                "operation": null,
+                "targetId": "ckueeccuteeiiaaaaaatddwiiddqghhaobbjgg",
+                "type": "EVENT"
+            }
+        ]
+    }
+]</event_mappings>
+        <macroponent display_value="Shift details SNC">e1b4e75e2bb172505bfbf6ccce91bfcc</macroponent>
+        <macroponent_config>{
+    "bare": {
+        "type": "JSON_LITERAL",
+        "value": true
+    },
+    "group": {
+        "binding": {
+            "address": [
+                "group"
+            ]
+        },
+        "type": "STATE_BINDING"
+    },
+    "headerLevel": {
+        "type": "JSON_LITERAL",
+        "value": "1"
+    },
+    "headingOnlyVisibleToScreenReaders": {
+        "type": "JSON_LITERAL",
+        "value": false
+    },
+    "interceptNotifications": {
+        "type": "JSON_LITERAL",
+        "value": false
+    },
+    "label": {
+        "type": "TRANSLATION_LITERAL",
+        "value": {
+            "code": null,
+            "comment": "",
+            "message": ""
+        }
+    },
+    "propagateNotifications": {
+        "type": "JSON_LITERAL",
+        "value": true
+    },
+    "scrollable": {
+        "type": "JSON_LITERAL",
+        "value": "none"
+    },
+    "shiftDetailsInstance": {
+        "binding": {
+            "address": [
+                "shiftDetailsInstance"
+            ]
+        },
+        "type": "STATE_BINDING"
+    },
+    "startDateTime": {
+        "binding": {
+            "address": [
+                "shiftStartDateTime"
+            ]
+        },
+        "type": "STATE_BINDING"
+    }
+}</macroponent_config>
+        <name>Shift details SNC</name>
+        <order>100</order>
+        <parent_macroponent display_value="Experts on-call SNC">eba4675e2bb172505bfbf6ccce91bf06</parent_macroponent>
+        <required_translations>[ ]</required_translations>
+        <rollback_screen/>
+        <screen_condition/>
+        <screen_type display_value="Shift details">e5b4e75e2bb172505bfbf6ccce91bf84</screen_type>
+        <sys_class_name>sys_ux_screen</sys_class_name>
+        <sys_created_by>system</sys_created_by>
+        <sys_created_on>2025-12-16 09:16:38</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>c6b42b5e2bb172505bfbf6ccce91bf26</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Shift details SNC</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="MS AI PoC" source="x_mukl_ms_ai_poc">44f512472b28ba105bfbf6ccce91bf21</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="MS AI PoC">44f512472b28ba105bfbf6ccce91bf21</sys_scope>
+        <sys_update_name>sys_ux_screen_c6b42b5e2bb172505bfbf6ccce91bf26</sys_update_name>
+        <sys_updated_by>system</sys_updated_by>
+        <sys_updated_on>2025-12-16 09:16:38</sys_updated_on>
+    </sys_ux_screen>
+    <sys_translated_text action="delete_multiple" query="documentkey=c6b42b5e2bb172505bfbf6ccce91bf26"/>
+</record_update>

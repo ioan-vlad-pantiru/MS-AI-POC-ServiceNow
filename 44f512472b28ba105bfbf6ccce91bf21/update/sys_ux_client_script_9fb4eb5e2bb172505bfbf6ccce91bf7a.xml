@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_client_script">
+    <sys_ux_client_script action="INSERT_OR_UPDATE">
+        <controller_preset/>
+        <includes>c59b03fa777121103da5e297cd5a99ac</includes>
+        <macroponent display_value="Conference calls SNC">83b4eb5e2bb172505bfbf6ccce91bf1b</macroponent>
+        <name>Update conference calls on load</name>
+        <preset/>
+        <required_translations>[
+    {
+        "message": "Pending ({0})"
+    }
+]</required_translations>
+        <script><![CDATA[/**
+ * @param {params} params
+ * @param {api} params.api
+ * @param {any} params.event
+ * @param {any} params.imports
+ * @param {ApiHelpers} params.helpers
+ */
+async function handler({
+    api,
+    event,
+    helpers,
+    imports
+}) {
+    const conferenceCallsData = api.data.fetch_conference_calls.output;
+    if (!conferenceCallsData)
+        return;
+    const ACTIVE_CALL_INDEX = conferenceCallsData.conferenceCallTypeIndex.ACTIVE;
+    const COMPLETED_CALL_INDEX = conferenceCallsData.conferenceCallTypeIndex.COMPLETED;
+    const UPCOMING_CALL_INDEX = conferenceCallsData.conferenceCallTypeIndex.UPCOMING;
+    const notifyConfUtils = imports["sn_uib_notify.NotifyConferenceUxfClientUtil"]();
+    const allConferenceCalls = conferenceCallsData.calls;
+    const loggedInUserActiveParticipantSessionsPerCall = conferenceCallsData.loggedInUserActiveParticipantSessionsPerCall;
+    const pollingInterval = conferenceCallsData.pollingInterval;
+    if (!allConferenceCalls || !loggedInUserActiveParticipantSessionsPerCall || !pollingInterval)
+        return;
+
+    allConferenceCalls[COMPLETED_CALL_INDEX].callRecords.forEach((call) => {
+        call.startTime = notifyConfUtils.formatDateTime(call.startTime);
+    });
+
+    notifyConfUtils.setCollapseIcon(allConferenceCalls[ACTIVE_CALL_INDEX]);
+    notifyConfUtils.setCollapseIcon(allConferenceCalls[COMPLETED_CALL_INDEX]);
+    notifyConfUtils.setCollapseIcon(allConferenceCalls[UPCOMING_CALL_INDEX]);
+
+    allConferenceCalls[ACTIVE_CALL_INDEX].callRecords.forEach(function(call) {
+        call.duration = notifyConfUtils.getDuration(call.startTimeEpoch);
+    });
+
+    // Update upcoming slot data
+    if (api.context.props.upcomingSlotData && api.context.props.upcomingSlotData.length > 0){
+        allConferenceCalls[UPCOMING_CALL_INDEX].callStatus = await helpers.translate("Pending ({0})", api.context.props.upcomingSlotData.length);
+        allConferenceCalls[UPCOMING_CALL_INDEX].callRecords = [...api.context.props.upcomingSlotData];
+    }
+
+    const conferenceCalls = JSON.parse(JSON.stringify(allConferenceCalls));
+    conferenceCalls[COMPLETED_CALL_INDEX].callRecords = allConferenceCalls[COMPLETED_CALL_INDEX].callRecords.slice(0, notifyConfUtils.DEFAULT_NO_OF_CARDS_TO_LOAD);
+
+    const showEmptyState = (!conferenceCalls[ACTIVE_CALL_INDEX].callRecords.length && !conferenceCalls[COMPLETED_CALL_INDEX].callRecords.length && !(api.context.props.upcomingSlotData && api.context.props.upcomingSlotData.length > 0));
+    if (allConferenceCalls[COMPLETED_CALL_INDEX].callRecords.length <= notifyConfUtils.DEFAULT_NO_OF_CARDS_TO_LOAD)
+        api.setState("hideLoadMore", true);
+    api.setState("showEmptyState", showEmptyState);
+    api.setState("conferenceCalls", conferenceCalls);
+    api.setState("completedCallIndex", COMPLETED_CALL_INDEX);
+    api.data.fetch_active_participants.refresh();
+
+    api.setState("loggedInUserActiveParticipantSessionsPerCall", loggedInUserActiveParticipantSessionsPerCall);
+
+    api.setState("pollingInterval", pollingInterval);
+    notifyConfUtils.debounce(api, helpers, pollingInterval);
+
+    if (api.state.isLoading && api.state.allContentLoaded) {
+        api.setState("isLoading", false);
+        api.setState("allContentLoaded", false);
+    }
+}]]></script>
+        <script_api_version>2.0.0</script_api_version>
+        <sys_class_name>sys_ux_client_script</sys_class_name>
+        <sys_created_by>system</sys_created_by>
+        <sys_created_on>2025-12-16 09:16:43</sys_created_on>
+        <sys_id>9fb4eb5e2bb172505bfbf6ccce91bf7a</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Update conference calls on load</sys_name>
+        <sys_package display_value="MS AI PoC" source="x_mukl_ms_ai_poc">44f512472b28ba105bfbf6ccce91bf21</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="MS AI PoC">44f512472b28ba105bfbf6ccce91bf21</sys_scope>
+        <sys_update_name>sys_ux_client_script_9fb4eb5e2bb172505bfbf6ccce91bf7a</sys_update_name>
+        <sys_updated_by>system</sys_updated_by>
+        <sys_updated_on>2025-12-16 09:16:43</sys_updated_on>
+        <target>macroponent</target>
+        <type>default</type>
+    </sys_ux_client_script>
+</record_update>

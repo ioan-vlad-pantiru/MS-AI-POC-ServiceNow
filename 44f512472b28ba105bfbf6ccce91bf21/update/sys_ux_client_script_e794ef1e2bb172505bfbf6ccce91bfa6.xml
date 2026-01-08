@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_client_script">
+    <sys_ux_client_script action="INSERT_OR_UPDATE">
+        <controller_preset/>
+        <includes>0125e1c223633010b8f7dc1756bf65e7</includes>
+        <macroponent display_value="Record Information - Change SNC">5394ef1e2bb172505bfbf6ccce91bf69</macroponent>
+        <name>contactButtonHandler</name>
+        <preset/>
+        <required_translations>[
+    {
+        "message": "Contact view opened"
+    }
+]</required_translations>
+        <script><![CDATA[/**
+ * @param {params} params
+ * @param {api} params.api
+ * @param {any} params.event
+ * @param {any} params.imports
+ * @param {ApiHelpers} params.helpers
+ */
+function handler({
+    api,
+    event,
+    helpers,
+    imports
+}) {
+    const {
+        getEmptyContactRecord,
+        getFormattedDateText
+    } = imports['sn_sow_chg.SowChangeUtils']();
+
+    const announceContactView = async () => {
+        api.emit('SEISMIC_ARIA_LIVE_REGION_UPDATE_REQUESTED', {
+            message: await helpers.translate('Contact view opened'),
+            type: 'polite'
+        });
+    };
+
+    // build up contact data structure
+    let contact = getEmptyContactRecord();
+    const buttonId = event && event.payload && event.payload.action ? event.payload.action.id : event.elementId;
+    const isAssignedTo = buttonId === 'assigned_to_contact_button' || buttonId === 'assigned_to_contact';
+    const contactRecord = isAssignedTo ? api.data.record_information_change.output.change_request.assigned_to.caller : api.data.record_information_change.output.change_request.requested_by.caller;
+    const subTitle = contactRecord.subtitle;
+
+    if (!contactRecord) {
+        api.setState('selectedContact', contact);
+        api.setState('isContactView', true);
+        announceContactView();
+        return;
+    }
+
+    contact.name = contactRecord.name;
+    contact.avatarUrl = contactRecord.avatar;
+
+    // populate heading badges
+    if (contactRecord.vip && contactRecord.vip.length > 0) {
+        contact.headingBadges.push(contactRecord.vip[0]);
+    }
+
+    const usersLocalTime = getFormattedDateText(null, contactRecord.timeZone, 'h:mm a');
+    contact.headingBadges.push({
+        id: 'localTime',
+        label: usersLocalTime,
+        color: 'low'
+    });
+
+    // populate sub-heading badges
+
+    if (subTitle)
+        contact.subHeadingTitles.push({ label: subTitle });
+
+    // populate contact fields
+    if (contactRecord.location)
+        contact.contactFields.push(contactRecord.location);
+
+    if (contactRecord.address)
+        contact.contactFields.push(contactRecord.address);
+
+    if (contactRecord.phone)
+        contact.contactFields.push(contactRecord.phone);
+
+    if (contactRecord.mobile)
+        contact.contactFields.push(contactRecord.mobile);
+
+    if (contactRecord.mobile_phone)
+        contact.contactFields.push(contactRecord.mobile_phone);
+
+    if (contactRecord.email)
+        contact.contactFields.push(contactRecord.email);
+
+    const intervalId = helpers.timing.setInterval(() => {
+        const updatedlTime = getFormattedDateText(null, contactRecord.timeZone, 'h:mm a');
+        const headingBadges = contact.headingBadges.map((badge) => {
+            if (badge.id === 'localTime')
+                badge.label = updatedlTime;
+
+            return badge;
+        });
+
+        contact.headingBadges = headingBadges;
+        api.setState('selectedContact', { ...contact });
+    }, 30000);
+
+    // keep intervalId in state so the interval can be cleared in back button event handler
+    api.setState('intervalId', intervalId);
+    api.setState('selectedContact', contact);
+    api.setState('isContactView', true);
+    api.emit('MACROPONENT_VIEWPORT_LOAD_REQUESTED', {
+        viewportElementId: 'viewport_chg_contact_card',
+        route: 'contact-card',
+        fields: {
+            table: api.context.props.table,
+            recordSysId: api.context.props.sysId,
+            userSysId: contactRecord.userID
+        },
+        params: {
+            subTitle: subTitle,
+            parent: 'record-info-change',
+            isCtiEnabled: api.data.record.isCtiEnabled
+        }
+    });
+    announceContactView();
+}]]></script>
+        <script_api_version>2.0.0</script_api_version>
+        <sys_class_name>sys_ux_client_script</sys_class_name>
+        <sys_created_by>system</sys_created_by>
+        <sys_created_on>2025-12-16 09:16:12</sys_created_on>
+        <sys_id>e794ef1e2bb172505bfbf6ccce91bfa6</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>contactButtonHandler</sys_name>
+        <sys_package display_value="MS AI PoC" source="x_mukl_ms_ai_poc">44f512472b28ba105bfbf6ccce91bf21</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="MS AI PoC">44f512472b28ba105bfbf6ccce91bf21</sys_scope>
+        <sys_update_name>sys_ux_client_script_e794ef1e2bb172505bfbf6ccce91bfa6</sys_update_name>
+        <sys_updated_by>system</sys_updated_by>
+        <sys_updated_on>2025-12-16 09:16:12</sys_updated_on>
+        <target>macroponent</target>
+        <type>default</type>
+    </sys_ux_client_script>
+</record_update>

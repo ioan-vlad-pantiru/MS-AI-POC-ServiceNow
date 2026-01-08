@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="oauth_entity">
+    <oauth_entity action="INSERT_OR_UPDATE">
+        <access>public</access>
+        <access_token_lifespan>1800</access_token_lifespan>
+        <active>true</active>
+        <auth_code_lifespan>60</auth_code_lifespan>
+        <auth_url/>
+        <certificate_url/>
+        <client_id>fb93bf0125dd4ea5b6c25b0545bd7b90</client_id>
+        <client_secret>﷞﷟﷒cf52d4eb1b1d21104952edb8b04bcbb5﷬﷔1﷬﷭x2NXXC7wHZnrIkRxkPXXbA==oeY3xcZ8Ad2qw8UHSBNZZMxIZKXXrPgw0pNamPDgOKxQ27A03InHNgsmJQJcIDeB﷮﷯</client_secret>
+        <client_type/>
+        <client_uuid>6ad889802ba1fa105bfbf6ccce91bf28</client_uuid>
+        <code_challenge_method>S256</code_challenge_method>
+        <comments/>
+        <default_grant_type>password</default_grant_type>
+        <extend_refresh_token_expiry>false</extend_refresh_token_expiry>
+        <id_token_lifespan>86400</id_token_lifespan>
+        <inbound_grant_type>ropc</inbound_grant_type>
+        <jwt_provider/>
+        <login_url/>
+        <logo_url/>
+        <message_signature_lifespan>60</message_signature_lifespan>
+        <mobile_client>false</mobile_client>
+        <name>AI Chat Backend v3</name>
+        <oauth_api_script/>
+        <protocol_name/>
+        <public_client>false</public_client>
+        <redirect_url/>
+        <refresh_token_lifespan>8640000</refresh_token_lifespan>
+        <refresh_token_url/>
+        <restricted_binding>false</restricted_binding>
+        <revoke_token_url/>
+        <salt/>
+        <send_client_credentials_as>request_body_parameter</send_client_credentials_as>
+        <skip_authorize>false</skip_authorize>
+        <sub_claim>user_name</sub_claim>
+        <sys_class_name>oauth_entity</sys_class_name>
+        <sys_created_by>robert.popa@computacenter.com</sys_created_by>
+        <sys_created_on>2025-11-26 11:53:38</sys_created_on>
+        <sys_id>ead80d802ba1fa105bfbf6ccce91bfd4</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>AI Chat Backend v3</sys_name>
+        <sys_package display_value="MS AI PoC" source="x_mukl_ms_ai_poc">44f512472b28ba105bfbf6ccce91bf21</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="MS AI PoC">44f512472b28ba105bfbf6ccce91bf21</sys_scope>
+        <sys_update_name>oauth_entity_ead80d802ba1fa105bfbf6ccce91bfd4</sys_update_name>
+        <sys_updated_by>robert.popa@computacenter.com</sys_updated_by>
+        <sys_updated_on>2025-11-26 11:53:38</sys_updated_on>
+        <token_format>opaque</token_format>
+        <token_url/>
+        <type>client</type>
+        <use_mutual_auth>false</use_mutual_auth>
+        <use_pkce>false</use_pkce>
+        <user/>
+    </oauth_entity>
+</record_update>

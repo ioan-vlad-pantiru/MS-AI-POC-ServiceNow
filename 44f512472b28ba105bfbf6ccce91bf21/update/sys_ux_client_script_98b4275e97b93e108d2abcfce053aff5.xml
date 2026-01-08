@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_client_script">
+    <sys_ux_client_script action="INSERT_OR_UPDATE">
+        <controller_preset/>
+        <includes>c6a4ead553361110c85addeeff7b1231</includes>
+        <macroponent display_value="Caller Records Default">dcb4275e97b93e108d2abcfce053afd6</macroponent>
+        <name>Get record time and short description</name>
+        <preset/>
+        <required_translations>[]</required_translations>
+        <script><![CDATA[/**
+* @param {params} params
+* @param {api} params.api
+* @param {any} params.event
+* @param {any} params.imports
+* @param {ApiHelpers} params.helpers
+*/
+async function handler({api, event, helpers, imports}) {
+  let data = api.data.get_caller_records.output;
+  let table = api.context.props.table;
+  let recordTimeAndShortDesc = {};
+  let sowDateTimeHelper = imports['sn_sow.SOWDateTimeHelper']();
+  for(const item of data) {
+    let createdOn = item.sys_created_on;
+    let sysId = item.sys_id;
+    let createOnNowDateTime = sowDateTimeHelper.getNowDateTime(createdOn,'YYYY-MM-DD HH:mm:ss');
+    let relativeTimeStr = await sowDateTimeHelper.getRelativeTimeAsync(helpers,createOnNowDateTime);
+    let timeAndShortDesc = relativeTimeStr + " - " + item.short_description;
+    recordTimeAndShortDesc[sysId] = timeAndShortDesc;
+  }
+  api.setState("recordTimeAndShortDesc",recordTimeAndShortDesc);
+}]]></script>
+        <script_api_version>2.0.0</script_api_version>
+        <sys_class_name>sys_ux_client_script</sys_class_name>
+        <sys_created_by>system</sys_created_by>
+        <sys_created_on>2025-12-16 09:16:31</sys_created_on>
+        <sys_id>98b4275e97b93e108d2abcfce053aff5</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Get record time and short description</sys_name>
+        <sys_package display_value="MS AI PoC" source="x_mukl_ms_ai_poc">44f512472b28ba105bfbf6ccce91bf21</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="MS AI PoC">44f512472b28ba105bfbf6ccce91bf21</sys_scope>
+        <sys_update_name>sys_ux_client_script_98b4275e97b93e108d2abcfce053aff5</sys_update_name>
+        <sys_updated_by>system</sys_updated_by>
+        <sys_updated_on>2025-12-16 09:16:31</sys_updated_on>
+        <target>macroponent</target>
+        <type>default</type>
+    </sys_ux_client_script>
+</record_update>

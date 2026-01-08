@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_client_script">
+    <sys_ux_client_script action="INSERT_OR_UPDATE">
+        <controller_preset/>
+        <includes/>
+        <macroponent display_value="Record Information - Change SNC">5394ef1e2bb172505bfbf6ccce91bf69</macroponent>
+        <name>assignedCard</name>
+        <preset/>
+        <required_translations>[]</required_translations>
+        <script><![CDATA[/**
+* @param {params} params
+* @param {api} params.api
+* @param {any} params.event
+* @param {any} params.imports
+* @param {ApiHelpers} params.helpers
+*/
+function handler({api, event, helpers, imports}) {
+	if (!api.data.record_information_change.output || !api.data.record_information_change.output.change_request || !api.data.record_information_change.output.change_request.assigned_to)
+		return;
+
+	const assigned_to = api.data.record_information_change.output.change_request.assigned_to;
+	const assignmentGrp = api.data.record_information_change.output.change_request.assignment_group;
+	const canWrite = api.data.record_information_change.output.change_request.can_write;
+
+	const {
+		NowDateTime
+	} = imports['sn_uxf.core_libraries']();
+
+	const changeState = api.data.record_information_change.output.change_request.state.value;
+
+	api.setState('assignedToField',  [{ label: assigned_to.caller.subtitle || '' }]);
+	api.setState('assignedToHeading', assigned_to.label);
+
+	const assignedToActions = {
+		contact: {
+			hide: true
+		},
+		reassign: {
+			hide: true
+		},
+		assign: {
+			label: assigned_to.labelAction,
+			hide: true
+		}
+	};
+
+	let assignedToSecondaryAction = null;
+	const assignedToPopulated = !!assigned_to.sysId;
+	if (canWrite)
+		assignedToActions.assign.hide = assignedToPopulated;
+
+	if (canWrite &&assignedToPopulated && changeState && !['0', '3', '4'].includes(changeState))
+		assignedToActions.reassign.hide = false;
+
+	const secondaryActionItems = [];
+
+	if (assignedToPopulated)
+		if (assignedToActions.reassign.hide)
+			assignedToActions.contact.hide = false;
+		else
+			secondaryActionItems.push({
+				id: 'assigned_to_contact',
+				label: assigned_to.actions.contactAction.label
+			});
+
+	if (secondaryActionItems.length > 0)
+		assignedToSecondaryAction = [{
+			id: 'assigned_to_secondary_actions',
+			label: assigned_to.actions.label,
+			icon: 'ellipsis-v-outline',
+			items: assignedToActions.reassign.hide ? null : secondaryActionItems
+		}];
+
+	let assignmentGrpPopulated = false;
+	if (assignmentGrp.sysId && !assignedToPopulated) {
+		assignmentGrpPopulated = true;
+		assignedToActions.assign.hide = true;
+		api.setState('assignedToSecondaryAction', []);
+		if (canWrite && changeState && !['0', '3', '4'].includes(changeState))
+			assignedToActions.reassign.hide = false;
+	}
+
+	api.setState('assignedToPopulated', assignedToPopulated);
+	api.setState('assignmentGrpPopulated', assignmentGrpPopulated);
+	api.setState('assignedToActions', assignedToActions);
+	api.setState('assignedToSecondaryAction', assignedToSecondaryAction);
+}]]></script>
+        <script_api_version>2.0.0</script_api_version>
+        <sys_class_name>sys_ux_client_script</sys_class_name>
+        <sys_created_by>system</sys_created_by>
+        <sys_created_on>2025-12-16 09:16:12</sys_created_on>
+        <sys_id>ef94ef1e2bb172505bfbf6ccce91bf9e</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>assignedCard</sys_name>
+        <sys_package display_value="MS AI PoC" source="x_mukl_ms_ai_poc">44f512472b28ba105bfbf6ccce91bf21</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="MS AI PoC">44f512472b28ba105bfbf6ccce91bf21</sys_scope>
+        <sys_update_name>sys_ux_client_script_ef94ef1e2bb172505bfbf6ccce91bf9e</sys_update_name>
+        <sys_updated_by>system</sys_updated_by>
+        <sys_updated_on>2025-12-16 09:16:12</sys_updated_on>
+        <target>macroponent</target>
+        <type>default</type>
+    </sys_ux_client_script>
+</record_update>

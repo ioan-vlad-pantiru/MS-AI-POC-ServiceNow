@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ws_operation">
+    <sys_ws_operation action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <consumes>application/json,application/xml,text/xml</consumes>
+        <consumes_customized>false</consumes_customized>
+        <default_operation_uri>/api/x_mukl_ms_ai_poc/agent_api/chat</default_operation_uri>
+        <enforce_acl/>
+        <http_method>POST</http_method>
+        <name>Chat</name>
+        <operation_script><![CDATA[(function process(/*RESTAPIRequest*/ request, /*RESTAPIResponse*/ response) {
+    
+    try {
+        // Get user message from request
+        var requestBody = request.body.data;
+        var userMessage = requestBody.message || '';
+        
+        if (!userMessage) {
+            response.setStatus(400);
+            return {
+                success: false,
+                error: 'Message is required'
+            };
+        }
+        
+        // Get ServiceNow credentials
+        // Option 1: From system properties (recommended)
+        var instance = gs.getProperty('ai.agent.instance'); // e.g., https://dev12345.service-now.com
+        var username = gs.getProperty('ai.agent.username');
+        var password = gs.getProperty('ai.agent.password');
+        
+        // Option 2: From encrypted custom table (more secure)
+        // var credTable = new GlideRecord('u_ai_agent_credentials');
+        // credTable.addQuery('u_active', true);
+        // credTable.query();
+        // if (credTable.next()) {
+        //     instance = credTable.getValue('u_instance');
+        //     username = credTable.getValue('u_username');
+        //     password = credTable.getDecryptedValue('u_password');
+        // }
+        
+        // Option 3: From user session (per-user credentials)
+        // var userProfile = new GlideRecord('u_user_snow_credentials');
+        // userProfile.addQuery('u_user', gs.getUserID());
+        // userProfile.query();
+        // if (userProfile.next()) {
+        //     instance = userProfile.getValue('u_instance');
+        //     username = userProfile.getValue('u_username');
+        //     password = userProfile.getDecryptedValue('u_password');
+        // }
+        
+        if (!instance || !username || !password) {
+            response.setStatus(400);
+            return {
+                success: false,
+                error: 'ServiceNow credentials not configured. Contact your administrator.'
+            };
+        }
+        
+        // Prepare request to AI Agent
+        var agentRequest = new sn_ws.RESTMessageV2();
+        
+        // Production URL
+        // agentRequest.setEndpoint('https://ms-ai-poc-api.ccrolabs.com/chat');
+        
+        // For local testing:
+        agentRequest.setEndpoint('http://localhost:8000/chat');
+        
+        agentRequest.setHttpMethod('POST');
+        agentRequest.setRequestHeader('Content-Type', 'application/json');
+        
+        // Build payload with credentials
+        var payload = {
+            message: userMessage,
+            thread_id: requestBody.thread_id || null,
+            servicenow_credentials: {
+                instance: instance,
+                username: username,
+                password: password
+            }
+        };
+        
+        gs.info('AI Agent Request: Sending message to agent for user: ' + gs.getUserName());
+        agentRequest.setRequestBody(JSON.stringify(payload));
+        
+        // Execute request
+        var agentResponse = agentRequest.execute();
+        var statusCode = agentResponse.getStatusCode();
+        var responseBody = agentResponse.getBody();
+        
+        gs.info('AI Agent Response: Status ' + statusCode);
+        
+        if (statusCode == 200) {
+            var result = JSON.parse(responseBody);
+            
+            // Log successful interaction
+            gs.info('AI Agent Success: Response received for thread_id: ' + result.thread_id);
+            
+            response.setStatus(200);
+            return {
+                success: true,
+                response: result.response,
+                thread_id: result.thread_id,
+                intermediate_steps: result.intermediate_steps || []
+            };
+        } else {
+            gs.error('AI Agent Error: Status ' + statusCode + ', Response: ' + responseBody);
+            response.setStatus(statusCode);
+            return {
+                success: false,
+                error: 'AI Agent returned status: ' + statusCode,
+                details: responseBody
+            };
+        }
+        
+    } catch (e) {
+        gs.error('AI Agent Exception: ' + e.message);
+        gs.error('Stack trace: ' + e.stack);
+        response.setStatus(500);
+        return {
+            success: false,
+            error: 'Internal error: ' + e.message
+        };
+    }
+    
+})(request, response);]]></operation_script>
+        <operation_uri>/api/x_mukl_ms_ai_poc/v1/agent_api/chat</operation_uri>
+        <produces>application/json,application/xml,text/xml</produces>
+        <produces_customized>false</produces_customized>
+        <relative_path>/chat</relative_path>
+        <request_example/>
+        <requires_acl_authorization>true</requires_acl_authorization>
+        <requires_authentication>true</requires_authentication>
+        <requires_snc_internal_role>true</requires_snc_internal_role>
+        <short_description/>
+        <sys_class_name>sys_ws_operation</sys_class_name>
+        <sys_created_by>vlad.pantiru@computacenter.com</sys_created_by>
+        <sys_created_on>2025-11-17 11:14:19</sys_created_on>
+        <sys_id>a659aa012bd1f2105bfbf6ccce91bfad</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_name>Chat</sys_name>
+        <sys_package display_value="MS AI PoC" source="x_mukl_ms_ai_poc">44f512472b28ba105bfbf6ccce91bf21</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="MS AI PoC">44f512472b28ba105bfbf6ccce91bf21</sys_scope>
+        <sys_update_name>sys_ws_operation_a659aa012bd1f2105bfbf6ccce91bfad</sys_update_name>
+        <sys_updated_by>vlad.pantiru@computacenter.com</sys_updated_by>
+        <sys_updated_on>2025-12-22 09:12:40</sys_updated_on>
+        <web_service_definition display_value="Agent API">90999b362bcd36d05bfbf6ccce91bf98</web_service_definition>
+        <web_service_version display_value="v1">965dde189706f6508d2abcfce053afc3</web_service_version>
+    </sys_ws_operation>
+</record_update>

@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_client_script">
+    <sys_ux_client_script action="INSERT_OR_UPDATE">
+        <controller_preset/>
+        <includes/>
+        <macroponent display_value="Device drilldown SNC">29a4a35e2bb172505bfbf6ccce91bf03</macroponent>
+        <name>device_info/items</name>
+        <preset/>
+        <required_translations>[
+    {
+        "message": "Type"
+    },
+    {
+        "message": "Not Available"
+    },
+    {
+        "message": "Email Id"
+    },
+    {
+        "message": "Phone number"
+    }
+]</required_translations>
+        <script><![CDATA[/**
+  * @param {params} params
+  * @param {api} params.api
+  * @param {TransformApiHelpers} params.helpers
+  */
+function evaluateProperty({api, helpers}) {
+	let deviceType = api.context.props.deviceType;
+	if (deviceType !== 'Email' && deviceType !== 'Voice' && deviceType !== 'SMS') return;
+	let deviceValue = api.context.props.deviceValue;
+	let items = [
+		{
+			"label": helpers.translateSync("Type"),
+			"value": {
+				"type": "string",
+				"value": deviceType
+			}
+		}];
+	if (deviceValue) {
+		items.push({
+			"label": "",
+			"value": {
+				"type": "text-link",
+				"label": deviceValue,
+				"href": ""
+			}
+		});
+	} else {
+		items.push({
+			"label": "",
+			"value": {
+				"type": "string",
+				"value": helpers.translateSync("Not Available")
+			}
+		});
+	}
+
+	if (deviceType === 'Email') {
+		items[1].label = helpers.translateSync("Email Id");
+		if (deviceValue) items[1].value.href = "mailto:" + deviceValue;
+	} else if (deviceType === 'Voice') {
+		items[1].label = helpers.translateSync("Phone number");
+		if (deviceValue) items[1].value.href = "tel:" + deviceValue;
+	} else if (deviceType === 'SMS') {
+		items[1].label = helpers.translateSync("Phone number");
+		if (deviceValue) items[1].value.href = "sms:" + deviceValue;
+	}
+	return items;
+}]]></script>
+        <script_api_version>2.0.0</script_api_version>
+        <sys_class_name>sys_ux_client_script</sys_class_name>
+        <sys_created_by>system</sys_created_by>
+        <sys_created_on>2025-12-16 09:16:20</sys_created_on>
+        <sys_id>a1a4a35e2bb172505bfbf6ccce91bf07</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>device_info/items</sys_name>
+        <sys_package display_value="MS AI PoC" source="x_mukl_ms_ai_poc">44f512472b28ba105bfbf6ccce91bf21</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="MS AI PoC">44f512472b28ba105bfbf6ccce91bf21</sys_scope>
+        <sys_update_name>sys_ux_client_script_a1a4a35e2bb172505bfbf6ccce91bf07</sys_update_name>
+        <sys_updated_by>system</sys_updated_by>
+        <sys_updated_on>2025-12-16 09:16:20</sys_updated_on>
+        <target>macroponent</target>
+        <type>transform</type>
+    </sys_ux_client_script>
+</record_update>

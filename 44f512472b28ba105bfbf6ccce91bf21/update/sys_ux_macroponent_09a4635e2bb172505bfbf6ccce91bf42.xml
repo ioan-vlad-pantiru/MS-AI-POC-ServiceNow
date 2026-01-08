@@ -1,0 +1,1103 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_macroponent">
+    <sys_ux_macroponent action="INSERT_OR_UPDATE">
+        <associated_types/>
+        <bundles/>
+        <category>page</category>
+        <component_dependencies/>
+        <composition>[
+    {
+        "definition": {
+            "id": "d356d14b6e293a3020a244b63d278d8f",
+            "type": "MACROPONENT"
+        },
+        "elementId": "header",
+        "elementLabel": "Header",
+        "eventMappings": [],
+        "extensionPoints": [],
+        "isHero": false,
+        "isHidden": {
+            "type": "JSON_LITERAL",
+            "value": null
+        },
+        "isNonDestructive": false,
+        "items": [],
+        "overrides": {
+            "composition": [
+                {
+                    "definition": {
+                        "id": "1f6e0643eca7a637e36bd7833549ec9e",
+                        "type": "MACROPONENT"
+                    },
+                    "elementId": "header_text",
+                    "elementLabel": "Header Text",
+                    "eventMappings": [],
+                    "extensionPoints": [],
+                    "isHero": false,
+                    "isHidden": {
+                        "type": "JSON_LITERAL",
+                        "value": null
+                    },
+                    "isNonDestructive": false,
+                    "items": [],
+                    "overrides": null,
+                    "propertyValues": {
+                        "hasNoMargin": {
+                            "type": "JSON_LITERAL",
+                            "value": true
+                        },
+                        "label": {
+                            "type": "TRANSLATION_LITERAL",
+                            "value": {
+                                "code": null,
+                                "comment": "",
+                                "message": "On-call Escalations"
+                            }
+                        },
+                        "level": {
+                            "type": "JSON_LITERAL",
+                            "value": "2"
+                        },
+                        "variant": {
+                            "type": "JSON_LITERAL",
+                            "value": "header-secondary"
+                        },
+                        "wontWrap": {
+                            "type": "JSON_LITERAL",
+                            "value": false
+                        }
+                    },
+                    "slot": null,
+                    "styles": {}
+                },
+                {
+                    "definition": {
+                        "id": "d356d14b6e293a3020a244b63d278d8f",
+                        "type": "MACROPONENT"
+                    },
+                    "elementId": "active_container",
+                    "elementLabel": "Active Container",
+                    "eventMappings": [],
+                    "extensionPoints": [],
+                    "isHero": false,
+                    "isHidden": {
+                        "script": {
+                            "apiVersion": "2.0.0",
+                            "controllerElementId": null,
+                            "inlineScript": null,
+                            "scriptSysId": "0da4635e2bb172505bfbf6ccce91bf61",
+                            "target": null
+                        },
+                        "type": "CLIENT_TRANSFORM_SCRIPT"
+                    },
+                    "isNonDestructive": false,
+                    "items": [],
+                    "overrides": {
+                        "composition": [
+                            {
+                                "definition": {
+                                    "id": "7fdccde954f753ae89139c6c24551be5",
+                                    "type": "MACROPONENT"
+                                },
+                                "elementId": "active_status",
+                                "elementLabel": "Active status",
+                                "eventMappings": [],
+                                "extensionPoints": [],
+                                "isHero": false,
+                                "isHidden": {
+                                    "type": "JSON_LITERAL",
+                                    "value": null
+                                },
+                                "isNonDestructive": false,
+                                "items": [],
+                                "overrides": null,
+                                "propertyValues": {
+                                    "color": {
+                                        "script": {
+                                            "apiVersion": "2.0.0",
+                                            "controllerElementId": null,
+                                            "inlineScript": null,
+                                            "scriptSysId": "05a4635e2bb172505bfbf6ccce91bf46",
+                                            "target": null
+                                        },
+                                        "type": "CLIENT_TRANSFORM_SCRIPT"
+                                    },
+                                    "icon": {
+                                        "type": "JSON_LITERAL",
+                                        "value": "circle-fill"
+                                    },
+                                    "label": {
+                                        "type": "TRANSLATION_LITERAL",
+                                        "value": {
+                                            "code": null,
+                                            "comment": "",
+                                            "message": "Active"
+                                        }
+                                    },
+                                    "variant": {
+                                        "type": "JSON_LITERAL",
+                                        "value": "secondary"
+                                    }
+                                },
+                                "slot": null,
+                                "styles": {}
+                            }
+                        ],
+                        "layout": {
+                            "default": {
+                                "children": null,
+                                "isInline": null,
+                                "items": [
+                                    {
+                                        "element_id": "active_status",
+                                        "styles": {
+                                            "background-color": "RGB(var(--now-color_grouped--green-1, 185, 200, 171))",
+                                            "border-radius": "var(--now-static-space--xs)",
+                                            "max-width": "4.375rem",
+                                            "overflow": "hidden",
+                                            "padding": "var(--now-static-space--xxs) var(--now-static-space--xs)",
+                                            "text-overflow": "ellipsis",
+                                            "white-space": "nowrap"
+                                        }
+                                    }
+                                ],
+                                "root": null,
+                                "rules": null,
+                                "styles": {
+                                    "display": "flex",
+                                    "flex-direction": "column"
+                                },
+                                "templateId": "5832fd4d53c31010e6bcddeeff7b12db",
+                                "type": "flex"
+                            },
+                            "version": "3.0.0"
+                        }
+                    },
+                    "propertyValues": {
+                        "ariaRegionHeadingLevel": {
+                            "type": "JSON_LITERAL",
+                            "value": "1"
+                        },
+                        "ariaRegionName": {
+                            "type": "TRANSLATION_LITERAL",
+                            "value": {
+                                "code": null,
+                                "comment": "",
+                                "message": ""
+                            }
+                        },
+                        "ariaRole": {
+                            "type": "JSON_LITERAL",
+                            "value": ""
+                        },
+                        "includeAriaHeading": {
+                            "type": "JSON_LITERAL",
+                            "value": false
+                        },
+                        "type": {
+                            "type": "JSON_LITERAL",
+                            "value": "section"
+                        }
+                    },
+                    "slot": null,
+                    "styles": {
+                        "background-color": "RGB(var(--now-color_grouped--green-1, 185, 200, 171))",
+                        "border-radius": "var(--now-static-space--xs)",
+                        "max-height": "fit-content",
+                        "width": "fit-content"
+                    }
+                }
+            ],
+            "layout": {
+                "default": {
+                    "children": null,
+                    "isInline": null,
+                    "items": [
+                        {
+                            "element_id": "header_text",
+                            "styles": {
+                                "margin-bottom": "var(--now-static-space--sm)"
+                            }
+                        },
+                        {
+                            "element_id": "active_container",
+                            "styles": {}
+                        }
+                    ],
+                    "root": null,
+                    "rules": null,
+                    "styles": {
+                        "align-items": "baseline",
+                        "display": "flex",
+                        "flex-direction": "row",
+                        "justify-content": "space-between",
+                        "padding": "var(--now-static-space--xl)",
+                        "padding-top": "var(--now-static-space--md)"
+                    },
+                    "templateId": "5832fd4d53c31010e6bcddeeff7b12db",
+                    "type": "flex"
+                },
+                "version": "3.0.0"
+            }
+        },
+        "propertyValues": {
+            "ariaRegionHeadingLevel": {
+                "type": "JSON_LITERAL",
+                "value": "1"
+            },
+            "ariaRegionName": {
+                "type": "TRANSLATION_LITERAL",
+                "value": {
+                    "code": null,
+                    "comment": "",
+                    "message": ""
+                }
+            },
+            "ariaRole": {
+                "type": "JSON_LITERAL",
+                "value": ""
+            },
+            "includeAriaHeading": {
+                "type": "JSON_LITERAL",
+                "value": false
+            },
+            "type": {
+                "type": "JSON_LITERAL",
+                "value": "section"
+            }
+        },
+        "slot": null,
+        "styles": {
+            "flex-grow": "0",
+            "flex-shrink": "0",
+            "width": "100%",
+            "z-index": "1"
+        }
+    },
+    {
+        "definition": {
+            "id": "dc87bcee22259d229390a8da7fb7b0b3",
+            "type": "MACROPONENT"
+        },
+        "elementId": "esc_loader",
+        "elementLabel": "Escalation Loader",
+        "eventMappings": [],
+        "extensionPoints": [],
+        "isHero": false,
+        "isHidden": {
+            "script": {
+                "apiVersion": "2.0.0",
+                "controllerElementId": null,
+                "inlineScript": null,
+                "scriptSysId": "05a4635e2bb172505bfbf6ccce91bf64",
+                "target": null
+            },
+            "type": "CLIENT_TRANSFORM_SCRIPT"
+        },
+        "isNonDestructive": false,
+        "items": [],
+        "overrides": null,
+        "propertyValues": {
+            "action": {
+                "type": "JSON_LITERAL",
+                "value": null
+            },
+            "label": {
+                "type": "JSON_LITERAL",
+                "value": null
+            },
+            "size": {
+                "type": "JSON_LITERAL",
+                "value": "lg"
+            }
+        },
+        "slot": null,
+        "styles": {}
+    },
+    {
+        "definition": {
+            "id": "d356d14b6e293a3020a244b63d278d8f",
+            "type": "MACROPONENT"
+        },
+        "elementId": "empty_state",
+        "elementLabel": "Empty state",
+        "eventMappings": [],
+        "extensionPoints": [],
+        "isHero": false,
+        "isHidden": {
+            "script": {
+                "apiVersion": "2.0.0",
+                "controllerElementId": null,
+                "inlineScript": null,
+                "scriptSysId": "0da4635e2bb172505bfbf6ccce91bf5c",
+                "target": null
+            },
+            "type": "CLIENT_TRANSFORM_SCRIPT"
+        },
+        "isNonDestructive": false,
+        "items": [],
+        "overrides": {
+            "composition": [
+                {
+                    "definition": {
+                        "id": "662976af6c955da3e57c70f51a709e88",
+                        "type": "MACROPONENT"
+                    },
+                    "elementId": "empty_state_illustration",
+                    "elementLabel": "Empty state illustration",
+                    "eventMappings": [],
+                    "extensionPoints": [],
+                    "isHero": false,
+                    "isHidden": {
+                        "type": "JSON_LITERAL",
+                        "value": null
+                    },
+                    "isNonDestructive": false,
+                    "items": [],
+                    "overrides": null,
+                    "propertyValues": {
+                        "alt": {
+                            "type": "JSON_LITERAL",
+                            "value": ""
+                        },
+                        "illustration": {
+                            "type": "JSON_LITERAL",
+                            "value": "no-data"
+                        },
+                        "size": {
+                            "type": "JSON_LITERAL",
+                            "value": "md"
+                        }
+                    },
+                    "slot": null,
+                    "styles": {}
+                },
+                {
+                    "definition": {
+                        "id": "4335ba6dca80378f7ba7a67cd6667bec",
+                        "type": "MACROPONENT"
+                    },
+                    "elementId": "empty_state_text",
+                    "elementLabel": "Empty state text",
+                    "eventMappings": [],
+                    "extensionPoints": [],
+                    "isHero": false,
+                    "isHidden": {
+                        "type": "JSON_LITERAL",
+                        "value": null
+                    },
+                    "isNonDestructive": false,
+                    "items": [],
+                    "overrides": null,
+                    "propertyValues": {
+                        "css": {
+                            "type": "JSON_LITERAL",
+                            "value": "* {\n    font-weight: 500;\n    font-size: 16px;\n }"
+                        },
+                        "tag": {
+                            "type": "JSON_LITERAL",
+                            "value": "span"
+                        },
+                        "text": {
+                            "script": {
+                                "apiVersion": "2.0.0",
+                                "controllerElementId": null,
+                                "inlineScript": null,
+                                "scriptSysId": "45a4635e2bb172505bfbf6ccce91bf4b",
+                                "target": null
+                            },
+                            "type": "CLIENT_TRANSFORM_SCRIPT"
+                        }
+                    },
+                    "slot": null,
+                    "styles": {}
+                }
+            ],
+            "layout": {
+                "default": {
+                    "children": null,
+                    "isInline": null,
+                    "items": [
+                        {
+                            "element_id": "empty_state_illustration",
+                            "styles": {}
+                        },
+                        {
+                            "element_id": "empty_state_text",
+                            "styles": {
+                                "text-align": "center"
+                            }
+                        }
+                    ],
+                    "root": null,
+                    "rules": null,
+                    "styles": {
+                        "display": "flex",
+                        "flex-direction": "column",
+                        "padding-top": "var(--now-static-space--xl)"
+                    },
+                    "templateId": "5832fd4d53c31010e6bcddeeff7b12db",
+                    "type": "flex"
+                },
+                "version": "3.0.0"
+            }
+        },
+        "propertyValues": {
+            "ariaRegionHeadingLevel": {
+                "type": "JSON_LITERAL",
+                "value": "1"
+            },
+            "ariaRegionName": {
+                "type": "TRANSLATION_LITERAL",
+                "value": {
+                    "code": null,
+                    "comment": "",
+                    "message": ""
+                }
+            },
+            "ariaRole": {
+                "type": "JSON_LITERAL",
+                "value": ""
+            },
+            "includeAriaHeading": {
+                "type": "JSON_LITERAL",
+                "value": false
+            },
+            "type": {
+                "type": "JSON_LITERAL",
+                "value": "section"
+            }
+        },
+        "slot": null,
+        "styles": {
+            "flex-basis": "100%",
+            "width": "100%"
+        }
+    },
+    {
+        "definition": {
+            "id": "MACROPONENT_VIEWPORT_HEADLESS",
+            "type": "MACROPONENT_VIEWPORT_HEADLESS"
+        },
+        "elementId": "escalation_card_container",
+        "elementLabel": "Escalation Card Container",
+        "eventMappings": [],
+        "extensionPoints": [],
+        "isHero": false,
+        "isHidden": {
+            "script": {
+                "apiVersion": "2.0.0",
+                "controllerElementId": null,
+                "inlineScript": null,
+                "scriptSysId": "05a4635e2bb172505bfbf6ccce91bf5f",
+                "target": null
+            },
+            "type": "CLIENT_TRANSFORM_SCRIPT"
+        },
+        "isNonDestructive": false,
+        "items": [],
+        "overrides": null,
+        "propertyValues": {
+            "dynamicTabData": ""
+        },
+        "slot": "",
+        "styles": {}
+    }
+]</composition>
+        <da_relay_models/>
+        <data>[
+    {
+        "cachePolicy": null,
+        "definition": {
+            "id": "fd93776c87e25110a4b9ca29dabb3568",
+            "type": "TRANSFORM"
+        },
+        "dependencies": {},
+        "elementId": "oncall_escalation_details",
+        "elementLabel": "On-Call Escalation Details",
+        "eventMappings": [
+            {
+                "eventMappingId": "claoaahnddvaabbfuddbhhsffreebkrpr",
+                "isConfiguration": false,
+                "offRowStorageId": null,
+                "sourceEventApiName": "sn_uxf.DATA_FETCH_SUCCEEDED",
+                "sourceEventCorrelationId": null,
+                "sourceEventDefinition": {
+                    "apiName": "sn_uxf.DATA_FETCH_SUCCEEDED",
+                    "id": null,
+                    "type": "UXEVENT"
+                },
+                "sourceEventSysId": null,
+                "targets": [
+                    {
+                        "broker": null,
+                        "clientScript": {
+                            "sysId": "4da4635e2bb172505bfbf6ccce91bf48"
+                        },
+                        "conditional": null,
+                        "declarativeAction": null,
+                        "event": null,
+                        "operation": null,
+                        "targetId": "claoaahnddvaabbfvddbhhsrtffrmzaagg",
+                        "type": "CLIENT_SCRIPT"
+                    }
+                ]
+            }
+        ],
+        "inputValues": {
+            "source": {
+                "binding": {
+                    "address": [
+                        "source"
+                    ],
+                    "category": "props"
+                },
+                "type": "CONTEXT_BINDING"
+            },
+            "table": {
+                "binding": {
+                    "address": [
+                        "table"
+                    ],
+                    "category": "props"
+                },
+                "type": "CONTEXT_BINDING"
+            }
+        },
+        "readEvaluationMode": "EAGER"
+    },
+    {
+        "cachePolicy": null,
+        "definition": {
+            "id": "bba46ec077223010f5025df90f5a9920",
+            "type": "CLIENT_STATE"
+        },
+        "dependencies": {},
+        "elementId": "escalation_record_watcher",
+        "elementLabel": "Escalation Record Watcher",
+        "eventMappings": [
+            {
+                "eventMappingId": "clbccjsjjmraaddvrddbhhtoewrixzb",
+                "isConfiguration": false,
+                "offRowStorageId": null,
+                "sourceEventApiName": "sn_record_watcher.RECORD_WATCHER#MESSAGE_RECEIVED",
+                "sourceEventCorrelationId": null,
+                "sourceEventDefinition": {
+                    "apiName": "sn_record_watcher.RECORD_WATCHER#MESSAGE_RECEIVED",
+                    "id": null,
+                    "type": "UXEVENT"
+                },
+                "sourceEventSysId": null,
+                "targets": [
+                    {
+                        "broker": null,
+                        "clientScript": {
+                            "sysId": "05a4635e2bb172505bfbf6ccce91bf5a"
+                        },
+                        "conditional": null,
+                        "declarativeAction": null,
+                        "event": null,
+                        "operation": null,
+                        "targetId": "clbffiiggbbeetaabbboddbhhwhecfddsghh",
+                        "type": "CLIENT_SCRIPT"
+                    }
+                ]
+            }
+        ],
+        "inputValues": {
+            "filterConditions": {
+                "transform": {
+                    "operands": {
+                        "container": [
+                            {
+                                "type": "JSON_LITERAL",
+                                "value": "table="
+                            },
+                            {
+                                "binding": {
+                                    "address": [
+                                        "table"
+                                    ],
+                                    "category": "props"
+                                },
+                                "type": "CONTEXT_BINDING"
+                            },
+                            {
+                                "type": "JSON_LITERAL",
+                                "value": "^source="
+                            },
+                            {
+                                "binding": {
+                                    "address": [
+                                        "source"
+                                    ],
+                                    "category": "props"
+                                },
+                                "type": "CONTEXT_BINDING"
+                            }
+                        ],
+                        "type": "LIST_CONTAINER"
+                    },
+                    "operator": "CONCAT"
+                },
+                "type": "CLIENT_TRANSFORM"
+            },
+            "subscribe": {
+                "type": "JSON_LITERAL",
+                "value": true
+            },
+            "table": {
+                "type": "JSON_LITERAL",
+                "value": "on_call_escalation"
+            }
+        },
+        "readEvaluationMode": "EAGER"
+    },
+    {
+        "cachePolicy": null,
+        "definition": {
+            "id": "bba46ec077223010f5025df90f5a9920",
+            "type": "CLIENT_STATE"
+        },
+        "dependencies": {},
+        "elementId": "escalation_level_record_watcher",
+        "elementLabel": "Escalation Level Record Watcher",
+        "eventMappings": [
+            {
+                "eventMappingId": "clbcckddwdkaaeeccaaddbhhtccggotggaaaaj",
+                "isConfiguration": false,
+                "offRowStorageId": null,
+                "sourceEventApiName": "sn_record_watcher.RECORD_WATCHER#MESSAGE_RECEIVED",
+                "sourceEventCorrelationId": null,
+                "sourceEventDefinition": {
+                    "apiName": "sn_record_watcher.RECORD_WATCHER#MESSAGE_RECEIVED",
+                    "id": null,
+                    "type": "UXEVENT"
+                },
+                "sourceEventSysId": null,
+                "targets": [
+                    {
+                        "broker": null,
+                        "clientScript": {
+                            "sysId": "05a4635e2bb172505bfbf6ccce91bf5a"
+                        },
+                        "conditional": null,
+                        "declarativeAction": null,
+                        "event": null,
+                        "operation": null,
+                        "targetId": "clbffiijjjvzaabbdhddbhhwhffeephvir",
+                        "type": "CLIENT_SCRIPT"
+                    }
+                ]
+            }
+        ],
+        "inputValues": {
+            "filterConditions": {
+                "transform": {
+                    "operands": {
+                        "container": [
+                            {
+                                "type": "JSON_LITERAL",
+                                "value": "escalation.source="
+                            },
+                            {
+                                "binding": {
+                                    "address": [
+                                        "source"
+                                    ],
+                                    "category": "props"
+                                },
+                                "type": "CONTEXT_BINDING"
+                            },
+                            {
+                                "type": "JSON_LITERAL",
+                                "value": "^escalation.table="
+                            },
+                            {
+                                "binding": {
+                                    "address": [
+                                        "table"
+                                    ],
+                                    "category": "props"
+                                },
+                                "type": "CONTEXT_BINDING"
+                            }
+                        ],
+                        "type": "LIST_CONTAINER"
+                    },
+                    "operator": "CONCAT"
+                },
+                "type": "CLIENT_TRANSFORM"
+            },
+            "subscribe": {
+                "type": "JSON_LITERAL",
+                "value": true
+            },
+            "table": {
+                "type": "JSON_LITERAL",
+                "value": "on_call_escalation_level"
+            }
+        },
+        "readEvaluationMode": "EAGER"
+    }
+]</data>
+        <description/>
+        <disable_auto_reflow>false</disable_auto_reflow>
+        <dispatched_events>81a4635e2bb172505bfbf6ccce91bf67,c9a4635e2bb172505bfbf6ccce91bf69,05a4635e2bb172505bfbf6ccce91bf6c</dispatched_events>
+        <ext_controller_dep/>
+        <extends display_value="Page Template">19be392623033300f4b4c50947bf65ba</extends>
+        <extension_point/>
+        <form_factors>{}</form_factors>
+        <handled_events>ccd189b5b8831110f877661228345695,1d08bedd978f1110669dfe8c1253afca</handled_events>
+        <interactions/>
+        <interfaces/>
+        <internal_event_mappings>{
+    "sn_sow_on_call.OPEN_DEVICE_DRILLDOWN_MODAL": [
+        {
+            "broker": null,
+            "clientScript": null,
+            "conditional": null,
+            "declarativeAction": null,
+            "event": {
+                "apiName": "x_mukl_ms_ai_poc.OPEN_DEVICE_DRILLDOWN_MODAL_RELAY_09a4635e2bb172505bfbf6ccce91bf42",
+                "payload": {
+                    "container": {
+                        "deviceInfo": {
+                            "binding": {
+                                "address": [
+                                    "deviceInfo"
+                                ]
+                            },
+                            "type": "EVENT_PAYLOAD_BINDING"
+                        }
+                    },
+                    "type": "MAP_CONTAINER"
+                },
+                "sysId": "7b12d9f5b8c31110f877661228345689"
+            },
+            "operation": null,
+            "targetId": "clajjkvwulaaccmbddbhhsdddjhhkhsr",
+            "type": "EVENT"
+        }
+    ],
+    "sn_sow_on_call.OPEN_MODAL_HANDLER": [
+        {
+            "broker": null,
+            "clientScript": null,
+            "conditional": null,
+            "declarativeAction": null,
+            "event": {
+                "apiName": "x_mukl_ms_ai_poc.OPEN_MODAL_HANDLER_RELAY_09a4635e2bb172505bfbf6ccce91bf42",
+                "payload": {
+                    "container": {
+                        "fieldsValues": {
+                            "binding": {
+                                "address": [
+                                    "fieldsValues"
+                                ]
+                            },
+                            "type": "EVENT_PAYLOAD_BINDING"
+                        }
+                    },
+                    "type": "MAP_CONTAINER"
+                },
+                "sysId": "cbda700e480b1110f877668fb904316e"
+            },
+            "operation": null,
+            "targetId": "claakjmetaaddmpddbhhsccyiifflvjv",
+            "type": "EVENT"
+        }
+    ]
+}</internal_event_mappings>
+        <layout>{
+    "default": {
+        "children": null,
+        "isInline": null,
+        "items": [
+            {
+                "element_id": "header",
+                "styles": {}
+            },
+            {
+                "element_id": "esc_loader",
+                "styles": {
+                    "padding-top": "var(--now-static-space--3xl)"
+                }
+            },
+            {
+                "element_id": "empty_state",
+                "styles": {}
+            },
+            {
+                "element_id": "escalation_card_container",
+                "styles": {
+                    "display": "flex",
+                    "flex-basis": "auto",
+                    "flex-direction": "column",
+                    "flex-grow": "1",
+                    "flex-shrink": "1",
+                    "overflow-y": "auto",
+                    "width": "100%"
+                }
+            }
+        ],
+        "root": null,
+        "rules": null,
+        "styles": {
+            "background": "rgb(var(--now-color_surface--brand-1))",
+            "flex-direction": "column",
+            "height": "100%"
+        },
+        "templateId": "5832fd4d53c31010e6bcddeeff7b12db",
+        "type": "flex"
+    },
+    "version": "3.0.0"
+}</layout>
+        <macroponent_dependencies/>
+        <name>On-call Escalations default subpage default</name>
+        <output_prop_mapping/>
+        <props>[
+    {
+        "defaultValue": null,
+        "description": "",
+        "disabled": false,
+        "fieldType": "string",
+        "label": "Table",
+        "mandatory": false,
+        "name": "table",
+        "readOnly": false,
+        "selectable": false,
+        "typeMetadata": null,
+        "valueType": "string"
+    },
+    {
+        "defaultValue": null,
+        "description": "",
+        "disabled": false,
+        "fieldType": "string",
+        "label": "source",
+        "mandatory": false,
+        "name": "source",
+        "readOnly": false,
+        "selectable": false,
+        "typeMetadata": null,
+        "valueType": "string"
+    }
+]</props>
+        <required_translations>[ {
+  "message" : "Active",
+  "code" : "",
+  "comment" : ""
+}, {
+  "message" : "On-call Escalations",
+  "code" : "",
+  "comment" : ""
+} ]</required_translations>
+        <root_component/>
+        <root_component_config>{}</root_component_config>
+        <root_component_definition/>
+        <schema_version>1.0.0</schema_version>
+        <state_persistence_config/>
+        <state_properties>[
+    {
+        "description": "",
+        "fieldType": "json",
+        "initialValue": {
+            "type": "JSON_LITERAL",
+            "value": [
+                {
+                    "elapsedTime": "00:10:22",
+                    "end_time": {
+                        "canRead": true,
+                        "display_value": "",
+                        "label": "End time",
+                        "value": ""
+                    },
+                    "escalatees": [
+                        {
+                            "escalatees": [
+                                {
+                                    "isUser": true,
+                                    "user": {
+                                        "avatar": "ca524098c3222010ae17dd981840ddbf.iix",
+                                        "contact_number": "",
+                                        "email": "itil@example.com",
+                                        "initials": "IU",
+                                        "location": "400 Pryor Street Southwest, Atlanta,GA",
+                                        "name": "ITIL User",
+                                        "sys_id": "681b365ec0a80164000fb0b05854a0cd",
+                                        "title": "IT Technician"
+                                    }
+                                }
+                            ],
+                            "remainingTime": "00:19:39",
+                            "response_type": "no_answer",
+                            "roster": {
+                                "canRead": true,
+                                "display_value": "Primary",
+                                "label": "Roster",
+                                "value": "633a3aeaeb201100fcfb858ad106fe0a"
+                            },
+                            "status": "active",
+                            "total_time": null
+                        },
+                        {
+                            "escalated_at": "2022-10-27 07:23:35",
+                            "escalatees": [
+                                {
+                                    "isUser": true,
+                                    "user": {
+                                        "avatar": "ee4eebf30a0004d963b5c5ac0d734dc4.iix",
+                                        "contact_number": "",
+                                        "email": "beth.anglin@example.com",
+                                        "initials": "BA",
+                                        "location": "6304 Northwest Barry Road, Kansas City,MO",
+                                        "name": "Beth Anglin",
+                                        "sys_id": "46d44a23a9fe19810012d100cca80666",
+                                        "teams_chat_link": "",
+                                        "title": null
+                                    }
+                                }
+                            ],
+                            "response_type": null,
+                            "roster": {
+                                "display_value": "Secondary"
+                            },
+                            "status": "pending",
+                            "total_time": null
+                        },
+                        {
+                            "escalated_at": "2022-10-27 07:33:35",
+                            "escalatees": [
+                                {
+                                    "isUser": true,
+                                    "user": {
+                                        "avatar": "15810858c3222010ae17dd981840ddad.iix",
+                                        "contact_number": "",
+                                        "email": "david.loo@example.com",
+                                        "initials": "DL",
+                                        "location": "153 South Sierra Avenue, Solana Beach,CA",
+                                        "name": "David Loo",
+                                        "sys_id": "5137153cc611227c000bbd1bd8cd2007",
+                                        "teams_chat_link": "",
+                                        "title": null
+                                    }
+                                }
+                            ],
+                            "response_type": null,
+                            "roster": {
+                                "display_value": "Tertiary"
+                            },
+                            "status": "pending",
+                            "total_time": null
+                        },
+                        {
+                            "escalated_at": "2022-10-27 07:38:35",
+                            "escalatees": [
+                                {
+                                    "isUser": true,
+                                    "user": {
+                                        "avatar": "ee4eebf30a0004d963b5c5ac0d734dc4.iix",
+                                        "contact_number": "",
+                                        "email": "beth.anglin@example.com",
+                                        "initials": "BA",
+                                        "location": "6304 Northwest Barry Road, Kansas City,MO",
+                                        "name": "Beth Anglin",
+                                        "sys_id": "46d44a23a9fe19810012d100cca80666",
+                                        "teams_chat_link": "",
+                                        "title": null
+                                    }
+                                }
+                            ],
+                            "response_type": null,
+                            "roster": {
+                                "display_value": "Catch All"
+                            },
+                            "status": "pending",
+                            "total_time": null
+                        }
+                    ],
+                    "group": {
+                        "description": {
+                            "canRead": true,
+                            "display_value": "",
+                            "label": "Description",
+                            "value": ""
+                        },
+                        "groupMembersCount": "3",
+                        "initials": "SD",
+                        "manager": {
+                            "avatar": "ee4eebf30a0004d963b5c5ac0d734dc4.iix?t=small",
+                            "initials": "BA",
+                            "location": "6304 Northwest Barry Road, Kansas City,MO",
+                            "name": "Beth Anglin",
+                            "title": "",
+                            "value": "46d44a23a9fe19810012d100cca80666"
+                        },
+                        "name": {
+                            "canRead": true,
+                            "display_value": "Service Desk",
+                            "label": "Name",
+                            "value": "Service Desk"
+                        },
+                        "sys_id": {
+                            "value": "d625dccec0a8016700a222a0f7900d06"
+                        }
+                    },
+                    "start_time": {
+                        "canRead": true,
+                        "display_value": "2022-10-27 06:53:33",
+                        "display_value_internal": "2022-10-27 06:53:33",
+                        "label": "Start time",
+                        "value": "2022-10-27 13:53:33"
+                    },
+                    "totalElapsedTime": "10 Minutes",
+                    "totalEndTime": ""
+                }
+            ]
+        },
+        "label": "escalationDetails",
+        "name": "escalationDetails",
+        "shape": "",
+        "valueType": "json"
+    },
+    {
+        "description": "",
+        "fieldType": "json",
+        "initialValue": {
+            "type": "JSON_LITERAL",
+            "value": []
+        },
+        "label": "escalationRefreshQueue",
+        "name": "escalationRefreshQueue",
+        "shape": "",
+        "valueType": "json"
+    },
+    {
+        "description": "",
+        "fieldType": "boolean",
+        "initialValue": {
+            "type": "JSON_LITERAL",
+            "value": true
+        },
+        "label": "loading",
+        "name": "loading",
+        "shape": "",
+        "valueType": "boolean"
+    }
+]</state_properties>
+        <style_config>{}</style_config>
+        <sys_class_name>sys_ux_macroponent</sys_class_name>
+        <sys_created_by>system</sys_created_by>
+        <sys_created_on>2025-12-16 09:16:17</sys_created_on>
+        <sys_id>09a4635e2bb172505bfbf6ccce91bf42</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>On-call Escalations default subpage default</sys_name>
+        <sys_package display_value="MS AI PoC" source="x_mukl_ms_ai_poc">44f512472b28ba105bfbf6ccce91bf21</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="MS AI PoC">44f512472b28ba105bfbf6ccce91bf21</sys_scope>
+        <sys_update_name>sys_ux_macroponent_09a4635e2bb172505bfbf6ccce91bf42</sys_update_name>
+        <sys_updated_by>system</sys_updated_by>
+        <sys_updated_on>2025-12-16 09:16:18</sys_updated_on>
+    </sys_ux_macroponent>
+    <sys_translated_text action="delete_multiple" query="documentkey=09a4635e2bb172505bfbf6ccce91bf42"/>
+</record_update>

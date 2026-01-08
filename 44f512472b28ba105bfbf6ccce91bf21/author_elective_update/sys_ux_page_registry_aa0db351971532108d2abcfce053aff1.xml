@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_page_registry">
+    <sys_ux_page_registry action="DELETE">
+        <active>true</active>
+        <admin_panel>e60db351971532108d2abcfce053afed</admin_panel>
+        <admin_panel_table>sys_ux_app_config</admin_panel_table>
+        <auth_routes/>
+        <page/>
+        <parent_app display_value="Unified Navigation app shell">c86a62e2c7022010099a308dc7c26022</parent_app>
+        <path>ms-ai-poc</path>
+        <root_macroponent display_value="Workspace App Shell">c276387cc331101080d6d3658940ddd2</root_macroponent>
+        <sys_class_name>sys_ux_page_registry</sys_class_name>
+        <sys_created_by>vlad.pantiru@computacenter.com</sys_created_by>
+        <sys_created_on>2025-11-18 11:57:35</sys_created_on>
+        <sys_id>aa0db351971532108d2abcfce053aff1</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>ms-ai-poc</sys_name>
+        <sys_package display_value="MS AI PoC" source="x_mukl_ms_ai_poc">44f512472b28ba105bfbf6ccce91bf21</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="MS AI PoC">44f512472b28ba105bfbf6ccce91bf21</sys_scope>
+        <sys_update_name>sys_ux_page_registry_aa0db351971532108d2abcfce053aff1</sys_update_name>
+        <sys_updated_by>vlad.pantiru@computacenter.com</sys_updated_by>
+        <sys_updated_on>2025-11-18 11:57:35</sys_updated_on>
+        <title>ms-ai-poc</title>
+    </sys_ux_page_registry>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="MS AI PoC">44f512472b28ba105bfbf6ccce91bf21</application>
+        <file_path/>
+        <instance_id>3782fa9cdbaedcd05749cac50596194b</instance_id>
+        <instance_name>ven03917</instance_name>
+        <name>sys_ux_page_registry_aa0db351971532108d2abcfce053aff1</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_page_registry"><sys_ux_page_registry action="INSERT_OR_UPDATE"><active>true</active><admin_panel>e60db351971532108d2abcfce053afed</admin_panel><admin_panel_table>sys_ux_app_config</admin_panel_table><auth_routes/><page/><parent_app display_value="Unified Navigation app shell">c86a62e2c7022010099a308dc7c26022</parent_app><path>ms-ai-poc</path><root_macroponent display_value="Workspace App Shell">c276387cc331101080d6d3658940ddd2</root_macroponent><sys_class_name>sys_ux_page_registry</sys_class_name><sys_created_by>vlad.pantiru@computacenter.com</sys_created_by><sys_created_on>2025-11-18 11:57:35</sys_created_on><sys_id>aa0db351971532108d2abcfce053aff1</sys_id><sys_mod_count>0</sys_mod_count><sys_name>ms-ai-poc</sys_name><sys_package display_value="MS AI PoC" source="x_mukl_ms_ai_poc">44f512472b28ba105bfbf6ccce91bf21</sys_package><sys_policy/><sys_scope display_value="MS AI PoC">44f512472b28ba105bfbf6ccce91bf21</sys_scope><sys_update_name>sys_ux_page_registry_aa0db351971532108d2abcfce053aff1</sys_update_name><sys_updated_by>vlad.pantiru@computacenter.com</sys_updated_by><sys_updated_on>2025-11-18 11:57:35</sys_updated_on><title>ms-ai-poc</title></sys_ux_page_registry></record_update>]]></payload>
+        <payload_hash>2114954479</payload_hash>
+        <record_name>ms-ai-poc</record_name>
+        <reverted_from/>
+        <source>90f552872b28ba105bfbf6ccce91bff8</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>vlad.pantiru@computacenter.com</sys_created_by>
+        <sys_created_on>2025-11-18 11:57:35</sys_created_on>
+        <sys_id>a20d3751971532108d2abcfce053af39</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19a96d3d1680000001</sys_recorded_at>
+        <sys_updated_by>vlad.pantiru@computacenter.com</sys_updated_by>
+        <sys_updated_on>2025-11-18 11:57:35</sys_updated_on>
+        <type>UX Application</type>
+        <update_guid>a60d37519915321069bc8b57ef9d5b38</update_guid>
+        <update_guid_history>a60d37519915321069bc8b57ef9d5b38:2114954479</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>vlad.pantiru@computacenter.com</sys_created_by>
+        <sys_created_on>2025-11-18 13:10:40</sys_created_on>
+        <sys_db_object display_value="" name="sys_ux_page_registry">sys_ux_page_registry</sys_db_object>
+        <sys_id>07ae4c515e564838823e69384af71404</sys_id>
+        <sys_metadata>aa0db351971532108d2abcfce053aff1</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>ms-ai-poc</sys_name>
+        <sys_package display_value="MS AI PoC" source="x_mukl_ms_ai_poc">44f512472b28ba105bfbf6ccce91bf21</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="MS AI PoC">44f512472b28ba105bfbf6ccce91bf21</sys_scope>
+        <sys_scope_delete display_value="">070ecba170a446d080fe519d1cc56489</sys_scope_delete>
+        <sys_update_name>sys_ux_page_registry_aa0db351971532108d2abcfce053aff1</sys_update_name>
+        <sys_update_version display_value="sys_ux_page_registry_aa0db351971532108d2abcfce053aff1">a20d3751971532108d2abcfce053af39</sys_update_version>
+        <sys_updated_by>vlad.pantiru@computacenter.com</sys_updated_by>
+        <sys_updated_on>2025-11-18 13:10:40</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

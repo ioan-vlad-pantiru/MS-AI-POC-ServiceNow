@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_client_script">
+    <sys_ux_client_script action="INSERT_OR_UPDATE">
+        <controller_preset/>
+        <includes>c59b03fa777121103da5e297cd5a99ac</includes>
+        <macroponent display_value="Conference participants SNC">14b4675e2bb172505bfbf6ccce91bfba</macroponent>
+        <name>Dropdown handler</name>
+        <preset/>
+        <required_translations>[]</required_translations>
+        <script><![CDATA[/**
+ * @param {params} params
+ * @param {api} params.api
+ * @param {any} params.event
+ * @param {any} params.imports
+ * @param {ApiHelpers} params.helpers
+ */
+function handler({
+    api,
+    event,
+    helpers,
+    imports
+}) {
+    const notifyConfUtils = imports["sn_uib_notify.NotifyConferenceUxfClientUtil"]();
+    let notifyTemplate = {
+        items: [],
+        serviceProvider: "",
+        confId: ""
+    };
+    const action = event.payload.item.id;
+    notifyTemplate.serviceProvider = api.state.confDetails.sp.name;
+    notifyTemplate.confId = api.context.props.confId;
+    notifyTemplate.items.push({
+        notifyParticipantId: api.state.currentUserSelected
+    });
+
+    if (action == notifyConfUtils.confActions.KICK) {
+        const participants = api.state.participants;
+        for (let index in participants) {
+            if (participants[index].sysId == api.context.session.user.sys_id && participants[index].notifyParticipantSysId == api.state.currentUserSelected) {
+                api.setState("disableLeaveCallButton", true);
+                break;
+            }
+        }
+    }
+
+    api.setState("conferenceDoAction", {
+        action: action,
+        confData: JSON.stringify(notifyTemplate),
+        timestamp: new Date().getTime()
+    });
+}]]></script>
+        <script_api_version>2.0.0</script_api_version>
+        <sys_class_name>sys_ux_client_script</sys_class_name>
+        <sys_created_by>system</sys_created_by>
+        <sys_created_on>2025-12-16 09:16:33</sys_created_on>
+        <sys_id>b8b4a75e2bb172505bfbf6ccce91bf6c</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Dropdown handler</sys_name>
+        <sys_package display_value="MS AI PoC" source="x_mukl_ms_ai_poc">44f512472b28ba105bfbf6ccce91bf21</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="MS AI PoC">44f512472b28ba105bfbf6ccce91bf21</sys_scope>
+        <sys_update_name>sys_ux_client_script_b8b4a75e2bb172505bfbf6ccce91bf6c</sys_update_name>
+        <sys_updated_by>system</sys_updated_by>
+        <sys_updated_on>2025-12-16 09:16:33</sys_updated_on>
+        <target>macroponent</target>
+        <type>default</type>
+    </sys_ux_client_script>
+</record_update>

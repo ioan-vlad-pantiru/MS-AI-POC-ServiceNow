@@ -1,0 +1,463 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_macroponent">
+    <sys_ux_macroponent action="INSERT_OR_UPDATE">
+        <associated_types/>
+        <bundles/>
+        <category>page</category>
+        <component_dependencies/>
+        <composition>[
+    {
+        "definition": {
+            "id": "MACROPONENT_VIEWPORT_HEADLESS",
+            "type": "MACROPONENT_VIEWPORT_HEADLESS"
+        },
+        "elementId": "viewport_ukx",
+        "elementLabel": "Viewport 1",
+        "eventMappings": [],
+        "extensionPoints": [],
+        "isHero": false,
+        "isHidden": {
+            "type": "JSON_LITERAL",
+            "value": ""
+        },
+        "isNonDestructive": false,
+        "items": [],
+        "overrides": null,
+        "propertyValues": {
+            "dynamicTabData": ""
+        },
+        "slot": null,
+        "styles": null
+    }
+]</composition>
+        <da_relay_models/>
+        <data>[
+    {
+        "cachePolicy": null,
+        "definition": {
+            "id": "84ac0df353211010cbc2ddeeff7b12a6",
+            "type": "COMPOSITE"
+        },
+        "dependencies": {},
+        "elementId": "lp_user",
+        "elementLabel": "Look Up User",
+        "eventMappings": [],
+        "inputValues": {
+            "userSysId": {
+                "binding": {
+                    "address": [
+                        "userSysId"
+                    ],
+                    "category": "props"
+                },
+                "type": "CONTEXT_BINDING"
+            }
+        },
+        "readEvaluationMode": "EAGER"
+    },
+    {
+        "cachePolicy": null,
+        "definition": {
+            "id": "7c174090539230109d03ddeeff7b1280",
+            "type": "TRANSFORM"
+        },
+        "dependencies": {},
+        "elementId": "associate_to_interaction_transform",
+        "elementLabel": "Associate To Interaction Transform",
+        "eventMappings": [],
+        "inputValues": {},
+        "readEvaluationMode": "EXPLICIT"
+    }
+]</data>
+        <description/>
+        <disable_auto_reflow>false</disable_auto_reflow>
+        <dispatched_events>608a2750535230109d03ddeeff7b12c5,627a9cc953d531108f2bddeeff7b12d8</dispatched_events>
+        <ext_controller_dep/>
+        <extends display_value="Page Template">19be392623033300f4b4c50947bf65ba</extends>
+        <extension_point/>
+        <form_factors>{}</form_factors>
+        <handled_events>2fb5ef44531230109d03ddeeff7b124c,866bdf44531230109d03ddeeff7b1260,d176635a53a030109d03ddeeff7b1219,8e170a00774711103da5e297cd5a99b9,7b7bd00d53d531108f2bddeeff7b1267</handled_events>
+        <interactions/>
+        <interfaces/>
+        <internal_event_mappings>{
+    "MACROPONENT_PROPERTY_CHANGED": [
+        {
+            "broker": null,
+            "clientScript": {
+                "sysId": "c0a4235e2bb172505bfbf6ccce91bf39"
+            },
+            "conditional": null,
+            "declarativeAction": null,
+            "event": null,
+            "operation": null,
+            "targetId": "ckrdgsrbbyaaaaffffddhhhsjgggmycczx",
+            "type": "CLIENT_SCRIPT"
+        }
+    ],
+    "MACROPONENT_READY": [
+        {
+            "broker": null,
+            "clientScript": null,
+            "conditional": null,
+            "declarativeAction": null,
+            "event": {
+                "apiName": "sn_uxf.MACROPONENT_VIEWPORT_LOAD_REQUESTED",
+                "payload": {
+                    "script": {
+                        "apiVersion": "1.0.0",
+                        "controllerElementId": null,
+                        "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n* @param {any} params.imports\n*/\nfunction evaluateEvent({api, event}) {\n\treturn {\n\t\tviewportElementId: 'viewport_ukx',\n\t\troute: 'req-info',\n\t\tfields: null,\n\t\tparams: null\n\t};\n}",
+                        "scriptSysId": null,
+                        "target": null
+                    },
+                    "type": "CLIENT_TRANSFORM_SCRIPT"
+                },
+                "sysId": "f49aa75023071010b1e3c50947bf65de"
+            },
+            "operation": null,
+            "targetId": "ckpmlpafgaaaaddfddghhyeejjaaxccggggjj",
+            "type": "EVENT"
+        },
+        {
+            "broker": null,
+            "clientScript": {
+                "sysId": "c0a4235e2bb172505bfbf6ccce91bf39"
+            },
+            "conditional": null,
+            "declarativeAction": null,
+            "event": null,
+            "operation": null,
+            "targetId": "ckrdgskriaaaaffddddhhhsoiiccotnbbn",
+            "type": "CLIENT_SCRIPT"
+        }
+    ],
+    "sn_sow_interaction.ASSOCIATE_RECORD": [
+        {
+            "broker": null,
+            "clientScript": {
+                "sysId": "0ca4235e2bb172505bfbf6ccce91bf3b"
+            },
+            "conditional": null,
+            "declarativeAction": null,
+            "event": null,
+            "operation": null,
+            "targetId": "cksswxwrcaaaaggiiddhiiddhheeddxfwpa",
+            "type": "CLIENT_SCRIPT"
+        }
+    ],
+    "sn_sow_interaction.RENDER_CONTACT_CARD": [
+        {
+            "broker": null,
+            "clientScript": null,
+            "conditional": null,
+            "declarativeAction": null,
+            "event": {
+                "apiName": "sn_uxf.MACROPONENT_VIEWPORT_LOAD_REQUESTED",
+                "payload": {
+                    "script": {
+                        "apiVersion": "1.0.0",
+                        "controllerElementId": null,
+                        "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n*/\nfunction evaluateEvent({api, event}) {\n\treturn {\n\t\tviewportElementId: 'viewport_ukx',\n\t\troute: 'contact-card',\n\t\tfields: {\n\t\t\ttable: api.context.props.table,\n\t\t\trecordSysId: api.context.props.recordSysId,\n\t\t\tuserSysId: api.context.props.userSysId,\n\t\t},\n\t\tparams: {\n\t\t\t\"parent\": \"requestor-info\",\n\t\t\t\"subTitle\": event.payload.subTitle,\n\t\t\t\"isCtiEnabled\": api.data.record.isCtiEnabled\n\t\t}\n\t};\n}",
+                        "scriptSysId": null,
+                        "target": null
+                    },
+                    "type": "CLIENT_TRANSFORM_SCRIPT"
+                },
+                "sysId": "f49aa75023071010b1e3c50947bf65de"
+            },
+            "operation": null,
+            "targetId": "claccbbffyddeaabbbaddbhhuhhpeeimnggr",
+            "type": "EVENT"
+        }
+    ],
+    "sn_sow_interaction.RENDER_RELATED_RECORD": [
+        {
+            "broker": null,
+            "clientScript": null,
+            "conditional": null,
+            "declarativeAction": null,
+            "event": {
+                "apiName": "sn_uxf.MACROPONENT_VIEWPORT_LOAD_REQUESTED",
+                "payload": {
+                    "script": {
+                        "apiVersion": "1.0.0",
+                        "controllerElementId": null,
+                        "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n* @param {any} params.imports\n*/\nfunction evaluateEvent({api, helpers, event}) {\n\treturn {\n\t\tviewportElementId: \"viewport_ukx\",\n\t\troute: \"related-record\",\n\t\tfields: {\n\t\t\ttable: api.context.props.table,\n\t\t\tsysId: api.context.props.recordSysId\n\t\t},\n\t\tparams: {\n\t\t\tbackButtonLabel: helpers.translateSync('Back')\n\t\t}\n\t};\n}",
+                        "scriptSysId": null,
+                        "target": null
+                    },
+                    "type": "CLIENT_TRANSFORM_SCRIPT"
+                },
+                "sysId": "f49aa75023071010b1e3c50947bf65de"
+            },
+            "operation": null,
+            "targetId": "ckssviimefaaaacchhddhiiddddmiiagfhhh",
+            "type": "EVENT"
+        }
+    ],
+    "sn_sow_interaction.RENDER_REQUESTOR_HOME": [
+        {
+            "broker": null,
+            "clientScript": null,
+            "conditional": null,
+            "declarativeAction": null,
+            "event": {
+                "apiName": "sn_uxf.MACROPONENT_VIEWPORT_LOAD_REQUESTED",
+                "payload": {
+                    "script": {
+                        "apiVersion": "1.0.0",
+                        "controllerElementId": null,
+                        "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n* @param {any} params.imports\n*/\nfunction evaluateEvent({api, event}) {\n\treturn {\n\t\tviewportElementId: 'viewport_ukx',\n\t\troute: 'req-info',\n\t\tfields: null,\n\t\tparams: null\n\t};\n}",
+                        "scriptSysId": null,
+                        "target": null
+                    },
+                    "type": "CLIENT_TRANSFORM_SCRIPT"
+                },
+                "sysId": "f49aa75023071010b1e3c50947bf65de"
+            },
+            "operation": null,
+            "targetId": "ckpobjcjjlaaaaddiiddghhsssglsrbbf",
+            "type": "EVENT"
+        }
+    ],
+    "sn_sow_interaction.SOW_INTERACTION#ROUTE_REQUESTED": [
+        {
+            "broker": null,
+            "clientScript": null,
+            "conditional": null,
+            "declarativeAction": null,
+            "event": {
+                "apiName": "sn_sow_interaction.SOW_INTERACTION#ROUTE_REQUESTED_RELAY",
+                "payload": {
+                    "container": {
+                        "route": {
+                            "binding": {
+                                "address": [
+                                    "route"
+                                ]
+                            },
+                            "type": "EVENT_PAYLOAD_BINDING"
+                        },
+                        "type": {
+                            "binding": {
+                                "address": [
+                                    "type"
+                                ]
+                            },
+                            "type": "EVENT_PAYLOAD_BINDING"
+                        }
+                    },
+                    "type": "MAP_CONTAINER"
+                },
+                "sysId": "627a9cc953d531108f2bddeeff7b12d8"
+            },
+            "operation": null,
+            "targetId": "clmhxtutiiaaaaddldddhhwjjcddffbbxrh",
+            "type": "EVENT"
+        }
+    ]
+}</internal_event_mappings>
+        <layout>{
+    "default": {
+        "children": null,
+        "isInline": null,
+        "items": [
+            {
+                "element_id": "viewport_ukx",
+                "rules": {},
+                "styles": {
+                    "background": "RGB(var(--now-color_surface--brand-1))",
+                    "flex": "1",
+                    "height": "auto"
+                }
+            }
+        ],
+        "root": null,
+        "rules": null,
+        "styles": {
+            "align-items": "stretch",
+            "background": "RGB(var(--now-color_surface--brand-1))",
+            "flex-flow": "row nowrap",
+            "height": "100%",
+            "min-height": "400px"
+        },
+        "templateId": "28bde4cd53431010e6bcddeeff7b12cc",
+        "type": "flex"
+    },
+    "version": "3.0.0"
+}</layout>
+        <macroponent_dependencies/>
+        <name>Requestor Info SNC</name>
+        <output_prop_mapping/>
+        <props>[
+    {
+        "defaultValue": null,
+        "description": "",
+        "disabled": false,
+        "fieldType": "json",
+        "label": "relatedLists",
+        "mandatory": false,
+        "name": "relatedLists",
+        "readOnly": false,
+        "selectable": false,
+        "typeMetadata": null,
+        "valueType": "string"
+    },
+    {
+        "defaultValue": null,
+        "description": "",
+        "disabled": false,
+        "fieldType": "string",
+        "label": "shortDescription",
+        "mandatory": false,
+        "name": "shortDescription",
+        "readOnly": false,
+        "selectable": false,
+        "typeMetadata": null,
+        "valueType": "string"
+    },
+    {
+        "defaultValue": null,
+        "description": "",
+        "disabled": false,
+        "fieldType": "string",
+        "label": "Table",
+        "mandatory": false,
+        "name": "table",
+        "readOnly": false,
+        "selectable": false,
+        "typeMetadata": null,
+        "valueType": "string"
+    },
+    {
+        "defaultValue": null,
+        "description": "",
+        "disabled": false,
+        "fieldType": "string",
+        "label": "recordSysId",
+        "mandatory": false,
+        "name": "recordSysId",
+        "readOnly": false,
+        "selectable": false,
+        "typeMetadata": null,
+        "valueType": "string"
+    },
+    {
+        "defaultValue": null,
+        "description": "",
+        "disabled": false,
+        "fieldType": "string",
+        "label": "userSysId",
+        "mandatory": false,
+        "name": "userSysId",
+        "readOnly": false,
+        "selectable": false,
+        "typeMetadata": null,
+        "valueType": "string"
+    },
+    {
+        "defaultValue": null,
+        "description": "",
+        "disabled": false,
+        "fieldType": "string",
+        "id": "gformLastRefresh",
+        "label": "gformLastRefresh",
+        "mandatory": false,
+        "name": "gformLastRefresh",
+        "readOnly": false,
+        "selectable": false,
+        "typeMetadata": null,
+        "valueType": "string"
+    },
+    {
+        "description": "",
+        "fieldType": "boolean",
+        "id": "isSrp",
+        "label": "isSrp",
+        "name": "isSrp",
+        "translatable": false
+    }
+]</props>
+        <required_translations>[ ]</required_translations>
+        <root_component/>
+        <root_component_config>{}</root_component_config>
+        <root_component_definition/>
+        <schema_version>1.0.0</schema_version>
+        <state_persistence_config/>
+        <state_properties>[
+    {
+        "description": "",
+        "fieldType": "",
+        "initialValue": {
+            "type": "JSON_LITERAL",
+            "value": "62826bf03710200044e0bfc8bcbe5df1"
+        },
+        "label": "userSysId",
+        "name": "userSysId",
+        "shape": "",
+        "valueType": ""
+    },
+    {
+        "description": "",
+        "fieldType": "json",
+        "initialValue": {
+            "type": "JSON_LITERAL",
+            "value": {}
+        },
+        "label": "payloadObject",
+        "name": "payloadObject",
+        "shape": "",
+        "valueType": "json"
+    },
+    {
+        "description": "",
+        "fieldType": "",
+        "initialValue": {
+            "type": "JSON_LITERAL",
+            "value": "c954ccb33b501300a0bd8cd834efc4b7"
+        },
+        "label": "usersInteractionRelatedListItemSysId",
+        "name": "usersInteractionRelatedListItemSysId",
+        "shape": "",
+        "valueType": ""
+    },
+    {
+        "description": "",
+        "fieldType": "number",
+        "initialValue": {
+            "type": "JSON_LITERAL",
+            "value": -1
+        },
+        "label": "relatedListItemIndex",
+        "name": "relatedListItemIndex",
+        "shape": "",
+        "valueType": "number"
+    },
+    {
+        "description": "",
+        "fieldType": "number",
+        "initialValue": {
+            "type": "JSON_LITERAL",
+            "value": -1
+        },
+        "label": "assetsRelatedListItemIndex",
+        "name": "assetsRelatedListItemIndex",
+        "shape": "",
+        "valueType": "number"
+    }
+]</state_properties>
+        <style_config>{}</style_config>
+        <sys_class_name>sys_ux_macroponent</sys_class_name>
+        <sys_created_by>system</sys_created_by>
+        <sys_created_on>2025-12-16 09:16:14</sys_created_on>
+        <sys_id>00a4235e2bb172505bfbf6ccce91bf35</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_name>Requestor Info SNC</sys_name>
+        <sys_package display_value="MS AI PoC" source="x_mukl_ms_ai_poc">44f512472b28ba105bfbf6ccce91bf21</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="MS AI PoC">44f512472b28ba105bfbf6ccce91bf21</sys_scope>
+        <sys_update_name>sys_ux_macroponent_00a4235e2bb172505bfbf6ccce91bf35</sys_update_name>
+        <sys_updated_by>system</sys_updated_by>
+        <sys_updated_on>2025-12-16 09:16:14</sys_updated_on>
+    </sys_ux_macroponent>
+    <sys_translated_text action="delete_multiple" query="documentkey=00a4235e2bb172505bfbf6ccce91bf35"/>
+</record_update>

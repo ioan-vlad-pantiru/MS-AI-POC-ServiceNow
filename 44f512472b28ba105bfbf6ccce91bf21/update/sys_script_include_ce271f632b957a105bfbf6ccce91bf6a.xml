@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>public</access>
+        <active>true</active>
+        <api_name>x_mukl_ms_ai_poc.Get Impersonated UserID</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description/>
+        <mobile_callable>false</mobile_callable>
+        <name>Get Impersonated UserID</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var ImpersonationUtil = Class.create();
+ImpersonationUtil.prototype = {
+    initialize: function() {
+    },
+    
+    /**
+     * Get the user sys_id, checking for impersonation header first.
+     * @param {RESTAPIRequest} request - The REST API request object
+     * @returns {string} The user's sys_id
+     */
+    getImpersonatedUserId: function(request) {
+        // Check for impersonation header (case-insensitive)
+        var impersonatedUser = request.headers['X-userToken'] || 
+                               request.headers['x-usertoken'] ||
+                               request.headers['X-USERTOKEN'];
+        
+        if (impersonatedUser) {
+            gs.info('[Impersonation] Impersonating user: ' + impersonatedUser);
+            var userGr = new GlideRecord('sys_user');
+            userGr.addQuery('user_name', impersonatedUser);
+            userGr.addQuery('active', true);
+            userGr.query();
+            if (userGr.next()) {
+                var userId = userGr.getValue('sys_id');
+                gs.info('[Impersonation] Impersonated user sys_id: ' + userId);
+                return userId;
+            } else {
+                gs.warn('[Impersonation] User not found: ' + impersonatedUser);
+            }
+        }
+        
+        var authUserId = gs.getUserID();
+        gs.info('[Impersonation] Using authenticated user sys_id: ' + authUserId);
+        return authUserId;
+    },
+    
+    type: 'ImpersonationUtil'
+};]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>vlad.pantiru@computacenter.com</sys_created_by>
+        <sys_created_on>2025-11-25 09:07:08</sys_created_on>
+        <sys_id>ce271f632b957a105bfbf6ccce91bf6a</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>Get Impersonated UserID</sys_name>
+        <sys_package display_value="MS AI PoC" source="x_mukl_ms_ai_poc">44f512472b28ba105bfbf6ccce91bf21</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="MS AI PoC">44f512472b28ba105bfbf6ccce91bf21</sys_scope>
+        <sys_update_name>sys_script_include_ce271f632b957a105bfbf6ccce91bf6a</sys_update_name>
+        <sys_updated_by>vlad.pantiru@computacenter.com</sys_updated_by>
+        <sys_updated_on>2025-12-02 10:55:57</sys_updated_on>
+    </sys_script_include>
+</record_update>

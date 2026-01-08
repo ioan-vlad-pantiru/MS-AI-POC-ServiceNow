@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_app_route">
+    <sys_ux_app_route action="INSERT_OR_UPDATE">
+        <app_config/>
+        <description/>
+        <extension_point/>
+        <fields>conferenceId,table,sysId,type,isParentRecordAware</fields>
+        <icon/>
+        <interoperable>false</interoperable>
+        <name>Notify Conference Dialog SNC</name>
+        <optional_parameters>serviceProvider,participants,conferenceMessage,conferenceTitle</optional_parameters>
+        <order>0</order>
+        <parent_macroponent display_value="Conference participants SNC">14b4675e2bb172505bfbf6ccce91bfba</parent_macroponent>
+        <parent_macroponent_composition_element_id>modal_viewport</parent_macroponent_composition_element_id>
+        <route_type>notify-conference-dialog-snc-participants-page</route_type>
+        <screen_type display_value="Notify Conference Dialog SNC">0dc46f5e2bb172505bfbf6ccce91bfd4</screen_type>
+        <sys_class_name>sys_ux_app_route</sys_class_name>
+        <sys_created_by>system</sys_created_by>
+        <sys_created_on>2025-12-16 09:16:50</sys_created_on>
+        <sys_id>45c46f5e2bb172505bfbf6ccce91bff0</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Notify Conference Dialog SNC</sys_name>
+        <sys_package display_value="MS AI PoC" source="x_mukl_ms_ai_poc">44f512472b28ba105bfbf6ccce91bf21</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="MS AI PoC">44f512472b28ba105bfbf6ccce91bf21</sys_scope>
+        <sys_update_name>sys_ux_app_route_45c46f5e2bb172505bfbf6ccce91bff0</sys_update_name>
+        <sys_updated_by>system</sys_updated_by>
+        <sys_updated_on>2025-12-16 09:16:50</sys_updated_on>
+    </sys_ux_app_route>
+    <sys_translated_text action="delete_multiple" query="documentkey=45c46f5e2bb172505bfbf6ccce91bff0"/>
+</record_update>

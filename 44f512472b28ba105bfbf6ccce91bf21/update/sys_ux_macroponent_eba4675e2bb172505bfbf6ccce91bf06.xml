@@ -1,0 +1,266 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_macroponent">
+    <sys_ux_macroponent action="INSERT_OR_UPDATE">
+        <associated_types/>
+        <bundles/>
+        <category>page</category>
+        <component_dependencies/>
+        <composition>[
+    {
+        "definition": {
+            "id": "MACROPONENT_VIEWPORT_HEADLESS",
+            "type": "MACROPONENT_VIEWPORT_HEADLESS"
+        },
+        "elementId": "experts_on_call_viewport",
+        "elementLabel": "Experts On-call viewport",
+        "eventMappings": [],
+        "extensionPoints": [],
+        "isHero": false,
+        "isHidden": {
+            "type": "JSON_LITERAL",
+            "value": ""
+        },
+        "isNonDestructive": false,
+        "items": [],
+        "overrides": null,
+        "propertyValues": {
+            "dynamicTabData": ""
+        },
+        "slot": null,
+        "styles": null
+    }
+]</composition>
+        <da_relay_models/>
+        <data>[]</data>
+        <description/>
+        <disable_auto_reflow>false</disable_auto_reflow>
+        <dispatched_events/>
+        <ext_controller_dep/>
+        <extends display_value="Page Template">19be392623033300f4b4c50947bf65ba</extends>
+        <extension_point/>
+        <form_factors>{}</form_factors>
+        <handled_events>16caf14d53840110a487ddeeff7b1228,5fff6172733230108ef62d2b04f6a7b6,0ae8ef3453323010b569ddeeff7b12c8,13a6dd2853323010610bddeeff7b124a</handled_events>
+        <interactions/>
+        <interfaces/>
+        <internal_event_mappings>{
+    "MACROPONENT_READY": [
+        {
+            "broker": null,
+            "clientScript": null,
+            "conditional": null,
+            "declarativeAction": null,
+            "event": {
+                "apiName": "sn_uxf.MACROPONENT_VIEWPORT_LOAD_REQUESTED",
+                "payload": {
+                    "script": {
+                        "apiVersion": "1.0.0",
+                        "controllerElementId": null,
+                        "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n* @param {any} params.imports\n*/\nfunction evaluateEvent({api, event}) {\n\treturn {\n\t\tviewportElementId: 'experts_on_call_viewport',\n\t\troute: 'expertsoncallsearchandresults',\n\t\tfields: null,\n\t\tparams: null\n\t};\n}",
+                        "scriptSysId": null,
+                        "target": null
+                    },
+                    "type": "CLIENT_TRANSFORM_SCRIPT"
+                },
+                "sysId": "f49aa75023071010b1e3c50947bf65de"
+            },
+            "operation": null,
+            "targetId": "cktcrntgffaaaaccnddgiifffkkmhhlcj",
+            "type": "EVENT"
+        }
+    ],
+    "sn_sow_on_call.RENDER_CONTACT_HOME": [
+        {
+            "broker": null,
+            "clientScript": {
+                "sysId": "67a4675e2bb172505bfbf6ccce91bf0a"
+            },
+            "conditional": null,
+            "declarativeAction": null,
+            "event": null,
+            "operation": null,
+            "targetId": "ckwdgahdaaaabbazddeggwqscccqxwjj",
+            "type": "CLIENT_SCRIPT"
+        }
+    ],
+    "sn_sow_on_call.RENDER_EXPERTS_ONCALL": [
+        {
+            "broker": null,
+            "clientScript": {
+                "sysId": "afa4675e2bb172505bfbf6ccce91bf0c"
+            },
+            "conditional": null,
+            "declarativeAction": null,
+            "event": null,
+            "operation": null,
+            "targetId": "ckwdgaiibbuaabbaxddeggwmfcpaacaaw",
+            "type": "CLIENT_SCRIPT"
+        }
+    ],
+    "sn_sow_on_call.RENDER_GROUPS_SEARCH": [
+        {
+            "broker": null,
+            "clientScript": null,
+            "conditional": null,
+            "declarativeAction": null,
+            "event": {
+                "apiName": "sn_uxf.MACROPONENT_VIEWPORT_LOAD_REQUESTED",
+                "payload": {
+                    "script": {
+                        "apiVersion": "1.0.0",
+                        "controllerElementId": null,
+                        "inlineScript": "/** * @param {params} params *\n *  @param {api} params.api *\n *  @param {any} params.event *\n *  @param {any} params.imports */\nfunction evaluateEvent({ api, event }) {\n    return {\n        viewportElementId: 'experts_on_call_viewport',\n        route: 'oncall-groups-search',\n        fields: null,\n        params: null\n    };\n}",
+                        "scriptSysId": null,
+                        "target": null
+                    },
+                    "type": "CLIENT_TRANSFORM_SCRIPT"
+                },
+                "sysId": "f49aa75023071010b1e3c50947bf65de"
+            },
+            "operation": null,
+            "targetId": "ckwdggxdeebaaiippddeggujjkggvkiffo",
+            "type": "EVENT"
+        }
+    ],
+    "sn_sow_on_call.RENDER_SHIFT_DETAILS": [
+        {
+            "broker": null,
+            "clientScript": {
+                "sysId": "a7a4675e2bb172505bfbf6ccce91bf0f"
+            },
+            "conditional": null,
+            "declarativeAction": null,
+            "event": null,
+            "operation": null,
+            "targetId": "ckwdgjjmbddaabbavddeggwfdipcttjj",
+            "type": "CLIENT_SCRIPT"
+        }
+    ]
+}</internal_event_mappings>
+        <layout>{
+    "default": {
+        "children": null,
+        "isInline": null,
+        "items": [
+            {
+                "element_id": "experts_on_call_viewport",
+                "rules": {},
+                "styles": {
+                    "background-color": "rgb(var(--now-color_surface--brand-1))",
+                    "flex": "1"
+                }
+            }
+        ],
+        "root": null,
+        "rules": null,
+        "styles": {
+            "align-items": "stretch",
+            "display": "flex",
+            "flex-flow": "row nowrap",
+            "height": "100%"
+        },
+        "templateId": "28bde4cd53431010e6bcddeeff7b12cc",
+        "type": "flex"
+    },
+    "version": "3.0.0"
+}</layout>
+        <macroponent_dependencies/>
+        <name>Experts on-call SNC</name>
+        <output_prop_mapping/>
+        <props>[
+    {
+        "defaultValue": null,
+        "description": "",
+        "disabled": false,
+        "fieldType": "string",
+        "label": "recordSysId",
+        "mandatory": false,
+        "name": "recordSysId",
+        "readOnly": false,
+        "selectable": false,
+        "typeMetadata": null,
+        "valueType": "string"
+    },
+    {
+        "defaultValue": null,
+        "description": "",
+        "disabled": false,
+        "fieldType": "string",
+        "label": "Table",
+        "mandatory": false,
+        "name": "table",
+        "readOnly": false,
+        "selectable": false,
+        "typeMetadata": null,
+        "valueType": "string"
+    },
+    {
+        "defaultValue": null,
+        "description": "",
+        "disabled": false,
+        "fieldType": "json",
+        "id": "recommendedGroupFields",
+        "label": "recommendedGroupFields",
+        "mandatory": false,
+        "name": "recommendedGroupFields",
+        "readOnly": false,
+        "selectable": false,
+        "valueType": "json"
+    }
+]</props>
+        <required_translations>[ ]</required_translations>
+        <root_component/>
+        <root_component_config>{}</root_component_config>
+        <root_component_definition/>
+        <schema_version>1.0.0</schema_version>
+        <state_persistence_config/>
+        <state_properties>[
+    {
+        "description": "",
+        "fieldType": "json",
+        "initialValue": {
+            "type": "JSON_LITERAL",
+            "value": {}
+        },
+        "label": "shiftDetailsInstance",
+        "name": "shiftDetailsInstance",
+        "shape": "",
+        "valueType": "json"
+    },
+    {
+        "description": "",
+        "fieldType": "",
+        "initialValue": {
+            "type": "JSON_LITERAL",
+            "value": null
+        },
+        "label": "group",
+        "name": "group",
+        "shape": "",
+        "valueType": ""
+    },
+    {
+        "fieldType": "json",
+        "initialValue": {
+            "type": "JSON_LITERAL",
+            "value": {}
+        },
+        "name": "watchListCollector",
+        "shape": "",
+        "valueType": "json"
+    }
+]</state_properties>
+        <style_config>{}</style_config>
+        <sys_class_name>sys_ux_macroponent</sys_class_name>
+        <sys_created_by>system</sys_created_by>
+        <sys_created_on>2025-12-16 09:16:28</sys_created_on>
+        <sys_id>eba4675e2bb172505bfbf6ccce91bf06</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_name>Experts on-call SNC</sys_name>
+        <sys_package display_value="MS AI PoC" source="x_mukl_ms_ai_poc">44f512472b28ba105bfbf6ccce91bf21</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="MS AI PoC">44f512472b28ba105bfbf6ccce91bf21</sys_scope>
+        <sys_update_name>sys_ux_macroponent_eba4675e2bb172505bfbf6ccce91bf06</sys_update_name>
+        <sys_updated_by>system</sys_updated_by>
+        <sys_updated_on>2025-12-16 09:16:29</sys_updated_on>
+    </sys_ux_macroponent>
+    <sys_translated_text action="delete_multiple" query="documentkey=eba4675e2bb172505bfbf6ccce91bf06"/>
+</record_update>

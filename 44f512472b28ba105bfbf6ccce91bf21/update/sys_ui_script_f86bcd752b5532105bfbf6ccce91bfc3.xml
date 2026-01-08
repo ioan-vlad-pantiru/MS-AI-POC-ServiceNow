@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ui_script">
+    <sys_ui_script action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <description/>
+        <global>true</global>
+        <ignore_in_now_experience>false</ignore_in_now_experience>
+        <name>x_mukl_ms_ai_poc.MSAIPOC_CHAT_ICON</name>
+        <script><![CDATA[// Replace "yourFunctionName" with an appropriate function name
+
+(function() {
+	return {
+		// Define your Workspace functions here
+		yourFunctionName: function() {
+
+			// Workspace code goes here 
+
+		}
+	};
+})();
+
+// Define your core UI functions here
+function yourFunctionName() {
+
+	console.log("GLOBAL UI ACTION: ",window)
+
+}]]></script>
+        <script_name>MSAIPOC_CHAT_ICON</script_name>
+        <sys_class_name>sys_ui_script</sys_class_name>
+        <sys_created_by>ccadmin_ws</sys_created_by>
+        <sys_created_on>2025-11-19 12:18:59</sys_created_on>
+        <sys_id>f86bcd752b5532105bfbf6ccce91bfc3</sys_id>
+        <sys_mod_count>4</sys_mod_count>
+        <sys_name>x_mukl_ms_ai_poc.MSAIPOC_CHAT_ICON</sys_name>
+        <sys_package display_value="MS AI PoC" source="x_mukl_ms_ai_poc">44f512472b28ba105bfbf6ccce91bf21</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="MS AI PoC">44f512472b28ba105bfbf6ccce91bf21</sys_scope>
+        <sys_update_name>sys_ui_script_f86bcd752b5532105bfbf6ccce91bfc3</sys_update_name>
+        <sys_updated_by>ccadmin_ws</sys_updated_by>
+        <sys_updated_on>2025-11-19 12:29:04</sys_updated_on>
+        <ui_type>0</ui_type>
+        <use_scoped_format>false</use_scoped_format>
+    </sys_ui_script>
+</record_update>

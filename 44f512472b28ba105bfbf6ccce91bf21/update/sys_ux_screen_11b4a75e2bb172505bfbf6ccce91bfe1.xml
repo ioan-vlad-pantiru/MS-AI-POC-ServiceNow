@@ -1,0 +1,264 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_ux_screen">
+    <sys_ux_screen action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <app_config display_value="Service Operations Workspace">4d69d0ed73c4301045216238edf6a7ea</app_config>
+        <description/>
+        <disable_auto_reflow>false</disable_auto_reflow>
+        <disable_interoperable>false</disable_interoperable>
+        <event_mappings>[
+    {
+        "eventMappingId": "clikkeejraaabbamddbiibbbkjjwjjccj",
+        "isConfiguration": false,
+        "offRowStorageId": null,
+        "sourceEventApiName": "sn_sow_collab.OPEN_NOTIFY_CONFERENCE_MODAL",
+        "sourceEventCorrelationId": null,
+        "sourceEventDefinition": {
+            "apiName": "sn_sow_collab.OPEN_NOTIFY_CONFERENCE_MODAL",
+            "id": null,
+            "type": "UXEVENT"
+        },
+        "sourceEventSysId": null,
+        "targets": [
+            {
+                "broker": null,
+                "clientScript": null,
+                "conditional": null,
+                "declarativeAction": null,
+                "event": {
+                    "apiName": "sn_sow_collab.OPEN_NOTIFY_CONFERENCE_MODAL",
+                    "payload": {
+                        "container": {
+                            "conferenceMessage": {
+                                "binding": {
+                                    "address": [
+                                        "conferenceMessage"
+                                    ]
+                                },
+                                "type": "EVENT_PAYLOAD_BINDING"
+                            },
+                            "conferenceTitle": {
+                                "binding": {
+                                    "address": [
+                                        "conferenceTitle"
+                                    ]
+                                },
+                                "type": "EVENT_PAYLOAD_BINDING"
+                            },
+                            "participants": {
+                                "binding": {
+                                    "address": [
+                                        "participants"
+                                    ]
+                                },
+                                "type": "EVENT_PAYLOAD_BINDING"
+                            },
+                            "serviceProvider": {
+                                "binding": {
+                                    "address": [
+                                        "serviceProvider"
+                                    ]
+                                },
+                                "type": "EVENT_PAYLOAD_BINDING"
+                            },
+                            "sysId": {
+                                "binding": {
+                                    "address": [
+                                        "sysId"
+                                    ]
+                                },
+                                "type": "EVENT_PAYLOAD_BINDING"
+                            },
+                            "table": {
+                                "binding": {
+                                    "address": [
+                                        "table"
+                                    ]
+                                },
+                                "type": "EVENT_PAYLOAD_BINDING"
+                            },
+                            "type": {
+                                "binding": {
+                                    "address": [
+                                        "type"
+                                    ]
+                                },
+                                "type": "EVENT_PAYLOAD_BINDING"
+                            }
+                        },
+                        "type": "MAP_CONTAINER"
+                    },
+                    "sysId": "896c322287e22110a7e64006dabb3556"
+                },
+                "operation": null,
+                "targetId": "clikkeejraaabbanddbiibbbddjjmljkaa",
+                "type": "EVENT"
+            }
+        ]
+    },
+    {
+        "eventMappingId": "clikljjtgvaabbjjjddbiiaahhccfqzsym",
+        "isConfiguration": false,
+        "offRowStorageId": null,
+        "sourceEventApiName": "sn_sow_collab.ON_COLLABORATE_CHANNEL_SELECT",
+        "sourceEventCorrelationId": null,
+        "sourceEventDefinition": {
+            "apiName": "sn_sow_collab.ON_COLLABORATE_CHANNEL_SELECT",
+            "id": null,
+            "type": "UXEVENT"
+        },
+        "sourceEventSysId": null,
+        "targets": [
+            {
+                "broker": null,
+                "clientScript": null,
+                "conditional": null,
+                "declarativeAction": null,
+                "event": {
+                    "apiName": "sn_sow_collab.ON_COLLABORATE_CHANNEL_SELECT",
+                    "payload": {
+                        "container": {
+                            "eventObj": {
+                                "binding": {
+                                    "address": [
+                                        "eventObj"
+                                    ]
+                                },
+                                "type": "EVENT_PAYLOAD_BINDING"
+                            }
+                        },
+                        "type": "MAP_CONTAINER"
+                    },
+                    "sysId": "93f3324d53d321109194ddeeff7b12dc"
+                },
+                "operation": null,
+                "targetId": "clikljjtgvaabbjjkddbiiaabwdzkjjmz",
+                "type": "EVENT"
+            }
+        ]
+    },
+    {
+        "eventMappingId": "clqddrwkbuaabbtbddbhhvddkddtsuen",
+        "isConfiguration": false,
+        "offRowStorageId": null,
+        "sourceEventApiName": "sn_sow_collab.CONFERENCE_CARD_CLICKED_RELAY",
+        "sourceEventCorrelationId": null,
+        "sourceEventDefinition": {
+            "apiName": "sn_sow_collab.CONFERENCE_CARD_CLICKED_RELAY",
+            "id": null,
+            "type": "UXEVENT"
+        },
+        "sourceEventSysId": null,
+        "targets": [
+            {
+                "broker": null,
+                "clientScript": null,
+                "clientTransformScript": null,
+                "clientTransformScriptUxValue": null,
+                "conditional": null,
+                "declarativeAction": null,
+                "event": {
+                    "apiName": "sn_sow_collab.OPEN_CONFERENCE_PARTICIPANTS_DRILLDOWN",
+                    "payload": {
+                        "container": {
+                            "confId": {
+                                "binding": {
+                                    "address": [
+                                        "confId"
+                                    ]
+                                },
+                                "type": "EVENT_PAYLOAD_BINDING"
+                            },
+                            "sysId": {
+                                "binding": {
+                                    "address": [
+                                        "sysId"
+                                    ]
+                                },
+                                "type": "EVENT_PAYLOAD_BINDING"
+                            },
+                            "table": {
+                                "binding": {
+                                    "address": [
+                                        "table"
+                                    ]
+                                },
+                                "type": "EVENT_PAYLOAD_BINDING"
+                            }
+                        },
+                        "type": "MAP_CONTAINER"
+                    },
+                    "sysId": "20b6d49a930b311060e2ca32b38918d4"
+                },
+                "operation": null,
+                "targetId": "clqddrwkbtaabbtaddbhhvyylxehhfhh",
+                "type": "EVENT"
+            }
+        ]
+    }
+]</event_mappings>
+        <macroponent display_value="Collaborate Tab Subpage SNC">cdb4a75e2bb172505bfbf6ccce91bfa1</macroponent>
+        <macroponent_config>{
+    "bare": {
+        "type": "JSON_LITERAL",
+        "value": true
+    },
+    "gformLastRefresh": {
+        "binding": {
+            "address": [
+                "gformLastRefresh"
+            ],
+            "category": "props"
+        },
+        "type": "CONTEXT_BINDING"
+    },
+    "headerLevel": {
+        "type": "JSON_LITERAL",
+        "value": "1"
+    },
+    "headingOnlyVisibleToScreenReaders": {
+        "type": "JSON_LITERAL",
+        "value": false
+    },
+    "interceptNotifications": {
+        "type": "JSON_LITERAL",
+        "value": false
+    },
+    "label": {
+        "type": "JSON_LITERAL",
+        "value": ""
+    },
+    "propagateNotifications": {
+        "type": "JSON_LITERAL",
+        "value": true
+    },
+    "scrollable": {
+        "type": "JSON_LITERAL",
+        "value": "y"
+    },
+    "sysId": null
+}</macroponent_config>
+        <name>Collaborate Tab Subpage SNC</name>
+        <order>0</order>
+        <parent_macroponent display_value="Collaborate Tab SNC">d5a4635e2bb172505bfbf6ccce91bf87</parent_macroponent>
+        <required_translations>[ ]</required_translations>
+        <rollback_screen/>
+        <screen_condition/>
+        <screen_type display_value="Collaborate Tab Subpage SNC">d8b4675e2bb172505bfbf6ccce91bfad</screen_type>
+        <sys_class_name>sys_ux_screen</sys_class_name>
+        <sys_created_by>system</sys_created_by>
+        <sys_created_on>2025-12-16 09:16:35</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>11b4a75e2bb172505bfbf6ccce91bfe1</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Collaborate Tab Subpage SNC</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="MS AI PoC" source="x_mukl_ms_ai_poc">44f512472b28ba105bfbf6ccce91bf21</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="MS AI PoC">44f512472b28ba105bfbf6ccce91bf21</sys_scope>
+        <sys_update_name>sys_ux_screen_11b4a75e2bb172505bfbf6ccce91bfe1</sys_update_name>
+        <sys_updated_by>system</sys_updated_by>
+        <sys_updated_on>2025-12-16 09:16:35</sys_updated_on>
+    </sys_ux_screen>
+    <sys_translated_text action="delete_multiple" query="documentkey=11b4a75e2bb172505bfbf6ccce91bfe1"/>
+</record_update>

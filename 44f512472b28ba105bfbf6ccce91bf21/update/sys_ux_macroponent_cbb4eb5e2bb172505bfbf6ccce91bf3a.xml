@@ -1,0 +1,2309 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_macroponent">
+    <sys_ux_macroponent action="INSERT_OR_UPDATE">
+        <associated_types/>
+        <bundles/>
+        <category>page</category>
+        <component_dependencies/>
+        <composition>[
+    {
+        "definition": {
+            "id": "d356d14b6e293a3020a244b63d278d8f",
+            "type": "MACROPONENT"
+        },
+        "elementId": "container_4",
+        "elementLabel": "Sticky footer",
+        "eventMappings": [],
+        "extensionPoints": [],
+        "isHero": false,
+        "isHidden": {
+            "script": {
+                "apiVersion": "2.0.0",
+                "controllerElementId": null,
+                "inlineScript": null,
+                "scriptSysId": "5fb4eb5e2bb172505bfbf6ccce91bf68",
+                "target": null
+            },
+            "type": "CLIENT_TRANSFORM_SCRIPT"
+        },
+        "isNonDestructive": false,
+        "items": [],
+        "overrides": {
+            "composition": [
+                {
+                    "definition": {
+                        "id": "4335ba6dca80378f7ba7a67cd6667bec",
+                        "type": "MACROPONENT"
+                    },
+                    "elementId": "stylized_text_3",
+                    "elementLabel": "Stylized text",
+                    "eventMappings": [],
+                    "extensionPoints": [],
+                    "isHero": false,
+                    "isHidden": {
+                        "type": "JSON_LITERAL",
+                        "value": null
+                    },
+                    "isNonDestructive": false,
+                    "items": [],
+                    "overrides": null,
+                    "propertyValues": {
+                        "css": {
+                            "type": "JSON_LITERAL",
+                            "value": "* { }"
+                        },
+                        "tag": {
+                            "type": "JSON_LITERAL",
+                            "value": "div"
+                        },
+                        "text": {
+                            "type": "TRANSLATION_LITERAL",
+                            "value": {
+                                "code": null,
+                                "comment": "",
+                                "message": "Didn't find who you were looking for?"
+                            }
+                        }
+                    },
+                    "slot": null,
+                    "styles": null
+                },
+                {
+                    "definition": {
+                        "id": "abe7db0526ec8705a0eff03521febfa3",
+                        "type": "MACROPONENT"
+                    },
+                    "elementId": "text_link_1",
+                    "elementLabel": "Text link",
+                    "eventMappings": [
+                        {
+                            "eventMappingId": "ckyhhiocceaaccbpddfggvavccvplhhii",
+                            "isConfiguration": false,
+                            "offRowStorageId": null,
+                            "sourceEventApiName": "sn_text_link.NOW_TEXT_LINK#CLICKED",
+                            "sourceEventCorrelationId": null,
+                            "sourceEventDefinition": {
+                                "apiName": "sn_text_link.NOW_TEXT_LINK#CLICKED",
+                                "id": null,
+                                "type": "UXEVENT"
+                            },
+                            "sourceEventSysId": null,
+                            "targets": [
+                                {
+                                    "broker": null,
+                                    "clientScript": null,
+                                    "conditional": null,
+                                    "declarativeAction": null,
+                                    "event": {
+                                        "apiName": "x_mukl_ms_ai_poc.RENDER_GROUPS_SEARCH_RELAY_cbb4eb5e2bb172505bfbf6ccce91bf3a",
+                                        "payload": {
+                                            "type": "JSON_LITERAL",
+                                            "value": {}
+                                        },
+                                        "sysId": "f4e8fc5e89c10110f877749bbf9a5ae5"
+                                    },
+                                    "operation": null,
+                                    "targetId": "ckyhhiocceaaccbqddfggvfmnklgglz",
+                                    "type": "EVENT"
+                                }
+                            ]
+                        }
+                    ],
+                    "extensionPoints": [],
+                    "isHero": false,
+                    "isHidden": {
+                        "type": "JSON_LITERAL",
+                        "value": null
+                    },
+                    "isNonDestructive": false,
+                    "items": [],
+                    "overrides": null,
+                    "propertyValues": {
+                        "configAria": {
+                            "container": {
+                                "aria-label": {
+                                    "type": "TRANSLATION_LITERAL",
+                                    "value": {
+                                        "code": null,
+                                        "comment": "",
+                                        "message": "Search groups"
+                                    }
+                                }
+                            },
+                            "type": "MAP_CONTAINER"
+                        },
+                        "download": {
+                            "type": "JSON_LITERAL",
+                            "value": null
+                        },
+                        "href": {
+                            "type": "JSON_LITERAL",
+                            "value": "javascript:void(0)"
+                        },
+                        "label": {
+                            "type": "TRANSLATION_LITERAL",
+                            "value": {
+                                "code": null,
+                                "comment": "",
+                                "message": "Search groups"
+                            }
+                        },
+                        "opensWindow": {
+                            "type": "JSON_LITERAL",
+                            "value": false
+                        },
+                        "underlined": {
+                            "type": "JSON_LITERAL",
+                            "value": false
+                        },
+                        "variant": {
+                            "type": "JSON_LITERAL",
+                            "value": "primary"
+                        }
+                    },
+                    "slot": null,
+                    "styles": null
+                }
+            ],
+            "layout": {
+                "default": {
+                    "children": null,
+                    "isInline": null,
+                    "items": [
+                        {
+                            "element_id": "stylized_text_3",
+                            "styles": {
+                                "padding": "var(--now-static-space--xs) 0",
+                                "padding-top": "var(--now-static-space--sm)"
+                            }
+                        },
+                        {
+                            "element_id": "text_link_1",
+                            "styles": {}
+                        }
+                    ],
+                    "root": null,
+                    "rules": null,
+                    "styles": {
+                        "display": "flex",
+                        "flex-direction": "column",
+                        "justify-content": "center",
+                        "padding": "0 var(--now-static-space--xl)",
+                        "padding-bottom": "var(--now-static-space--sm)"
+                    },
+                    "templateId": "5832fd4d53c31010e6bcddeeff7b12db",
+                    "type": "flex"
+                },
+                "version": "3.0.0"
+            }
+        },
+        "propertyValues": {
+            "ariaRegionHeadingLevel": {
+                "type": "JSON_LITERAL",
+                "value": "1"
+            },
+            "ariaRegionName": {
+                "type": "TRANSLATION_LITERAL",
+                "value": {
+                    "code": null,
+                    "comment": "",
+                    "message": ""
+                }
+            },
+            "ariaRole": {
+                "type": "JSON_LITERAL",
+                "value": ""
+            },
+            "includeAriaHeading": {
+                "type": "JSON_LITERAL",
+                "value": false
+            },
+            "type": {
+                "type": "JSON_LITERAL",
+                "value": "section"
+            }
+        },
+        "slot": null,
+        "styles": null
+    },
+    {
+        "definition": {
+            "id": "d356d14b6e293a3020a244b63d278d8f",
+            "type": "MACROPONENT"
+        },
+        "elementId": "container_5",
+        "elementLabel": "Expert On-Call Container",
+        "eventMappings": [],
+        "extensionPoints": [],
+        "isHero": false,
+        "isHidden": {
+            "binding": {
+                "address": [
+                    "loadingRecommendedGroupIds"
+                ]
+            },
+            "type": "STATE_BINDING"
+        },
+        "isNonDestructive": false,
+        "items": [],
+        "overrides": {
+            "composition": [
+                {
+                    "definition": {
+                        "id": "4ee9daa3532230100999ddeeff7b128a",
+                        "type": "MACROPONENT"
+                    },
+                    "elementId": "heading_1",
+                    "elementLabel": "Recommended Groups",
+                    "eventMappings": [
+                        {
+                            "eventMappingId": "ckybbiiikttaaddfrddfgguzaazzybis",
+                            "isConfiguration": false,
+                            "offRowStorageId": null,
+                            "sourceEventApiName": "sn_sow_on_call.RENDER_ON-CALL_GROUPS_SEARCH",
+                            "sourceEventCorrelationId": null,
+                            "sourceEventDefinition": {
+                                "apiName": "sn_sow_on_call.RENDER_ON-CALL_GROUPS_SEARCH",
+                                "id": null,
+                                "type": "UXEVENT"
+                            },
+                            "sourceEventSysId": null,
+                            "targets": [
+                                {
+                                    "broker": null,
+                                    "clientScript": null,
+                                    "conditional": null,
+                                    "declarativeAction": null,
+                                    "event": {
+                                        "apiName": "x_mukl_ms_ai_poc.RENDER_GROUPS_SEARCH_RELAY_cbb4eb5e2bb172505bfbf6ccce91bf3a",
+                                        "payload": {
+                                            "type": "JSON_LITERAL",
+                                            "value": {}
+                                        },
+                                        "sysId": "f4e8fc5e89c10110f877749bbf9a5ae5"
+                                    },
+                                    "operation": null,
+                                    "targetId": "ckybbiiikttaaddfsddfgguebbtddiksr",
+                                    "type": "EVENT"
+                                }
+                            ]
+                        },
+                        {
+                            "eventMappingId": "ckwfuhuvgaabbffoddeggwzffcbcawi",
+                            "isConfiguration": false,
+                            "offRowStorageId": null,
+                            "sourceEventApiName": "sn_sow_on_call.RECOMMENDED_GROUPS_LOADED",
+                            "sourceEventCorrelationId": null,
+                            "sourceEventDefinition": {
+                                "apiName": "sn_sow_on_call.RECOMMENDED_GROUPS_LOADED",
+                                "id": null,
+                                "type": "UXEVENT"
+                            },
+                            "sourceEventSysId": null,
+                            "targets": [
+                                {
+                                    "broker": null,
+                                    "clientScript": null,
+                                    "conditional": null,
+                                    "declarativeAction": null,
+                                    "event": {
+                                        "apiName": "sn_uxf.MACROPONENT_STATE_UPDATE_REQUESTED",
+                                        "payload": {
+                                            "container": {
+                                                "propName": {
+                                                    "type": "JSON_LITERAL",
+                                                    "value": "recommendedGroupsLoaded"
+                                                },
+                                                "value": {
+                                                    "binding": {
+                                                        "address": [
+                                                            "hideSearchLink"
+                                                        ]
+                                                    },
+                                                    "type": "EVENT_PAYLOAD_BINDING"
+                                                }
+                                            },
+                                            "type": "MAP_CONTAINER"
+                                        },
+                                        "sysId": "32408b42ff7a10109046e490703bf176"
+                                    },
+                                    "operation": null,
+                                    "targetId": "ckwfuhuvgaabbffpddeggwrjjvfffxas",
+                                    "type": "EVENT"
+                                }
+                            ]
+                        },
+                        {
+                            "eventMappingId": "ckwdfaccfyaabbffkddeggwsthiiiydd",
+                            "isConfiguration": false,
+                            "offRowStorageId": null,
+                            "sourceEventApiName": "sn_sow_on_call.ROSTER_CONTACT",
+                            "sourceEventCorrelationId": null,
+                            "sourceEventDefinition": {
+                                "apiName": "sn_sow_on_call.ROSTER_CONTACT",
+                                "id": null,
+                                "type": "UXEVENT"
+                            },
+                            "sourceEventSysId": null,
+                            "targets": [
+                                {
+                                    "broker": null,
+                                    "clientScript": null,
+                                    "conditional": null,
+                                    "declarativeAction": null,
+                                    "event": {
+                                        "apiName": "x_mukl_ms_ai_poc.RENDER_CONTACT_HOME_RELAY_cbb4eb5e2bb172505bfbf6ccce91bf3a",
+                                        "payload": {
+                                            "container": {
+                                                "roster": {
+                                                    "binding": {
+                                                        "address": [
+                                                            "roster"
+                                                        ]
+                                                    },
+                                                    "type": "EVENT_PAYLOAD_BINDING"
+                                                }
+                                            },
+                                            "type": "MAP_CONTAINER"
+                                        },
+                                        "sysId": "440ef14d53840110a487ddeeff7b1236"
+                                    },
+                                    "operation": null,
+                                    "targetId": "ckwdfaccfyaabbfflddeggwzjcbbaadco",
+                                    "type": "EVENT"
+                                }
+                            ]
+                        },
+                        {
+                            "eventMappingId": "ckyiiggccwdpaaeekaaddfggvnsjuaaiigg",
+                            "isConfiguration": false,
+                            "offRowStorageId": null,
+                            "sourceEventApiName": "sn_sow_on_call.ONCALL_SHIFT_DETAILS",
+                            "sourceEventCorrelationId": null,
+                            "sourceEventDefinition": {
+                                "apiName": "sn_sow_on_call.ONCALL_SHIFT_DETAILS",
+                                "id": null,
+                                "type": "UXEVENT"
+                            },
+                            "sourceEventSysId": null,
+                            "targets": [
+                                {
+                                    "broker": null,
+                                    "clientScript": {
+                                        "sysId": "47b4eb5e2bb172505bfbf6ccce91bf5c"
+                                    },
+                                    "conditional": null,
+                                    "declarativeAction": null,
+                                    "event": null,
+                                    "operation": null,
+                                    "targetId": "ckyiiggccwdpaaeekbbddfggvaffftlppn",
+                                    "type": "CLIENT_SCRIPT"
+                                }
+                            ]
+                        }
+                    ],
+                    "extensionPoints": [],
+                    "isHero": false,
+                    "isHidden": {
+                        "type": "JSON_LITERAL",
+                        "value": false
+                    },
+                    "isNonDestructive": false,
+                    "items": [],
+                    "overrides": null,
+                    "propertyValues": {
+                        "bare": {
+                            "type": "JSON_LITERAL",
+                            "value": true
+                        },
+                        "headerLevel": {
+                            "type": "JSON_LITERAL",
+                            "value": "1"
+                        },
+                        "headingOnlyVisibleToScreenReaders": {
+                            "type": "JSON_LITERAL",
+                            "value": false
+                        },
+                        "hideShiftsWithNoOnCall": {
+                            "binding": {
+                                "address": [
+                                    "hideShiftsWithNoOnCall"
+                                ]
+                            },
+                            "type": "STATE_BINDING"
+                        },
+                        "interceptNotifications": {
+                            "type": "JSON_LITERAL",
+                            "value": false
+                        },
+                        "label": {
+                            "type": "TRANSLATION_LITERAL",
+                            "value": {
+                                "code": null,
+                                "comment": "",
+                                "message": ""
+                            }
+                        },
+                        "onCallDateTime": {
+                            "binding": {
+                                "address": [
+                                    "onCallDateTime"
+                                ],
+                                "category": "props"
+                            },
+                            "type": "CONTEXT_BINDING"
+                        },
+                        "propagateNotifications": {
+                            "type": "JSON_LITERAL",
+                            "value": false
+                        },
+                        "recommendedGroupFields": {
+                            "binding": {
+                                "address": [
+                                    "watchListCollector"
+                                ]
+                            },
+                            "type": "STATE_BINDING"
+                        },
+                        "recordSysId": {
+                            "binding": {
+                                "address": [
+                                    "recordSysId"
+                                ],
+                                "category": "props"
+                            },
+                            "type": "CONTEXT_BINDING"
+                        },
+                        "scrollable": {
+                            "type": "JSON_LITERAL",
+                            "value": "y"
+                        },
+                        "table": {
+                            "binding": {
+                                "address": [
+                                    "table"
+                                ],
+                                "category": "props"
+                            },
+                            "type": "CONTEXT_BINDING"
+                        },
+                        "userUserDateTimeFormat": {
+                            "binding": {
+                                "address": [
+                                    "useUserDateTimeFormat"
+                                ]
+                            },
+                            "type": "STATE_BINDING"
+                        }
+                    },
+                    "slot": null,
+                    "styles": null
+                }
+            ],
+            "layout": {
+                "default": {
+                    "children": null,
+                    "isInline": null,
+                    "items": [
+                        {
+                            "element_id": "heading_2",
+                            "styles": {}
+                        },
+                        {
+                            "element_id": "heading_1",
+                            "styles": {
+                                "margin-top": "var(--now-static-space--lg)",
+                                "width": "100%"
+                            }
+                        }
+                    ],
+                    "root": null,
+                    "rules": null,
+                    "styles": {
+                        "display": "flex",
+                        "flex-direction": "column",
+                        "padding": "0 var(--now-static-space--xl)"
+                    },
+                    "templateId": "5832fd4d53c31010e6bcddeeff7b12db",
+                    "type": "flex"
+                },
+                "version": "3.0.0"
+            }
+        },
+        "propertyValues": {
+            "ariaRegionHeadingLevel": {
+                "type": "JSON_LITERAL",
+                "value": "1"
+            },
+            "ariaRegionName": {
+                "type": "TRANSLATION_LITERAL",
+                "value": {
+                    "code": null,
+                    "comment": "",
+                    "message": ""
+                }
+            },
+            "ariaRole": {
+                "type": "JSON_LITERAL",
+                "value": ""
+            },
+            "includeAriaHeading": {
+                "type": "JSON_LITERAL",
+                "value": false
+            },
+            "type": {
+                "type": "JSON_LITERAL",
+                "value": "section"
+            }
+        },
+        "slot": null,
+        "styles": null
+    },
+    {
+        "definition": {
+            "id": "d356d14b6e293a3020a244b63d278d8f",
+            "type": "MACROPONENT"
+        },
+        "elementId": "container_6",
+        "elementLabel": "Expert Page Header",
+        "eventMappings": [],
+        "extensionPoints": [],
+        "isHero": false,
+        "isHidden": {
+            "type": "JSON_LITERAL",
+            "value": null
+        },
+        "isNonDestructive": false,
+        "items": [],
+        "overrides": {
+            "composition": [
+                {
+                    "definition": {
+                        "id": "d356d14b6e293a3020a244b63d278d8f",
+                        "type": "MACROPONENT"
+                    },
+                    "elementId": "heading_2",
+                    "elementLabel": "Expert On Call Header",
+                    "eventMappings": [],
+                    "extensionPoints": [],
+                    "isHero": false,
+                    "isHidden": {
+                        "type": "JSON_LITERAL",
+                        "value": null
+                    },
+                    "isNonDestructive": false,
+                    "items": [],
+                    "overrides": {
+                        "composition": [
+                            {
+                                "definition": {
+                                    "id": "d356d14b6e293a3020a244b63d278d8f",
+                                    "type": "MACROPONENT"
+                                },
+                                "elementId": "header_container_default_slot",
+                                "elementLabel": "default-slot",
+                                "eventMappings": [],
+                                "extensionPoints": [],
+                                "isHero": false,
+                                "isHidden": {
+                                    "type": "JSON_LITERAL",
+                                    "value": null
+                                },
+                                "isNonDestructive": false,
+                                "items": [],
+                                "overrides": {
+                                    "composition": [
+                                        {
+                                            "definition": {
+                                                "id": "d356d14b6e293a3020a244b63d278d8f",
+                                                "type": "MACROPONENT"
+                                            },
+                                            "elementId": "container_2",
+                                            "elementLabel": "Container Header",
+                                            "eventMappings": [],
+                                            "extensionPoints": [],
+                                            "isHero": false,
+                                            "isHidden": {
+                                                "type": "JSON_LITERAL",
+                                                "value": null
+                                            },
+                                            "isNonDestructive": false,
+                                            "items": [],
+                                            "overrides": {
+                                                "composition": [
+                                                    {
+                                                        "definition": {
+                                                            "id": "d356d14b6e293a3020a244b63d278d8f",
+                                                            "type": "MACROPONENT"
+                                                        },
+                                                        "elementId": "container_2_default_slot",
+                                                        "elementLabel": "default-slot",
+                                                        "eventMappings": [],
+                                                        "extensionPoints": [],
+                                                        "isHero": false,
+                                                        "isHidden": {
+                                                            "type": "JSON_LITERAL",
+                                                            "value": null
+                                                        },
+                                                        "isNonDestructive": false,
+                                                        "items": [],
+                                                        "overrides": {
+                                                            "composition": [
+                                                                {
+                                                                    "definition": {
+                                                                        "id": "844d56291d91b330f2269558e3f47701",
+                                                                        "type": "MACROPONENT"
+                                                                    },
+                                                                    "elementId": "button_iconic_1",
+                                                                    "elementLabel": "Button Preferences",
+                                                                    "eventMappings": [
+                                                                        {
+                                                                            "eventMappingId": "ckwddbbzwaabbaabbfbddeggwgdopruddm",
+                                                                            "isConfiguration": false,
+                                                                            "offRowStorageId": null,
+                                                                            "sourceEventApiName": "sn_button.NOW_BUTTON_ICONIC#CLICKED",
+                                                                            "sourceEventCorrelationId": null,
+                                                                            "sourceEventDefinition": {
+                                                                                "apiName": "sn_button.NOW_BUTTON_ICONIC#CLICKED",
+                                                                                "id": null,
+                                                                                "type": "UXEVENT"
+                                                                            },
+                                                                            "sourceEventSysId": null,
+                                                                            "targets": [
+                                                                                {
+                                                                                    "broker": null,
+                                                                                    "clientScript": null,
+                                                                                    "conditional": null,
+                                                                                    "declarativeAction": null,
+                                                                                    "event": {
+                                                                                        "apiName": "sn_uxf.MACROPONENT_STATE_UPDATE_REQUESTED",
+                                                                                        "payload": {
+                                                                                            "script": {
+                                                                                                "apiVersion": "1.0.0",
+                                                                                                "controllerElementId": null,
+                                                                                                "inlineScript": "/**\n* @param {params} params\n* @param {api} params.api\n* @param {any} params.event\n* @param {any} params.imports\n*/\nfunction evaluateEvent({api, event}) {\n\treturn {\n\t\tpropName: \"togglePreferences\",\n\t\tvalue: !api.state.togglePreferences\n\t};\n}",
+                                                                                                "scriptSysId": null,
+                                                                                                "target": null
+                                                                                            },
+                                                                                            "type": "CLIENT_TRANSFORM_SCRIPT"
+                                                                                        },
+                                                                                        "sysId": "32408b42ff7a10109046e490703bf176"
+                                                                                    },
+                                                                                    "operation": null,
+                                                                                    "targetId": "ckwddbbzwaabbaabbfcddeggwcctgzgwbv",
+                                                                                    "type": "EVENT"
+                                                                                }
+                                                                            ]
+                                                                        }
+                                                                    ],
+                                                                    "extensionPoints": [],
+                                                                    "isHero": false,
+                                                                    "isHidden": {
+                                                                        "type": "JSON_LITERAL",
+                                                                        "value": null
+                                                                    },
+                                                                    "isNonDestructive": false,
+                                                                    "items": [],
+                                                                    "overrides": null,
+                                                                    "propertyValues": {
+                                                                        "bare": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": true
+                                                                        },
+                                                                        "configAria": {
+                                                                            "container": {
+                                                                                "aria-haspopup": {
+                                                                                    "type": "JSON_LITERAL",
+                                                                                    "value": "menu"
+                                                                                },
+                                                                                "aria-label": {
+                                                                                    "type": "TRANSLATION_LITERAL",
+                                                                                    "value": {
+                                                                                        "code": null,
+                                                                                        "comment": "",
+                                                                                        "message": "Preferences"
+                                                                                    }
+                                                                                }
+                                                                            },
+                                                                            "type": "MAP_CONTAINER"
+                                                                        },
+                                                                        "disabled": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": false
+                                                                        },
+                                                                        "hidePadding": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": "false"
+                                                                        },
+                                                                        "highContrast": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": false
+                                                                        },
+                                                                        "icon": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": "gear-outline"
+                                                                        },
+                                                                        "size": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": "md"
+                                                                        },
+                                                                        "tooltipContent": {
+                                                                            "type": "TRANSLATION_LITERAL",
+                                                                            "value": {
+                                                                                "code": null,
+                                                                                "comment": "",
+                                                                                "message": "Preferences"
+                                                                            }
+                                                                        },
+                                                                        "variant": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": "tertiary"
+                                                                        }
+                                                                    },
+                                                                    "slot": null,
+                                                                    "styles": null
+                                                                },
+                                                                {
+                                                                    "definition": {
+                                                                        "id": "1f6e0643eca7a637e36bd7833549ec9e",
+                                                                        "type": "MACROPONENT"
+                                                                    },
+                                                                    "elementId": "heading_3",
+                                                                    "elementLabel": "Header",
+                                                                    "eventMappings": [],
+                                                                    "extensionPoints": [],
+                                                                    "isHero": false,
+                                                                    "isHidden": {
+                                                                        "type": "JSON_LITERAL",
+                                                                        "value": null
+                                                                    },
+                                                                    "isNonDestructive": false,
+                                                                    "items": [],
+                                                                    "overrides": null,
+                                                                    "propertyValues": {
+                                                                        "hasNoMargin": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": true
+                                                                        },
+                                                                        "label": {
+                                                                            "type": "TRANSLATION_LITERAL",
+                                                                            "value": {
+                                                                                "code": null,
+                                                                                "comment": "",
+                                                                                "message": "Experts on-call"
+                                                                            }
+                                                                        },
+                                                                        "level": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": "2"
+                                                                        },
+                                                                        "variant": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": "header-secondary"
+                                                                        },
+                                                                        "wontWrap": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": false
+                                                                        }
+                                                                    },
+                                                                    "slot": null,
+                                                                    "styles": null
+                                                                }
+                                                            ],
+                                                            "layout": {
+                                                                "default": {
+                                                                    "children": null,
+                                                                    "isInline": null,
+                                                                    "items": [
+                                                                        {
+                                                                            "element_id": "heading_3",
+                                                                            "styles": {
+                                                                                "font-weight": "700"
+                                                                            }
+                                                                        },
+                                                                        {
+                                                                            "element_id": "button_iconic_1",
+                                                                            "rules": {},
+                                                                            "styles": {}
+                                                                        }
+                                                                    ],
+                                                                    "root": null,
+                                                                    "rules": {},
+                                                                    "styles": {
+                                                                        "display": "flex",
+                                                                        "flex-direction": "row",
+                                                                        "justify-content": "space-between"
+                                                                    },
+                                                                    "templateId": null,
+                                                                    "type": "flex"
+                                                                },
+                                                                "version": "3.0.0"
+                                                            }
+                                                        },
+                                                        "propertyValues": {
+                                                            "ariaRegionHeadingLevel": {
+                                                                "type": "JSON_LITERAL",
+                                                                "value": "1"
+                                                            },
+                                                            "ariaRegionName": {
+                                                                "type": "TRANSLATION_LITERAL",
+                                                                "value": {
+                                                                    "code": null,
+                                                                    "comment": "",
+                                                                    "message": ""
+                                                                }
+                                                            },
+                                                            "ariaRole": {
+                                                                "type": "JSON_LITERAL",
+                                                                "value": ""
+                                                            },
+                                                            "includeAriaHeading": {
+                                                                "type": "JSON_LITERAL",
+                                                                "value": false
+                                                            },
+                                                            "type": {
+                                                                "type": "JSON_LITERAL",
+                                                                "value": "section"
+                                                            }
+                                                        },
+                                                        "slot": null,
+                                                        "styles": null
+                                                    }
+                                                ],
+                                                "layout": {
+                                                    "default": {
+                                                        "children": null,
+                                                        "isInline": null,
+                                                        "items": [
+                                                            {
+                                                                "element_id": "container_2_default_slot",
+                                                                "rules": {},
+                                                                "styles": {
+                                                                    "height": "100%"
+                                                                }
+                                                            }
+                                                        ],
+                                                        "root": null,
+                                                        "rules": null,
+                                                        "styles": {
+                                                            "flex-direction": "column"
+                                                        },
+                                                        "templateId": "5832fd4d53c31010e6bcddeeff7b12db",
+                                                        "type": "flex"
+                                                    },
+                                                    "version": "3.0.0"
+                                                }
+                                            },
+                                            "propertyValues": {
+                                                "ariaRegionHeadingLevel": {
+                                                    "type": "JSON_LITERAL",
+                                                    "value": "1"
+                                                },
+                                                "ariaRegionName": {
+                                                    "type": "TRANSLATION_LITERAL",
+                                                    "value": {
+                                                        "code": null,
+                                                        "comment": "",
+                                                        "message": ""
+                                                    }
+                                                },
+                                                "ariaRole": {
+                                                    "type": "JSON_LITERAL",
+                                                    "value": ""
+                                                },
+                                                "includeAriaHeading": {
+                                                    "type": "JSON_LITERAL",
+                                                    "value": false
+                                                },
+                                                "type": {
+                                                    "type": "JSON_LITERAL",
+                                                    "value": "section"
+                                                }
+                                            },
+                                            "slot": null,
+                                            "styles": null
+                                        },
+                                        {
+                                            "definition": {
+                                                "id": "d356d14b6e293a3020a244b63d278d8f",
+                                                "type": "MACROPONENT"
+                                            },
+                                            "elementId": "container_preferences",
+                                            "elementLabel": "Container Preferences",
+                                            "eventMappings": [],
+                                            "extensionPoints": [],
+                                            "isHero": false,
+                                            "isHidden": {
+                                                "type": "JSON_LITERAL",
+                                                "value": ""
+                                            },
+                                            "isNonDestructive": false,
+                                            "items": [],
+                                            "overrides": {
+                                                "composition": [
+                                                    {
+                                                        "definition": {
+                                                            "id": "297daccbb5868323fe1436e1c2238a4b",
+                                                            "type": "MACROPONENT"
+                                                        },
+                                                        "elementId": "collapse_preferences",
+                                                        "elementLabel": "Collapse Preferences",
+                                                        "eventMappings": [],
+                                                        "extensionPoints": [],
+                                                        "isHero": false,
+                                                        "isHidden": {
+                                                            "script": {
+                                                                "apiVersion": "2.0.0",
+                                                                "controllerElementId": null,
+                                                                "inlineScript": null,
+                                                                "scriptSysId": "4fb4eb5e2bb172505bfbf6ccce91bf5e",
+                                                                "target": null
+                                                            },
+                                                            "type": "CLIENT_TRANSFORM_SCRIPT"
+                                                        },
+                                                        "isNonDestructive": false,
+                                                        "items": [],
+                                                        "overrides": {
+                                                            "composition": [
+                                                                {
+                                                                    "definition": {
+                                                                        "id": "d356d14b6e293a3020a244b63d278d8f",
+                                                                        "type": "MACROPONENT"
+                                                                    },
+                                                                    "elementId": "collapse_preferences_default_slot",
+                                                                    "elementLabel": "default-slot",
+                                                                    "eventMappings": [],
+                                                                    "extensionPoints": [],
+                                                                    "isHero": false,
+                                                                    "isHidden": {
+                                                                        "type": "JSON_LITERAL",
+                                                                        "value": null
+                                                                    },
+                                                                    "isNonDestructive": false,
+                                                                    "items": [],
+                                                                    "overrides": {
+                                                                        "composition": [
+                                                                            {
+                                                                                "definition": {
+                                                                                    "id": "4335ba6dca80378f7ba7a67cd6667bec",
+                                                                                    "type": "MACROPONENT"
+                                                                                },
+                                                                                "elementId": "preferences_label",
+                                                                                "elementLabel": "Preferences label",
+                                                                                "eventMappings": [],
+                                                                                "extensionPoints": [],
+                                                                                "isHero": false,
+                                                                                "isHidden": {
+                                                                                    "type": "JSON_LITERAL",
+                                                                                    "value": ""
+                                                                                },
+                                                                                "isNonDestructive": false,
+                                                                                "items": [],
+                                                                                "overrides": null,
+                                                                                "propertyValues": {
+                                                                                    "css": {
+                                                                                        "type": "JSON_LITERAL",
+                                                                                        "value": "* { }"
+                                                                                    },
+                                                                                    "tag": {
+                                                                                        "type": "JSON_LITERAL",
+                                                                                        "value": "div"
+                                                                                    },
+                                                                                    "text": {
+                                                                                        "type": "TRANSLATION_LITERAL",
+                                                                                        "value": {
+                                                                                            "code": null,
+                                                                                            "comment": "",
+                                                                                            "message": "Preferences"
+                                                                                        }
+                                                                                    }
+                                                                                },
+                                                                                "slot": null,
+                                                                                "styles": null
+                                                                            }
+                                                                        ],
+                                                                        "layout": {
+                                                                            "default": {
+                                                                                "children": null,
+                                                                                "isInline": null,
+                                                                                "items": [
+                                                                                    {
+                                                                                        "element_id": "preferences_label",
+                                                                                        "rules": {},
+                                                                                        "styles": {
+                                                                                            "color": "RGB(var(--now-color_text--tertiary))"
+                                                                                        }
+                                                                                    }
+                                                                                ],
+                                                                                "root": null,
+                                                                                "rules": {},
+                                                                                "styles": {
+                                                                                    "background-color": "RGB(var(--now-color_background--secondary))",
+                                                                                    "display": "flex",
+                                                                                    "flex-direction": "column",
+                                                                                    "padding-bottom": "var(--now-static-space--xs)",
+                                                                                    "padding-left": "var(--now-static-space--lg)",
+                                                                                    "padding-right": "var(--now-static-space--lg)",
+                                                                                    "padding-top": "var(--now-static-space--xs)"
+                                                                                },
+                                                                                "templateId": null,
+                                                                                "type": "flex"
+                                                                            },
+                                                                            "version": "3.0.0"
+                                                                        }
+                                                                    },
+                                                                    "propertyValues": {
+                                                                        "ariaRegionHeadingLevel": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": "1"
+                                                                        },
+                                                                        "ariaRegionName": {
+                                                                            "type": "TRANSLATION_LITERAL",
+                                                                            "value": {
+                                                                                "code": null,
+                                                                                "comment": "",
+                                                                                "message": ""
+                                                                            }
+                                                                        },
+                                                                        "ariaRole": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": ""
+                                                                        },
+                                                                        "includeAriaHeading": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": false
+                                                                        },
+                                                                        "type": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": "section"
+                                                                        }
+                                                                    },
+                                                                    "slot": null,
+                                                                    "styles": null
+                                                                },
+                                                                {
+                                                                    "definition": {
+                                                                        "id": "d356d14b6e293a3020a244b63d278d8f",
+                                                                        "type": "MACROPONENT"
+                                                                    },
+                                                                    "elementId": "container_toggle",
+                                                                    "elementLabel": "Container Toggle",
+                                                                    "eventMappings": [],
+                                                                    "extensionPoints": [],
+                                                                    "isHero": false,
+                                                                    "isHidden": {
+                                                                        "type": "JSON_LITERAL",
+                                                                        "value": ""
+                                                                    },
+                                                                    "isNonDestructive": false,
+                                                                    "items": [],
+                                                                    "overrides": {
+                                                                        "composition": [
+                                                                            {
+                                                                                "definition": {
+                                                                                    "id": "d356d14b6e293a3020a244b63d278d8f",
+                                                                                    "type": "MACROPONENT"
+                                                                                },
+                                                                                "elementId": "container_toggle_default_slot",
+                                                                                "elementLabel": "default-slot",
+                                                                                "eventMappings": [],
+                                                                                "extensionPoints": [],
+                                                                                "isHero": false,
+                                                                                "isHidden": {
+                                                                                    "type": "JSON_LITERAL",
+                                                                                    "value": null
+                                                                                },
+                                                                                "isNonDestructive": false,
+                                                                                "items": [],
+                                                                                "overrides": {
+                                                                                    "composition": [
+                                                                                        {
+                                                                                            "definition": {
+                                                                                                "id": "4335ba6dca80378f7ba7a67cd6667bec",
+                                                                                                "type": "MACROPONENT"
+                                                                                            },
+                                                                                            "elementId": "hide_shifts_label",
+                                                                                            "elementLabel": "Hide Shifts Label",
+                                                                                            "eventMappings": [],
+                                                                                            "extensionPoints": [],
+                                                                                            "isHero": false,
+                                                                                            "isHidden": {
+                                                                                                "type": "JSON_LITERAL",
+                                                                                                "value": ""
+                                                                                            },
+                                                                                            "isNonDestructive": false,
+                                                                                            "items": [],
+                                                                                            "overrides": null,
+                                                                                            "propertyValues": {
+                                                                                                "configAria": {
+                                                                                                    "container": {},
+                                                                                                    "type": "MAP_CONTAINER"
+                                                                                                },
+                                                                                                "css": {
+                                                                                                    "type": "JSON_LITERAL",
+                                                                                                    "value": "* { padding: 0 5px;}"
+                                                                                                },
+                                                                                                "tag": {
+                                                                                                    "type": "JSON_LITERAL",
+                                                                                                    "value": "div"
+                                                                                                },
+                                                                                                "text": {
+                                                                                                    "type": "TRANSLATION_LITERAL",
+                                                                                                    "value": {
+                                                                                                        "code": null,
+                                                                                                        "comment": "",
+                                                                                                        "message": "Hide shifts with no on-call"
+                                                                                                    }
+                                                                                                }
+                                                                                            },
+                                                                                            "slot": null,
+                                                                                            "styles": null
+                                                                                        },
+                                                                                        {
+                                                                                            "definition": {
+                                                                                                "id": "aad020b8b826fc5b585082458b66ea33",
+                                                                                                "type": "MACROPONENT"
+                                                                                            },
+                                                                                            "elementId": "toggle_hide_shifts",
+                                                                                            "elementLabel": "Toggle Hide Shifts",
+                                                                                            "eventMappings": [
+                                                                                                {
+                                                                                                    "eventMappingId": "ckxffvffnaauaabbemddeggvsbexrmbbaa",
+                                                                                                    "isConfiguration": false,
+                                                                                                    "offRowStorageId": null,
+                                                                                                    "sourceEventApiName": "sn_toggle.NOW_TOGGLE#CHECKED_SET",
+                                                                                                    "sourceEventCorrelationId": null,
+                                                                                                    "sourceEventDefinition": {
+                                                                                                        "apiName": "sn_toggle.NOW_TOGGLE#CHECKED_SET",
+                                                                                                        "id": null,
+                                                                                                        "type": "UXEVENT"
+                                                                                                    },
+                                                                                                    "sourceEventSysId": null,
+                                                                                                    "targets": [
+                                                                                                        {
+                                                                                                            "broker": null,
+                                                                                                            "clientScript": {
+                                                                                                                "sysId": "47b4eb5e2bb172505bfbf6ccce91bf61"
+                                                                                                            },
+                                                                                                            "conditional": null,
+                                                                                                            "declarativeAction": null,
+                                                                                                            "event": null,
+                                                                                                            "operation": null,
+                                                                                                            "targetId": "ckxffvffnaauaabbenddeggvggwfsaalaai",
+                                                                                                            "type": "CLIENT_SCRIPT"
+                                                                                                        }
+                                                                                                    ]
+                                                                                                }
+                                                                                            ],
+                                                                                            "extensionPoints": [],
+                                                                                            "isHero": false,
+                                                                                            "isHidden": {
+                                                                                                "type": "JSON_LITERAL",
+                                                                                                "value": ""
+                                                                                            },
+                                                                                            "isNonDestructive": false,
+                                                                                            "items": [],
+                                                                                            "overrides": null,
+                                                                                            "propertyValues": {
+                                                                                                "checked": {
+                                                                                                    "binding": {
+                                                                                                        "address": [
+                                                                                                            "hideShiftsWithNoOnCall"
+                                                                                                        ]
+                                                                                                    },
+                                                                                                    "type": "STATE_BINDING"
+                                                                                                },
+                                                                                                "configAria": {
+                                                                                                    "container": {
+                                                                                                        "switch": {
+                                                                                                            "container": {
+                                                                                                                "aria-label": {
+                                                                                                                    "type": "TRANSLATION_LITERAL",
+                                                                                                                    "value": {
+                                                                                                                        "code": null,
+                                                                                                                        "comment": "",
+                                                                                                                        "message": "Toggle button for hiding shifts with no on-call"
+                                                                                                                    }
+                                                                                                                }
+                                                                                                            },
+                                                                                                            "type": "MAP_CONTAINER"
+                                                                                                        }
+                                                                                                    },
+                                                                                                    "type": "MAP_CONTAINER"
+                                                                                                },
+                                                                                                "disabled": {
+                                                                                                    "type": "JSON_LITERAL",
+                                                                                                    "value": false
+                                                                                                },
+                                                                                                "size": {
+                                                                                                    "type": "JSON_LITERAL",
+                                                                                                    "value": "sm"
+                                                                                                }
+                                                                                            },
+                                                                                            "slot": null,
+                                                                                            "styles": null
+                                                                                        }
+                                                                                    ],
+                                                                                    "layout": {
+                                                                                        "default": {
+                                                                                            "children": null,
+                                                                                            "isInline": null,
+                                                                                            "items": [
+                                                                                                {
+                                                                                                    "element_id": "hide_shifts_label",
+                                                                                                    "rules": {},
+                                                                                                    "styles": {
+                                                                                                        "color": "RGB(var(--now-color_text--primary))",
+                                                                                                        "font-size": "16px"
+                                                                                                    }
+                                                                                                },
+                                                                                                {
+                                                                                                    "element_id": "toggle_hide_shifts",
+                                                                                                    "rules": {},
+                                                                                                    "styles": {
+                                                                                                        "margin": "5px"
+                                                                                                    }
+                                                                                                }
+                                                                                            ],
+                                                                                            "root": null,
+                                                                                            "rules": {},
+                                                                                            "styles": {
+                                                                                                "align-items": "center",
+                                                                                                "display": "flex",
+                                                                                                "flex-direction": "row",
+                                                                                                "justify-content": "space-between"
+                                                                                            },
+                                                                                            "templateId": null,
+                                                                                            "type": "flex"
+                                                                                        },
+                                                                                        "version": "3.0.0"
+                                                                                    }
+                                                                                },
+                                                                                "propertyValues": {
+                                                                                    "ariaRegionHeadingLevel": {
+                                                                                        "type": "JSON_LITERAL",
+                                                                                        "value": "1"
+                                                                                    },
+                                                                                    "ariaRegionName": {
+                                                                                        "type": "TRANSLATION_LITERAL",
+                                                                                        "value": {
+                                                                                            "code": null,
+                                                                                            "comment": "",
+                                                                                            "message": ""
+                                                                                        }
+                                                                                    },
+                                                                                    "ariaRole": {
+                                                                                        "type": "JSON_LITERAL",
+                                                                                        "value": ""
+                                                                                    },
+                                                                                    "includeAriaHeading": {
+                                                                                        "type": "JSON_LITERAL",
+                                                                                        "value": false
+                                                                                    },
+                                                                                    "type": {
+                                                                                        "type": "JSON_LITERAL",
+                                                                                        "value": "section"
+                                                                                    }
+                                                                                },
+                                                                                "slot": null,
+                                                                                "styles": null
+                                                                            },
+                                                                            {
+                                                                                "definition": {
+                                                                                    "id": "d356d14b6e293a3020a244b63d278d8f",
+                                                                                    "type": "MACROPONENT"
+                                                                                },
+                                                                                "elementId": "container_3",
+                                                                                "elementLabel": "Date time preference",
+                                                                                "eventMappings": [],
+                                                                                "extensionPoints": [],
+                                                                                "isHero": false,
+                                                                                "isHidden": {
+                                                                                    "type": "JSON_LITERAL",
+                                                                                    "value": null
+                                                                                },
+                                                                                "isNonDestructive": false,
+                                                                                "items": [],
+                                                                                "overrides": {
+                                                                                    "composition": [
+                                                                                        {
+                                                                                            "definition": {
+                                                                                                "id": "4335ba6dca80378f7ba7a67cd6667bec",
+                                                                                                "type": "MACROPONENT"
+                                                                                            },
+                                                                                            "elementId": "stylized_text_2",
+                                                                                            "elementLabel": "Date time label",
+                                                                                            "eventMappings": [],
+                                                                                            "extensionPoints": [],
+                                                                                            "isHero": false,
+                                                                                            "isHidden": {
+                                                                                                "type": "JSON_LITERAL",
+                                                                                                "value": null
+                                                                                            },
+                                                                                            "isNonDestructive": false,
+                                                                                            "items": [],
+                                                                                            "overrides": null,
+                                                                                            "propertyValues": {
+                                                                                                "configAria": {
+                                                                                                    "container": {},
+                                                                                                    "type": "MAP_CONTAINER"
+                                                                                                },
+                                                                                                "css": {
+                                                                                                    "type": "JSON_LITERAL",
+                                                                                                    "value": "* { padding: 0 5px;}"
+                                                                                                },
+                                                                                                "tag": {
+                                                                                                    "type": "JSON_LITERAL",
+                                                                                                    "value": "div"
+                                                                                                },
+                                                                                                "text": {
+                                                                                                    "type": "TRANSLATION_LITERAL",
+                                                                                                    "value": {
+                                                                                                        "code": null,
+                                                                                                        "comment": "",
+                                                                                                        "message": "Use default date and time formats"
+                                                                                                    }
+                                                                                                }
+                                                                                            },
+                                                                                            "slot": null,
+                                                                                            "styles": null
+                                                                                        },
+                                                                                        {
+                                                                                            "definition": {
+                                                                                                "id": "aad020b8b826fc5b585082458b66ea33",
+                                                                                                "type": "MACROPONENT"
+                                                                                            },
+                                                                                            "elementId": "toggle_user_date_time",
+                                                                                            "elementLabel": "Toggle date time",
+                                                                                            "eventMappings": [
+                                                                                                {
+                                                                                                    "eventMappingId": "ckxffvffzqiiaabbeoddeggveegajxoku",
+                                                                                                    "isConfiguration": false,
+                                                                                                    "offRowStorageId": null,
+                                                                                                    "sourceEventApiName": "sn_toggle.NOW_TOGGLE#CHECKED_SET",
+                                                                                                    "sourceEventCorrelationId": null,
+                                                                                                    "sourceEventDefinition": {
+                                                                                                        "apiName": "sn_toggle.NOW_TOGGLE#CHECKED_SET",
+                                                                                                        "id": null,
+                                                                                                        "type": "UXEVENT"
+                                                                                                    },
+                                                                                                    "sourceEventSysId": null,
+                                                                                                    "targets": [
+                                                                                                        {
+                                                                                                            "broker": null,
+                                                                                                            "clientScript": {
+                                                                                                                "sysId": "47b4eb5e2bb172505bfbf6ccce91bf61"
+                                                                                                            },
+                                                                                                            "conditional": null,
+                                                                                                            "declarativeAction": null,
+                                                                                                            "event": null,
+                                                                                                            "operation": null,
+                                                                                                            "targetId": "ckxffvffzqiiaabbepddeggvuwddiichhvj",
+                                                                                                            "type": "CLIENT_SCRIPT"
+                                                                                                        }
+                                                                                                    ]
+                                                                                                }
+                                                                                            ],
+                                                                                            "extensionPoints": [],
+                                                                                            "isHero": false,
+                                                                                            "isHidden": {
+                                                                                                "type": "JSON_LITERAL",
+                                                                                                "value": null
+                                                                                            },
+                                                                                            "isNonDestructive": false,
+                                                                                            "items": [],
+                                                                                            "overrides": null,
+                                                                                            "propertyValues": {
+                                                                                                "checked": {
+                                                                                                    "binding": {
+                                                                                                        "address": [
+                                                                                                            "useUserDateTimeFormat"
+                                                                                                        ]
+                                                                                                    },
+                                                                                                    "type": "STATE_BINDING"
+                                                                                                },
+                                                                                                "configAria": {
+                                                                                                    "container": {
+                                                                                                        "switch": {
+                                                                                                            "container": {
+                                                                                                                "aria-label": {
+                                                                                                                    "type": "TRANSLATION_LITERAL",
+                                                                                                                    "value": {
+                                                                                                                        "code": null,
+                                                                                                                        "comment": "",
+                                                                                                                        "message": "Toggle button for using default date and time formats"
+                                                                                                                    }
+                                                                                                                }
+                                                                                                            },
+                                                                                                            "type": "MAP_CONTAINER"
+                                                                                                        }
+                                                                                                    },
+                                                                                                    "type": "MAP_CONTAINER"
+                                                                                                },
+                                                                                                "disabled": {
+                                                                                                    "type": "JSON_LITERAL",
+                                                                                                    "value": false
+                                                                                                },
+                                                                                                "size": {
+                                                                                                    "type": "JSON_LITERAL",
+                                                                                                    "value": "sm"
+                                                                                                }
+                                                                                            },
+                                                                                            "slot": null,
+                                                                                            "styles": null
+                                                                                        }
+                                                                                    ],
+                                                                                    "layout": {
+                                                                                        "default": {
+                                                                                            "children": null,
+                                                                                            "isInline": null,
+                                                                                            "items": [
+                                                                                                {
+                                                                                                    "element_id": "stylized_text_2",
+                                                                                                    "styles": {
+                                                                                                        "color": "RGB(var(--now-color_text--primary))",
+                                                                                                        "font-size": "16px"
+                                                                                                    }
+                                                                                                },
+                                                                                                {
+                                                                                                    "element_id": "toggle_user_date_time",
+                                                                                                    "styles": {
+                                                                                                        "margin": "5px"
+                                                                                                    }
+                                                                                                }
+                                                                                            ],
+                                                                                            "root": null,
+                                                                                            "rules": null,
+                                                                                            "styles": {
+                                                                                                "align-items": "center",
+                                                                                                "flex-direction": "row",
+                                                                                                "justify-content": "space-between"
+                                                                                            },
+                                                                                            "templateId": "5832fd4d53c31010e6bcddeeff7b12db",
+                                                                                            "type": "flex"
+                                                                                        },
+                                                                                        "version": "3.0.0"
+                                                                                    }
+                                                                                },
+                                                                                "propertyValues": {
+                                                                                    "ariaRegionHeadingLevel": {
+                                                                                        "type": "JSON_LITERAL",
+                                                                                        "value": "1"
+                                                                                    },
+                                                                                    "ariaRegionName": {
+                                                                                        "type": "TRANSLATION_LITERAL",
+                                                                                        "value": {
+                                                                                            "code": null,
+                                                                                            "comment": "",
+                                                                                            "message": ""
+                                                                                        }
+                                                                                    },
+                                                                                    "ariaRole": {
+                                                                                        "type": "JSON_LITERAL",
+                                                                                        "value": ""
+                                                                                    },
+                                                                                    "includeAriaHeading": {
+                                                                                        "type": "JSON_LITERAL",
+                                                                                        "value": false
+                                                                                    },
+                                                                                    "type": {
+                                                                                        "type": "JSON_LITERAL",
+                                                                                        "value": "section"
+                                                                                    }
+                                                                                },
+                                                                                "slot": null,
+                                                                                "styles": null
+                                                                            }
+                                                                        ],
+                                                                        "layout": {
+                                                                            "default": {
+                                                                                "children": null,
+                                                                                "isInline": null,
+                                                                                "items": [
+                                                                                    {
+                                                                                        "element_id": "container_toggle_default_slot",
+                                                                                        "rules": {},
+                                                                                        "styles": {
+                                                                                            "height": "100%",
+                                                                                            "padding-left": "var(--now-static-space--sm)"
+                                                                                        }
+                                                                                    },
+                                                                                    {
+                                                                                        "element_id": "container_3",
+                                                                                        "styles": {
+                                                                                            "padding-left": "var(--now-static-space--sm)",
+                                                                                            "width": "100%"
+                                                                                        }
+                                                                                    }
+                                                                                ],
+                                                                                "root": null,
+                                                                                "rules": null,
+                                                                                "styles": {
+                                                                                    "flex-direction": "column"
+                                                                                },
+                                                                                "templateId": "5832fd4d53c31010e6bcddeeff7b12db",
+                                                                                "type": "flex"
+                                                                            },
+                                                                            "version": "3.0.0"
+                                                                        }
+                                                                    },
+                                                                    "propertyValues": {
+                                                                        "ariaRegionHeadingLevel": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": "1"
+                                                                        },
+                                                                        "ariaRegionName": {
+                                                                            "type": "TRANSLATION_LITERAL",
+                                                                            "value": {
+                                                                                "code": null,
+                                                                                "comment": "",
+                                                                                "message": ""
+                                                                            }
+                                                                        },
+                                                                        "ariaRole": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": ""
+                                                                        },
+                                                                        "includeAriaHeading": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": false
+                                                                        },
+                                                                        "type": {
+                                                                            "type": "JSON_LITERAL",
+                                                                            "value": "section"
+                                                                        }
+                                                                    },
+                                                                    "slot": null,
+                                                                    "styles": null
+                                                                }
+                                                            ],
+                                                            "layout": {
+                                                                "default": {
+                                                                    "children": null,
+                                                                    "isInline": null,
+                                                                    "items": [
+                                                                        {
+                                                                            "element_id": "collapse_preferences_default_slot",
+                                                                            "rules": {},
+                                                                            "styles": {
+                                                                                "height": "100%"
+                                                                            }
+                                                                        },
+                                                                        {
+                                                                            "element_id": "container_toggle",
+                                                                            "rules": {},
+                                                                            "styles": {
+                                                                                "padding-bottom": "var(--now-static-space--xs)",
+                                                                                "padding-left": "var(--now-static-space--lg)",
+                                                                                "padding-right": "var(--now-static-space--lg)",
+                                                                                "padding-top": "var(--now-static-space--xs)",
+                                                                                "width": "100%"
+                                                                            }
+                                                                        }
+                                                                    ],
+                                                                    "root": null,
+                                                                    "rules": null,
+                                                                    "styles": {
+                                                                        "border-color": "RGB(var(--now-color--neutral-5))",
+                                                                        "border-radius": "var(--now-static-border-radius--md)",
+                                                                        "border-style": "solid",
+                                                                        "border-width": "1px",
+                                                                        "flex-direction": "column",
+                                                                        "overflow": "hidden"
+                                                                    },
+                                                                    "templateId": "5832fd4d53c31010e6bcddeeff7b12db",
+                                                                    "type": "flex"
+                                                                },
+                                                                "version": "3.0.0"
+                                                            }
+                                                        },
+                                                        "propertyValues": {
+                                                            "ariaHidden": {
+                                                                "type": "JSON_LITERAL",
+                                                                "value": null
+                                                            },
+                                                            "expanded": {
+                                                                "binding": {
+                                                                    "address": [
+                                                                        "togglePreferences"
+                                                                    ]
+                                                                },
+                                                                "type": "STATE_BINDING"
+                                                            }
+                                                        },
+                                                        "slot": null,
+                                                        "styles": null
+                                                    }
+                                                ],
+                                                "layout": {
+                                                    "default": {
+                                                        "children": null,
+                                                        "isInline": null,
+                                                        "items": [
+                                                            {
+                                                                "element_id": "collapse_preferences",
+                                                                "rules": {},
+                                                                "styles": {
+                                                                    "background-color": "RGB(var(--now-color_background--primary))",
+                                                                    "border-radius": "var(--now-static-border-radius--md)",
+                                                                    "box-shadow": "var(--now-static-drop-shadow--lg)",
+                                                                    "left": "0",
+                                                                    "margin-bottom": "0",
+                                                                    "margin-left": "0",
+                                                                    "margin-right": "0",
+                                                                    "margin-top": "0",
+                                                                    "overflow": "hidden",
+                                                                    "position": "absolute",
+                                                                    "top": "36px",
+                                                                    "width": "100%",
+                                                                    "z-index": "1"
+                                                                }
+                                                            }
+                                                        ],
+                                                        "root": null,
+                                                        "rules": null,
+                                                        "styles": {
+                                                            "flex-direction": "column"
+                                                        },
+                                                        "templateId": "5832fd4d53c31010e6bcddeeff7b12db",
+                                                        "type": "flex"
+                                                    },
+                                                    "version": "3.0.0"
+                                                }
+                                            },
+                                            "propertyValues": {
+                                                "ariaRegionHeadingLevel": {
+                                                    "type": "JSON_LITERAL",
+                                                    "value": "1"
+                                                },
+                                                "ariaRegionName": {
+                                                    "type": "TRANSLATION_LITERAL",
+                                                    "value": {
+                                                        "code": null,
+                                                        "comment": "",
+                                                        "message": ""
+                                                    }
+                                                },
+                                                "ariaRole": {
+                                                    "type": "JSON_LITERAL",
+                                                    "value": ""
+                                                },
+                                                "includeAriaHeading": {
+                                                    "type": "JSON_LITERAL",
+                                                    "value": false
+                                                },
+                                                "type": {
+                                                    "type": "JSON_LITERAL",
+                                                    "value": "section"
+                                                }
+                                            },
+                                            "slot": null,
+                                            "styles": null
+                                        }
+                                    ],
+                                    "layout": {
+                                        "default": {
+                                            "children": null,
+                                            "isInline": null,
+                                            "items": [
+                                                {
+                                                    "element_id": "container_2",
+                                                    "rules": {},
+                                                    "styles": {
+                                                        "width": "100%"
+                                                    }
+                                                },
+                                                {
+                                                    "element_id": "container_preferences",
+                                                    "rules": {},
+                                                    "styles": {}
+                                                }
+                                            ],
+                                            "root": null,
+                                            "rules": {},
+                                            "styles": {
+                                                "display": "flex",
+                                                "flex-direction": "column",
+                                                "position": "relative"
+                                            },
+                                            "templateId": null,
+                                            "type": "flex"
+                                        },
+                                        "version": "3.0.0"
+                                    }
+                                },
+                                "propertyValues": {
+                                    "ariaRegionHeadingLevel": {
+                                        "type": "JSON_LITERAL",
+                                        "value": "1"
+                                    },
+                                    "ariaRegionName": {
+                                        "type": "TRANSLATION_LITERAL",
+                                        "value": {
+                                            "code": null,
+                                            "comment": "",
+                                            "message": ""
+                                        }
+                                    },
+                                    "ariaRole": {
+                                        "type": "JSON_LITERAL",
+                                        "value": ""
+                                    },
+                                    "includeAriaHeading": {
+                                        "type": "JSON_LITERAL",
+                                        "value": false
+                                    },
+                                    "type": {
+                                        "type": "JSON_LITERAL",
+                                        "value": "section"
+                                    }
+                                },
+                                "slot": null,
+                                "styles": null
+                            }
+                        ],
+                        "layout": {
+                            "default": {
+                                "children": null,
+                                "isInline": null,
+                                "items": [
+                                    {
+                                        "element_id": "header_container_default_slot",
+                                        "rules": {},
+                                        "styles": {
+                                            "height": "100%"
+                                        }
+                                    }
+                                ],
+                                "root": null,
+                                "rules": null,
+                                "styles": {
+                                    "display": "flex",
+                                    "flex-direction": "column",
+                                    "padding": "var(--now-static-space--md) var(--now-static-space--xl)"
+                                },
+                                "templateId": "5832fd4d53c31010e6bcddeeff7b12db",
+                                "type": "flex"
+                            },
+                            "version": "3.0.0"
+                        }
+                    },
+                    "propertyValues": {
+                        "ariaRegionHeadingLevel": {
+                            "type": "JSON_LITERAL",
+                            "value": "1"
+                        },
+                        "ariaRegionName": {
+                            "type": "TRANSLATION_LITERAL",
+                            "value": {
+                                "code": null,
+                                "comment": "",
+                                "message": ""
+                            }
+                        },
+                        "ariaRole": {
+                            "type": "JSON_LITERAL",
+                            "value": ""
+                        },
+                        "includeAriaHeading": {
+                            "type": "JSON_LITERAL",
+                            "value": false
+                        },
+                        "type": {
+                            "type": "JSON_LITERAL",
+                            "value": "section"
+                        }
+                    },
+                    "slot": null,
+                    "styles": null
+                }
+            ],
+            "layout": {
+                "default": {
+                    "children": null,
+                    "isInline": null,
+                    "items": [
+                        {
+                            "element_id": "heading_2",
+                            "styles": {}
+                        }
+                    ],
+                    "root": null,
+                    "rules": null,
+                    "styles": {
+                        "display": "flex",
+                        "flex-direction": "column",
+                        "padding-top": "var(--now-static-space--md)"
+                    },
+                    "templateId": "5832fd4d53c31010e6bcddeeff7b12db",
+                    "type": "flex"
+                },
+                "version": "3.0.0"
+            }
+        },
+        "propertyValues": {
+            "ariaRegionHeadingLevel": {
+                "type": "JSON_LITERAL",
+                "value": "1"
+            },
+            "ariaRegionName": {
+                "type": "TRANSLATION_LITERAL",
+                "value": {
+                    "code": null,
+                    "comment": "",
+                    "message": ""
+                }
+            },
+            "ariaRole": {
+                "type": "JSON_LITERAL",
+                "value": ""
+            },
+            "includeAriaHeading": {
+                "type": "JSON_LITERAL",
+                "value": false
+            },
+            "type": {
+                "type": "JSON_LITERAL",
+                "value": "section"
+            }
+        },
+        "slot": null,
+        "styles": null
+    }
+]</composition>
+        <da_relay_models/>
+        <data>[
+    {
+        "definition": {
+            "id": "83114bc453231010c495ddeeff7b12d9",
+            "type": "COMPOSITE"
+        },
+        "dependencies": {},
+        "elementId": "look_up_user_preferences",
+        "elementLabel": "Look Up User Preferences",
+        "eventMappings": [
+            {
+                "eventMappingId": "ckxffrjjktbbaabbhkddeggvibcrccrpn",
+                "isConfiguration": false,
+                "offRowStorageId": null,
+                "sourceEventApiName": "sn_uxf.DATA_FETCH_SUCCEEDED",
+                "sourceEventCorrelationId": null,
+                "sourceEventDefinition": {
+                    "apiName": "sn_uxf.DATA_FETCH_SUCCEEDED",
+                    "id": null,
+                    "type": "UXEVENT"
+                },
+                "sourceEventSysId": null,
+                "targets": [
+                    {
+                        "broker": null,
+                        "clientScript": {
+                            "sysId": "5fb4eb5e2bb172505bfbf6ccce91bf63"
+                        },
+                        "conditional": null,
+                        "declarativeAction": null,
+                        "event": null,
+                        "operation": null,
+                        "targetId": "ckxffrjjktbbaabbhlddeggvdwkspffwaa",
+                        "type": "CLIENT_SCRIPT"
+                    }
+                ]
+            }
+        ],
+        "inputValues": {
+            "includeRoles": {
+                "type": "JSON_LITERAL",
+                "value": false
+            },
+            "preferences": {
+                "binding": {
+                    "address": [
+                        "userPreferences"
+                    ]
+                },
+                "type": "STATE_BINDING"
+            }
+        },
+        "readEvaluationMode": "EXPLICIT"
+    },
+    {
+        "definition": {
+            "id": "0b84084c536910105a20ddeeff7b124b",
+            "type": "GRAPHQL"
+        },
+        "dependencies": {},
+        "elementId": "save_user_preference",
+        "elementLabel": "Save User Preference",
+        "eventMappings": [],
+        "inputValues": {},
+        "readEvaluationMode": "EXPLICIT"
+    },
+    {
+        "definition": {
+            "id": "b673e74ceb836110249e8d835d5228dd",
+            "type": "TRANSFORM"
+        },
+        "dependencies": {},
+        "elementId": "get_recommended_group_watch_fields",
+        "elementLabel": "Get recommended group watch fields",
+        "eventMappings": [
+            {
+                "eventMappingId": "clhywanddbaabbbwddbhhfpggjjswkbm",
+                "isConfiguration": false,
+                "offRowStorageId": null,
+                "sourceEventApiName": "sn_uxf.DATA_FETCH_SUCCEEDED",
+                "sourceEventCorrelationId": null,
+                "sourceEventDefinition": {
+                    "apiName": "sn_uxf.DATA_FETCH_SUCCEEDED",
+                    "id": null,
+                    "type": "UXEVENT"
+                },
+                "sourceEventSysId": null,
+                "targets": [
+                    {
+                        "broker": null,
+                        "clientScript": {
+                            "payload": {
+                                "type": "JSON_LITERAL",
+                                "value": {}
+                            },
+                            "sysId": "5fb4eb5e2bb172505bfbf6ccce91bf6d"
+                        },
+                        "conditional": null,
+                        "declarativeAction": null,
+                        "event": null,
+                        "operation": null,
+                        "targetId": "clhzurtddvaabbtlddbhhzmssaagepff",
+                        "type": "CLIENT_SCRIPT"
+                    }
+                ]
+            }
+        ],
+        "inputValues": {
+            "table_name": {
+                "binding": {
+                    "address": [
+                        "table"
+                    ],
+                    "category": "props"
+                },
+                "type": "CONTEXT_BINDING"
+            }
+        },
+        "readEvaluationMode": "EAGER"
+    }
+]</data>
+        <description/>
+        <disable_auto_reflow>false</disable_auto_reflow>
+        <dispatched_events>a2edb14553c40110a487ddeeff7b129f,67c9b4d0533230100999ddeeff7b12b7,31066172733230108ef62d2b04f6a7a8,a2edb14553c40110a487ddeeff7b129f,67c9b4d0533230100999ddeeff7b12b7,31066172733230108ef62d2b04f6a7a8,9bb4eb5e2bb172505bfbf6ccce91bf70,d3b4eb5e2bb172505bfbf6ccce91bf73,d3b4eb5e2bb172505bfbf6ccce91bf82</dispatched_events>
+        <ext_controller_dep/>
+        <extends display_value="Page Template">19be392623033300f4b4c50947bf65ba</extends>
+        <extension_point/>
+        <form_factors>{}</form_factors>
+        <handled_events/>
+        <interactions/>
+        <interfaces/>
+        <internal_event_mappings>{
+    "MACROPONENT_PROPERTY_CHANGED": [
+        {
+            "broker": null,
+            "clientScript": {
+                "payload": {
+                    "type": "JSON_LITERAL",
+                    "value": {}
+                },
+                "sysId": "5fb4eb5e2bb172505bfbf6ccce91bf6d"
+            },
+            "conditional": null,
+            "declarativeAction": null,
+            "event": null,
+            "operation": null,
+            "targetId": "clhzuojzbbaabbsnddbhhzxybizggggo",
+            "type": "CLIENT_SCRIPT"
+        }
+    ],
+    "MACROPONENT_READY": [
+        {
+            "broker": null,
+            "clientScript": {
+                "sysId": "cfb4eb5e2bb172505bfbf6ccce91bf40"
+            },
+            "conditional": null,
+            "declarativeAction": null,
+            "event": null,
+            "operation": null,
+            "targetId": "ckxffveeemjjaabbelddeggvthffeehhztee",
+            "type": "CLIENT_SCRIPT"
+        }
+    ]
+}</internal_event_mappings>
+        <layout>{
+    "default": {
+        "children": null,
+        "isInline": null,
+        "items": [
+            {
+                "element_id": "container_6",
+                "styles": {
+                    "flex-grow": "0",
+                    "flex-shrink": "0",
+                    "width": "100%",
+                    "z-index": "1"
+                }
+            },
+            {
+                "element_id": "container_5",
+                "styles": {
+                    "flex-basis": "auto",
+                    "flex-grow": "1",
+                    "flex-shrink": "1",
+                    "overflow-y": "auto",
+                    "width": "100%"
+                }
+            },
+            {
+                "element_id": "container_4",
+                "styles": {
+                    "border-top": "1px solid RGB(var(--now-color_divider--secondary))",
+                    "flex-grow": "0",
+                    "flex-shrink": "0",
+                    "padding-top": "var(--now-static-space--sm)"
+                }
+            }
+        ],
+        "root": null,
+        "rules": null,
+        "styles": {
+            "align-items": "stretch",
+            "display": "flex",
+            "flex-direction": "column",
+            "flex-flow": "column nowrap",
+            "height": "100%",
+            "width": "100%"
+        },
+        "templateId": "28bde4cd53431010e6bcddeeff7b12cc",
+        "type": "flex"
+    },
+    "version": "3.0.0"
+}</layout>
+        <macroponent_dependencies/>
+        <name>Experts On-call subpage SNC</name>
+        <output_prop_mapping/>
+        <props>[
+    {
+        "defaultValue": "",
+        "description": "",
+        "disabled": false,
+        "fieldType": "string",
+        "label": "Date Time",
+        "mandatory": false,
+        "name": "onCallDateTime",
+        "readOnly": false,
+        "selectable": false,
+        "typeMetadata": null,
+        "valueType": "string"
+    },
+    {
+        "defaultValue": null,
+        "description": "",
+        "disabled": false,
+        "fieldType": "string",
+        "label": "recordSysId",
+        "mandatory": false,
+        "name": "recordSysId",
+        "readOnly": false,
+        "selectable": false,
+        "typeMetadata": null,
+        "valueType": "string"
+    },
+    {
+        "defaultValue": null,
+        "description": "",
+        "disabled": false,
+        "fieldType": "string",
+        "label": "Table",
+        "mandatory": false,
+        "name": "table",
+        "readOnly": false,
+        "selectable": false,
+        "typeMetadata": null,
+        "valueType": "string"
+    },
+    {
+        "defaultValue": null,
+        "description": "",
+        "disabled": false,
+        "fieldType": "json",
+        "id": "recommendedGroupFields",
+        "label": "recommendedGroupFields",
+        "mandatory": false,
+        "name": "recommendedGroupFields",
+        "readOnly": false,
+        "selectable": false,
+        "valueType": "json"
+    }
+]</props>
+        <required_translations>[ {
+  "message" : "Didn't find who you were looking for?",
+  "code" : "",
+  "comment" : ""
+}, {
+  "message" : "Experts on-call",
+  "code" : "",
+  "comment" : ""
+}, {
+  "message" : "Hide shifts with no on-call",
+  "code" : "",
+  "comment" : ""
+}, {
+  "message" : "Preferences",
+  "code" : "",
+  "comment" : ""
+}, {
+  "message" : "Search groups",
+  "code" : "",
+  "comment" : ""
+}, {
+  "message" : "Toggle button for hiding shifts with no on-call",
+  "code" : "",
+  "comment" : ""
+}, {
+  "message" : "Toggle button for using default date and time formats",
+  "code" : "",
+  "comment" : ""
+}, {
+  "message" : "Use default date and time formats",
+  "code" : "",
+  "comment" : ""
+} ]</required_translations>
+        <root_component/>
+        <root_component_config>{}</root_component_config>
+        <root_component_definition/>
+        <schema_version>1.0.0</schema_version>
+        <state_persistence_config/>
+        <state_properties>[
+    {
+        "description": "",
+        "fieldType": "",
+        "initialValue": {
+            "binding": {
+                "address": [
+                    "onCallDateTime"
+                ],
+                "category": "props"
+            },
+            "type": "CONTEXT_BINDING"
+        },
+        "label": "onCallDateTime",
+        "name": "onCallDateTime",
+        "shape": "",
+        "valueType": ""
+    },
+    {
+        "description": "",
+        "fieldType": "boolean",
+        "initialValue": {
+            "type": "JSON_LITERAL",
+            "value": false
+        },
+        "label": "onCallUserFormat",
+        "name": "onCallUserFormat",
+        "shape": "",
+        "valueType": "boolean"
+    },
+    {
+        "description": "",
+        "fieldType": "boolean",
+        "initialValue": {
+            "type": "JSON_LITERAL",
+            "value": false
+        },
+        "label": "togglePreferences",
+        "name": "togglePreferences",
+        "shape": "",
+        "valueType": "boolean"
+    },
+    {
+        "description": "",
+        "fieldType": "boolean",
+        "initialValue": {
+            "type": "JSON_LITERAL",
+            "value": false
+        },
+        "label": "recommendedGroupsLoaded",
+        "name": "recommendedGroupsLoaded",
+        "shape": "",
+        "valueType": "boolean"
+    },
+    {
+        "description": "",
+        "fieldType": "boolean",
+        "initialValue": {
+            "type": "JSON_LITERAL",
+            "value": false
+        },
+        "label": "hideShiftsWithNoOnCall",
+        "name": "hideShiftsWithNoOnCall",
+        "shape": "",
+        "valueType": "boolean"
+    },
+    {
+        "description": "",
+        "fieldType": "boolean",
+        "initialValue": {
+            "type": "JSON_LITERAL",
+            "value": false
+        },
+        "label": "useUserDateTimeFormat",
+        "name": "useUserDateTimeFormat",
+        "shape": "",
+        "valueType": "boolean"
+    },
+    {
+        "description": "",
+        "fieldType": "",
+        "initialValue": {
+            "type": "JSON_LITERAL",
+            "value": "workspace.layout.isDetaultDateTimeFormatPrefered.incident,workspace.layout.hideOnCall.incident"
+        },
+        "label": "userPreferences",
+        "name": "userPreferences",
+        "shape": "",
+        "valueType": ""
+    },
+    {
+        "fieldType": "json",
+        "initialValue": {
+            "type": "JSON_LITERAL",
+            "value": {}
+        },
+        "name": "watchListCollector",
+        "shape": "",
+        "valueType": "json"
+    },
+    {
+        "fieldType": "boolean",
+        "initialValue": {
+            "type": "JSON_LITERAL",
+            "value": true
+        },
+        "name": "loadingRecommendedGroupIds",
+        "shape": "",
+        "valueType": "boolean"
+    }
+]</state_properties>
+        <style_config>{}</style_config>
+        <sys_class_name>sys_ux_macroponent</sys_class_name>
+        <sys_created_by>system</sys_created_by>
+        <sys_created_on>2025-12-16 09:16:42</sys_created_on>
+        <sys_id>cbb4eb5e2bb172505bfbf6ccce91bf3a</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_name>Experts On-call subpage SNC</sys_name>
+        <sys_package display_value="MS AI PoC" source="x_mukl_ms_ai_poc">44f512472b28ba105bfbf6ccce91bf21</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="MS AI PoC">44f512472b28ba105bfbf6ccce91bf21</sys_scope>
+        <sys_update_name>sys_ux_macroponent_cbb4eb5e2bb172505bfbf6ccce91bf3a</sys_update_name>
+        <sys_updated_by>system</sys_updated_by>
+        <sys_updated_on>2025-12-16 09:16:44</sys_updated_on>
+    </sys_ux_macroponent>
+    <sys_translated_text action="delete_multiple" query="documentkey=cbb4eb5e2bb172505bfbf6ccce91bf3a"/>
+</record_update>

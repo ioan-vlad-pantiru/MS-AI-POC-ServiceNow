@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_client_script">
+    <sys_ux_client_script action="INSERT_OR_UPDATE">
+        <controller_preset/>
+        <includes/>
+        <macroponent display_value="Experts on-call SNC">eba4675e2bb172505bfbf6ccce91bf06</macroponent>
+        <name>Render Experts On-Call Screen</name>
+        <preset/>
+        <required_translations>[]</required_translations>
+        <script><![CDATA[/**
+* @param {params} params
+* @param {api} params.api
+* @param {any} params.event
+* @param {any} params.imports
+* @param {ApiHelpers} params.helpers 
+*/
+function handler({api, event, helpers, imports}) {
+    let shiftDetailsInstance = api.state.shiftDetailsInstance;
+    let groupsDetailsInstance = api.state.groupsDetailsInstance;
+    if (event.payload.source === 'clean-shifts') {
+        shiftDetailsInstance = {};
+        api.setState('shiftDetailsInstance', shiftDetailsInstance);
+    }
+
+    if (event.payload.source === 'clean-groups') {
+        groupsDetailsInstance = {};
+        api.setState('groupsDetailsInstance', groupsDetailsInstance);
+    }
+
+    let compRoute = '';
+    if (shiftDetailsInstance && shiftDetailsInstance.source === 'shift-details') {
+        compRoute = 'shift-details';
+    } else if (groupsDetailsInstance && groupsDetailsInstance.source === 'search-section') {
+        compRoute = 'oncall-groups-search';
+    } else compRoute = 'expertsoncallsearchandresults';
+    
+    api.emit('MACROPONENT_VIEWPORT_LOAD_REQUESTED', {
+        viewportElementId: 'experts_on_call_viewport',
+        route: compRoute,
+        fields: null,
+        params: null
+    });
+}]]></script>
+        <script_api_version>2.0.0</script_api_version>
+        <sys_class_name>sys_ux_client_script</sys_class_name>
+        <sys_created_by>system</sys_created_by>
+        <sys_created_on>2025-12-16 09:16:28</sys_created_on>
+        <sys_id>afa4675e2bb172505bfbf6ccce91bf0c</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Render Experts On-Call Screen</sys_name>
+        <sys_package display_value="MS AI PoC" source="x_mukl_ms_ai_poc">44f512472b28ba105bfbf6ccce91bf21</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="MS AI PoC">44f512472b28ba105bfbf6ccce91bf21</sys_scope>
+        <sys_update_name>sys_ux_client_script_afa4675e2bb172505bfbf6ccce91bf0c</sys_update_name>
+        <sys_updated_by>system</sys_updated_by>
+        <sys_updated_on>2025-12-16 09:16:28</sys_updated_on>
+        <target>macroponent</target>
+        <type>default</type>
+    </sys_ux_client_script>
+</record_update>

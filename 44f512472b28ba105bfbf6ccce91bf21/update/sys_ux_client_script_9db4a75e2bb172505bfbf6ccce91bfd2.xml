@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_client_script">
+    <sys_ux_client_script action="INSERT_OR_UPDATE">
+        <controller_preset/>
+        <includes/>
+        <macroponent display_value="Collaborate Tab Subpage SNC">cdb4a75e2bb172505bfbf6ccce91bfa1</macroponent>
+        <name>Initialise Pending Communication Tasks</name>
+        <preset/>
+        <required_translations>[]</required_translations>
+        <script><![CDATA[/**
+ * @param {params} params
+ * @param {api} params.api
+ * @param {any} params.event
+ * @param {any} params.imports
+ * @param {ApiHelpers} params.helpers
+ */
+function handler({
+    api,
+    event,
+    helpers,
+    imports
+}) {
+    const validStates = ['Upcoming', 'Overdue'];
+    const controllerOutput = event.payload.controllerOutput;
+
+    const extractIds = (recipients) => {
+        if (!recipients) return [];
+        return recipients.map(obj => {
+            switch (obj.type.value) {
+                case 'sys_user':
+                    return obj.user.value;
+                case 'sys_user_group':
+                    return obj.group.value;
+                case 'sn_publications_recipients_list':
+                    return obj.recipient_list.value;
+                default:
+                    return '';
+            }
+        }).filter(id => id.length > 0);
+    };
+
+    if (controllerOutput.type == "ICT_DATA") {
+        let commTasks = [];
+        const commTasksByState = controllerOutput.ICT_DATA.commTasksByState;
+        for (let index in commTasksByState) {
+            if (!validStates.includes(commTasksByState[index].name)) continue;
+            commTasks = commTasks.concat(commTasksByState[index].comm_tasks);
+        }
+
+        const recipientsMap = controllerOutput.ICT_DATA.comm_plan.reduce((acc, obj) => {
+            acc[obj.sys_id.value] = extractIds(obj.recipients);
+            return acc;
+        }, {});
+        commTasks = commTasks.map(obj => ({ ...obj,
+            recipients: recipientsMap[obj.commPlanSysId].join(',')
+        }));
+        api.setState('pendingCommTasks', commTasks);
+    }
+}]]></script>
+        <script_api_version>2.0.0</script_api_version>
+        <sys_class_name>sys_ux_client_script</sys_class_name>
+        <sys_created_by>system</sys_created_by>
+        <sys_created_on>2025-12-16 09:16:35</sys_created_on>
+        <sys_id>9db4a75e2bb172505bfbf6ccce91bfd2</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Initialise Pending Communication Tasks</sys_name>
+        <sys_package display_value="MS AI PoC" source="x_mukl_ms_ai_poc">44f512472b28ba105bfbf6ccce91bf21</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="MS AI PoC">44f512472b28ba105bfbf6ccce91bf21</sys_scope>
+        <sys_update_name>sys_ux_client_script_9db4a75e2bb172505bfbf6ccce91bfd2</sys_update_name>
+        <sys_updated_by>system</sys_updated_by>
+        <sys_updated_on>2025-12-16 09:16:35</sys_updated_on>
+        <target>macroponent</target>
+        <type>default</type>
+    </sys_ux_client_script>
+</record_update>

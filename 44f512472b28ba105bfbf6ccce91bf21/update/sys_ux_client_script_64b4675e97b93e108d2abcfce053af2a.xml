@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_client_script">
+    <sys_ux_client_script action="INSERT_OR_UPDATE">
+        <controller_preset/>
+        <includes/>
+        <macroponent display_value="Caller Records - Request management">a8b4675e97b93e108d2abcfce053af1a</macroponent>
+        <name>Open list page</name>
+        <preset/>
+        <required_translations>[]</required_translations>
+        <script><![CDATA[/**
+* @param {params} params
+* @param {api} params.api
+* @param {any} params.event
+* @param {any} params.imports
+* @param {ApiHelpers} params.helpers
+*/
+function handler({api, event, helpers, imports}) {
+    var callerId = api.context.props.userSysId;
+    var recordId = api.context.props.recordSysId;
+    var parentTable = api.context.props.parentTable;
+    var table = api.context.props.table;
+    const SC_REQUEST = "sc_request";
+    var recentQuery = api.state.recentQuery;
+    var callerField = (table == SC_REQUEST) ? "requested_for" : "assigned_to";
+    var reqQuery = `${callerField}=${callerId}^${recentQuery}`;
+
+    const TABLE_QUERY_MAP = {
+       "sc_request": reqQuery,
+    };
+
+    api.emit('NAV_ITEM_SELECTED', {
+        "route": "simplelist",
+        "targetRoute": "current",
+        "fields": {
+            "table": api.context.props.table,
+        },
+        "params" : {
+            "query": TABLE_QUERY_MAP[api.context.props.table],
+            "listTitle": api.context.props.subTitle,
+            "listView": "sow",
+            "recordId": recordId,
+            "subNavRoute": "current"
+        }
+    });
+}]]></script>
+        <script_api_version>2.0.0</script_api_version>
+        <sys_class_name>sys_ux_client_script</sys_class_name>
+        <sys_created_by>system</sys_created_by>
+        <sys_created_on>2025-12-16 09:16:32</sys_created_on>
+        <sys_id>64b4675e97b93e108d2abcfce053af2a</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Open list page</sys_name>
+        <sys_package display_value="MS AI PoC" source="x_mukl_ms_ai_poc">44f512472b28ba105bfbf6ccce91bf21</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="MS AI PoC">44f512472b28ba105bfbf6ccce91bf21</sys_scope>
+        <sys_update_name>sys_ux_client_script_64b4675e97b93e108d2abcfce053af2a</sys_update_name>
+        <sys_updated_by>system</sys_updated_by>
+        <sys_updated_on>2025-12-16 09:16:32</sys_updated_on>
+        <target>macroponent</target>
+        <type>default</type>
+    </sys_ux_client_script>
+</record_update>

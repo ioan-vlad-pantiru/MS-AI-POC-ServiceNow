@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_screen_condition">
+    <sys_ux_screen_condition action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <conditions_params_mapping/>
+        <is_result_memoizable>false</is_result_memoizable>
+        <screen display_value="Agent assist SNC">28a4235e2bb172505bfbf6ccce91bfe0</screen>
+        <screen_condition/>
+        <script><![CDATA[(function checkScreenVisibility(params) {
+	var recGr = new GlideRecord(params.table);
+	var isNewRecord = params.sysId == -1;
+	if (!isNewRecord && !recGr.get(params.sysId)) {
+		return false;
+	}
+
+	if (params.table == 'incident') {
+		return (recGr.active || isNewRecord) && (gs.hasRole('itil') || gs.hasRole('sn_incident_write'));
+	} else if (params.table == 'change_task' || params.table == 'change_request') {
+		return (recGr.active || isNewRecord) && (gs.hasRole('itil') || gs.hasRole('sn_change_write'));
+	} else if (params.table == 'problem') {
+		return (recGr.active || isNewRecord) && (gs.hasRole('itil') || gs.hasRole('sn_problem_write'));
+	} else if (params.table == 'problem_task') {
+		return (recGr.active || isNewRecord) && (gs.hasRole('itil') || gs.hasRole('sn_problem_write') || gs.hasRole('problem_task_analyst'));
+	} else if (params.table == 'interaction') {
+		return (recGr.active || isNewRecord) && (gs.hasRole('itil') || gs.hasRole('interaction_agent'));
+	} else if (params.table == 'kb_knowledge') {
+		return (recGr.canWrite() || (new global.KBViewModel().isVersioningEnabled() && new global.KnowledgeUIAction().getEditableFields().includes("short_description"))) && recGr.workflow_state != 'pending_retirement' && recGr.workflow_state != 'retired' && recGr.workflow_state != 'outdated' && recGr.canCreate() && recGr.canWrite();
+	} else if (params.table == 'em_alert') {
+		return gs.hasRole('evt_mgmt_user');
+	}
+	 
+	return false;
+})(inputProperties);]]></script>
+        <scripted_condition>true</scripted_condition>
+        <sys_class_name>sys_ux_screen_condition</sys_class_name>
+        <sys_created_by>system</sys_created_by>
+        <sys_created_on>2025-12-16 09:16:16</sys_created_on>
+        <sys_id>30a4235e2bb172505bfbf6ccce91bfe4</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="MS AI PoC" source="x_mukl_ms_ai_poc">44f512472b28ba105bfbf6ccce91bf21</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="MS AI PoC">44f512472b28ba105bfbf6ccce91bf21</sys_scope>
+        <sys_update_name>sys_ux_screen_condition_30a4235e2bb172505bfbf6ccce91bfe4</sys_update_name>
+        <sys_updated_by>system</sys_updated_by>
+        <sys_updated_on>2025-12-16 09:16:16</sys_updated_on>
+    </sys_ux_screen_condition>
+</record_update>

@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_client_script">
+    <sys_ux_client_script action="INSERT_OR_UPDATE">
+        <controller_preset/>
+        <includes/>
+        <macroponent display_value="Conference participants SNC">14b4675e2bb172505bfbf6ccce91bfba</macroponent>
+        <name>Search Participant</name>
+        <preset/>
+        <required_translations>[]</required_translations>
+        <script><![CDATA[/**
+ * @param {params} params
+ * @param {api} params.api
+ * @param {any} params.event
+ * @param {any} params.imports
+ * @param {ApiHelpers} params.helpers
+ */
+function handler({
+    api,
+    event,
+    helpers,
+    imports
+}) {
+
+    let filteredParticipantsJoined = [];
+    let filteredParticipantsInvited = [];
+    api.setState('searchEmptyState', false);
+    let searchText = "";
+    if (event.elementId === "clear_search" && event.name === "NOW_BUTTON_ICONIC#CLICKED") {
+        searchText = "";
+        api.setState("searchText", searchText);
+    }
+    if (event.elementId === "search_input" && event.name === "NOW_INPUT#INPUT") {
+        api.setState('searchText', event.payload.fieldValue);
+        searchText = event.payload.fieldValue.toLowerCase().trim();
+    }
+
+    if (searchText != "") {
+        var joined = api.state.allParticipantsArrays.participants;
+        var invited = api.state.allParticipantsArrays.participantsInvited;
+
+        for (let i = 0; i < joined.length; i++) {
+            let name = (joined[i].name).toLowerCase().trim();
+            if (name.includes(searchText)) {
+                filteredParticipantsJoined.push(joined[i]);
+            }
+        }
+
+        for (let i = 0; i < invited.length; i++) {
+            let name = (invited[i].name).toLowerCase();
+            if (name.includes(searchText)) {
+                filteredParticipantsInvited.push(invited[i]);
+            }
+        }
+
+        if (filteredParticipantsInvited.length == 0)
+            api.setState('searchArrayInvited', []);
+
+        if (filteredParticipantsJoined == 0)
+            api.setState('searchArrayJoined', []);
+
+        if (filteredParticipantsJoined.length == 0 && filteredParticipantsInvited.length == 0) {
+            api.setState('searchEmptyState', true);
+        } else {
+            if (filteredParticipantsInvited.length > 0) {
+                api.setState('searchArrayInvited', filteredParticipantsInvited);
+                api.setState('invitedParticipantCollapse', true);
+            }
+            if (filteredParticipantsJoined.length > 0) {
+                api.setState('searchArrayJoined', filteredParticipantsJoined);
+                api.setState('joinedParticipantCollapse', true);
+            }
+        }
+    } else {
+        api.setState('searchArrayInvited', []);
+        api.setState('searchArrayJoined', []);
+    }
+}]]></script>
+        <script_api_version>2.0.0</script_api_version>
+        <sys_class_name>sys_ux_client_script</sys_class_name>
+        <sys_created_by>system</sys_created_by>
+        <sys_created_on>2025-12-16 09:16:31</sys_created_on>
+        <sys_id>2cb4675e2bb172505bfbf6ccce91bfbd</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Search Participant</sys_name>
+        <sys_package display_value="MS AI PoC" source="x_mukl_ms_ai_poc">44f512472b28ba105bfbf6ccce91bf21</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="MS AI PoC">44f512472b28ba105bfbf6ccce91bf21</sys_scope>
+        <sys_update_name>sys_ux_client_script_2cb4675e2bb172505bfbf6ccce91bfbd</sys_update_name>
+        <sys_updated_by>system</sys_updated_by>
+        <sys_updated_on>2025-12-16 09:16:31</sys_updated_on>
+        <target>macroponent</target>
+        <type>default</type>
+    </sys_ux_client_script>
+</record_update>

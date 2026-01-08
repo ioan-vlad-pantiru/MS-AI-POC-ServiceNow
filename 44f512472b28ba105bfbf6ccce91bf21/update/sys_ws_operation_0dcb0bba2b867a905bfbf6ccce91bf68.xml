@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ws_operation">
+    <sys_ws_operation action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <consumes>application/json,application/xml,text/xml</consumes>
+        <consumes_customized>false</consumes_customized>
+        <default_operation_uri/>
+        <enforce_acl/>
+        <http_method>POST</http_method>
+        <name>Message</name>
+        <operation_script><![CDATA[(function process(/*RESTAPIRequest*/ request, /*RESTAPIResponse*/ response) {
+
+    // --- CONFIGURATION ---
+    var CONFIG = {
+        GraphEndpoint: gs.getProperty("x_mukl_ms_ai_poc.graph.endpoint", "https://graph.microsoft.com/beta/copilot/conversations"),
+        Table: "x_mukl_ms_ai_poc_agent_conversation",
+        Timeout: 60000,
+        TimeZone: "Europe/London",
+        LogPrefix: "[Mukl AI Agent] "
+    };
+
+    // --- HELPERS ---
+    function s(v) { return (v === null || v === undefined) ? "" : String(v).trim(); }
+    
+    function safeJsonParse(t) { try { return JSON.parse(s(t) || "{}"); } catch (e) { return null; } }
+
+    function getBodyData(req) {
+        var b = req.body.data;
+        if (!b) try { b = safeJsonParse(req.body); } catch(e){}
+        return b;
+    }
+
+    function saveToMemory(sessionId, speaker, text) {
+        var gr = new GlideRecord(CONFIG.Table);
+        gr.initialize();
+        gr.setValue("session_id", sessionId);
+        gr.setValue("speaker", speaker);
+        gr.setValue("message", s(text));
+        gr.insert();
+    }
+
+    function getChatHistory(sessionId) {
+        var gr = new GlideRecord(CONFIG.Table);
+        gr.addQuery("session_id", sessionId);
+        gr.orderByDesc("sys_created_on");
+        gr.setLimit(5);
+        gr.query();
+        var msgs = [];
+        while (gr.next()) msgs.push(gr.getValue("speaker") + ": " + gr.getValue("message"));
+        return msgs.reverse().join("\n");
+    }
+
+    function retryGraphPost(url, token, bodyObj) {
+        var retries = 3;
+        while (retries--) {
+            var r = new sn_ws.RESTMessageV2();
+            r.setHttpMethod("POST");
+            r.setEndpoint(url);
+            r.setRequestHeader("Authorization", "Bearer " + token);
+            r.setRequestHeader("Content-Type", "application/json");
+            r.setRequestBody(JSON.stringify(bodyObj || {}));
+            r.setHttpTimeout(CONFIG.Timeout);
+            
+            try {
+                var res = r.execute();
+                var status = res.getStatusCode();
+                var body = res.getBody();
+                
+                if (status >= 400) gs.error(CONFIG.LogPrefix + "Graph Error " + status + ": " + body);
+                if (status >= 200 && status < 300) return safeJsonParse(body);
+                if (status >= 400 && status < 500 && status !== 429) throw new Error("Graph Error: " + status + " " + body);
+            } catch (e) { if (!retries) throw e; }
+            gs.sleep(1000);
+        }
+        throw new Error("Graph API Failed after retries");
+    }
+
+    function extractAssistantText(o) {
+        if (!o) return "";
+        gs.info(CONFIG.LogPrefix + "Raw AI Response: " + JSON.stringify(o)); // DEBUG LOG
+
+        var msgs = o.messages || o.value || o.chatMessages || [];
+        if (Array.isArray(msgs) && msgs.length) {
+            for (var i = msgs.length - 1; i >= 0; i--) {
+                var m = msgs[i] || {};
+                var role = s(m.role || m.senderRole).toLowerCase();
+                if (role && role !== "user") return s(m.text || m.content || (m.body && m.body.content));
+            }
+            var last = msgs[msgs.length - 1];
+            return s(last.text || last.content || (last.body && last.body.content));
+        }
+        return s(o.content || (o.body && o.body.content) || o.text);
+    }
+
+    // --- MAIN EXECUTION ---
+    try {
+        var userId = gs.getUserID();
+        if (!userId || gs.getUserName() === "guest") throw new Error("User must be logged in");
+
+        var msToken = request.getHeader("X-Microsoft-Access-Token");
+        if (!msToken) throw new Error("Missing X-Microsoft-Access-Token");
+
+        var data = getBodyData(request);
+        if (!data || !data.message) throw new Error("Missing message body");
+
+        var userMessage = s(data.message);
+        var sessionId = s(data.session_id) || gs.generateGUID();
+
+        var skills = new x_mukl_ms_ai_poc.AgentSkills();
+        var userContext = skills.getUserContext(userId);
+        var manifest = (typeof skills.getManifest === 'function') ? skills.getManifest() : "No tools available.";
+        
+        saveToMemory(sessionId, "User", userMessage);
+        var history = getChatHistory(sessionId);
+
+        // --- HARDENED SYSTEM PROMPT ---
+        // We now force the AI to behave like a logic engine, not a chatbot.
+        var systemPrompt =
+            "ROLE: You are an execution engine for ServiceNow. You are NOT a chat bot.\n" +
+            "CONTEXT: " + userContext + "\n" +
+            "HISTORY:\n" + history + "\n\n" +
+            "AVAILABLE TOOLS:\n" + manifest + "\n\n" +
+            "CRITICAL RULES:\n" +
+            "1. If the user request matches a tool, you MUST output the execution command ONLY.\n" +
+            "2. Do NOT write conversational text if a tool is appropriate.\n" +
+            "3. Do NOT ask for more details if you can run the tool without them.\n\n" +
+            "EXAMPLES:\n" +
+            "User: Show my tickets.\n" +
+            "Assistant: EXECUTE: getMyIncidents\n" +
+            "User: Search KB for VPN.\n" +
+            "Assistant: EXECUTE: searchKB VPN\n" +
+            "User: Hello.\n" +
+            "Assistant: Hello! How can I help you?\n\n" +
+            "CURRENT REQUEST:\n" + 
+            "User: " + userMessage;
+
+        // Call 1
+        var conv = retryGraphPost(CONFIG.GraphEndpoint, msToken, {});
+        if (!conv || !conv.id) throw new Error("Failed to start conversation");
+        
+        var chatUrl = CONFIG.GraphEndpoint + "/" + conv.id + "/chat";
+        var res1 = retryGraphPost(chatUrl, msToken, { 
+            message: { text: systemPrompt }, 
+            locationHint: { timeZone: CONFIG.TimeZone }
+        });
+        
+        var aiDecision = extractAssistantText(res1);
+        var finalReply = "";
+
+        // Check Decision
+        var executeMatch = aiDecision.match(/EXECUTE:\s*(\w+)\s*(.*)/i);
+
+        if (executeMatch) {
+            var toolName = executeMatch[1]; 
+            var toolArgs = executeMatch[2].trim(); 
+
+            if (typeof skills[toolName] === 'function') {
+                // Execute Tool
+                var toolResult = skills[toolName](toolArgs, userId);
+
+                // Feed result back to AI
+                var dataPrompt =
+                    "TOOL RESULT:\n" + toolResult + "\n\n" +
+                    "TASK: The tool has executed. Render the data above as a clean Markdown Table.\n" +
+                    "Do NOT explain the data. Just show the table.";
+                
+                var res2 = retryGraphPost(chatUrl, msToken, { 
+                    message: { text: dataPrompt }, 
+                    locationHint: { timeZone: CONFIG.TimeZone }
+                });
+                
+                finalReply = extractAssistantText(res2);
+            } else {
+                finalReply = "Agent Error: Tool '" + toolName + "' not found.";
+            }
+        } else {
+            // No tool triggered? Log what the AI actually said so we can debug.
+            gs.info(CONFIG.LogPrefix + "AI decided NOT to use a tool. Response: " + aiDecision);
+            finalReply = aiDecision;
+        }
+
+        saveToMemory(sessionId, "Agent", finalReply);
+
+        response.setStatus(200);
+        response.setBody({ response: finalReply, session_id: sessionId });
+
+    } catch (e) {
+        var msg = e.message || "Server Error";
+        response.setStatus(e.statusCode || 500);
+        response.setBody({ error: msg });
+    }
+
+})(request, response);]]></operation_script>
+        <operation_uri>/api/x_mukl_ms_ai_poc/agent_chat/message</operation_uri>
+        <produces>application/json,application/xml,text/xml</produces>
+        <produces_customized>false</produces_customized>
+        <relative_path>/message</relative_path>
+        <request_example/>
+        <requires_acl_authorization>true</requires_acl_authorization>
+        <requires_authentication>true</requires_authentication>
+        <requires_snc_internal_role>true</requires_snc_internal_role>
+        <short_description/>
+        <sys_class_name>sys_ws_operation</sys_class_name>
+        <sys_created_by>vlad.pantiru@computacenter.com</sys_created_by>
+        <sys_created_on>2025-12-30 07:00:56</sys_created_on>
+        <sys_id>0dcb0bba2b867a905bfbf6ccce91bf68</sys_id>
+        <sys_mod_count>7</sys_mod_count>
+        <sys_name>Message</sys_name>
+        <sys_package display_value="MS AI PoC" source="x_mukl_ms_ai_poc">44f512472b28ba105bfbf6ccce91bf21</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="MS AI PoC">44f512472b28ba105bfbf6ccce91bf21</sys_scope>
+        <sys_update_name>sys_ws_operation_0dcb0bba2b867a905bfbf6ccce91bf68</sys_update_name>
+        <sys_updated_by>vlad.pantiru@computacenter.com</sys_updated_by>
+        <sys_updated_on>2025-12-30 09:04:48</sys_updated_on>
+        <web_service_definition display_value="Agent Chat Router">54ab07ba2b867a905bfbf6ccce91bf65</web_service_definition>
+        <web_service_version/>
+    </sys_ws_operation>
+</record_update>

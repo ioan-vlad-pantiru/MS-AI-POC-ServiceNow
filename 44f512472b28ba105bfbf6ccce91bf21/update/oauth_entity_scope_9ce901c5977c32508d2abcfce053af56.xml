@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="oauth_entity_scope">
+    <oauth_entity_scope action="INSERT_OR_UPDATE">
+        <in_default_profile>true</in_default_profile>
+        <name>Default</name>
+        <oauth_entity display_value="HelloWorldProvider">bae2f04d97f832508d2abcfce053af43</oauth_entity>
+        <oauth_entity_scope>https://graph.microsoft.com/.default</oauth_entity_scope>
+        <sys_class_name>oauth_entity_scope</sys_class_name>
+        <sys_created_by>robert.popa@computacenter.com</sys_created_by>
+        <sys_created_on>2025-10-23 07:48:18</sys_created_on>
+        <sys_id>9ce901c5977c32508d2abcfce053af56</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Default</sys_name>
+        <sys_package display_value="MS AI PoC" source="x_mukl_ms_ai_poc">44f512472b28ba105bfbf6ccce91bf21</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="MS AI PoC">44f512472b28ba105bfbf6ccce91bf21</sys_scope>
+        <sys_update_name>oauth_entity_scope_9ce901c5977c32508d2abcfce053af56</sys_update_name>
+        <sys_updated_by>robert.popa@computacenter.com</sys_updated_by>
+        <sys_updated_on>2025-10-23 07:48:18</sys_updated_on>
+    </oauth_entity_scope>
+</record_update>

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_client_script">
+    <sys_ux_client_script action="INSERT_OR_UPDATE">
+        <controller_preset/>
+        <includes/>
+        <macroponent display_value="Manage Recipients modal">7eb46b5e2bb172505bfbf6ccce91bfee</macroponent>
+        <name>Add handler</name>
+        <preset/>
+        <required_translations>[]</required_translations>
+        <script><![CDATA[/**
+ * @param {params} params
+ * @param {api} params.api
+ * @param {any} params.event
+ * @param {any} params.imports
+ * @param {ApiHelpers} params.helpers
+ */
+function handler({
+    api,
+    event,
+    helpers,
+    imports
+}) {
+    const eventName = event.name;
+    if (eventName === "NOW_BUTTON#CLICKED") {
+        const { allSelectedRecipients, selectedRole }  = api.state;
+        const selectedRecipient = api.state.selectedRecipientTypeAhead;
+        if (!selectedRecipient || !selectedRecipient.id || !allSelectedRecipients) return;
+        if (selectedRole && selectedRole.id) {
+            selectedRecipient.role = {
+                id: selectedRole.id,
+                label: selectedRole.label
+            };
+            selectedRecipient.label += " (" + selectedRole.label + ")";
+        }
+        const found = allSelectedRecipients.findIndex(function(recipient) {
+            return recipient.id === selectedRecipient.id;
+        });
+        if (found !== -1) return;
+        allSelectedRecipients.push(selectedRecipient);
+        api.setState("allSelectedRecipients", [...allSelectedRecipients]);
+        // resetting states
+        api.setState("searchQueryTypeAhead", "");
+        api.setState("searchResultsTypeAhead", {});
+        api.setState("selectedRecipientTypeAhead", {});
+        api.setState("selectedRole", {});
+    } else if (eventName === "NOW_TYPEAHEAD_MULTI#SELECTED_ITEMS_SET") {
+        const eventPayloadValue = event.payload.value;
+        if (!eventPayloadValue) return;
+        api.setState("allSelectedRecipients", eventPayloadValue);
+    }
+}]]></script>
+        <script_api_version>2.0.0</script_api_version>
+        <sys_class_name>sys_ux_client_script</sys_class_name>
+        <sys_created_by>system</sys_created_by>
+        <sys_created_on>2025-12-16 09:16:42</sys_created_on>
+        <sys_id>4bb4ab5e2bb172505bfbf6ccce91bff2</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Add handler</sys_name>
+        <sys_package display_value="MS AI PoC" source="x_mukl_ms_ai_poc">44f512472b28ba105bfbf6ccce91bf21</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="MS AI PoC">44f512472b28ba105bfbf6ccce91bf21</sys_scope>
+        <sys_update_name>sys_ux_client_script_4bb4ab5e2bb172505bfbf6ccce91bff2</sys_update_name>
+        <sys_updated_by>system</sys_updated_by>
+        <sys_updated_on>2025-12-16 09:16:42</sys_updated_on>
+        <target>macroponent</target>
+        <type>default</type>
+    </sys_ux_client_script>
+</record_update>

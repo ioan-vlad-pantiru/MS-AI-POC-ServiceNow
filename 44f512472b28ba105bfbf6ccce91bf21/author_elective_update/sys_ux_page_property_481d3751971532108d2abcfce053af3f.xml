@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_ux_page_property">
+    <sys_ux_page_property action="DELETE">
+        <choices/>
+        <description/>
+        <name>chrome_header</name>
+        <page display_value="ms-ai-poc">aa0db351971532108d2abcfce053aff1</page>
+        <required_translations>[ ]</required_translations>
+        <route/>
+        <suffix/>
+        <sys_class_name>sys_ux_page_property</sys_class_name>
+        <sys_created_by>vlad.pantiru@computacenter.com</sys_created_by>
+        <sys_created_on>2025-11-18 11:57:40</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>global</sys_domain_path>
+        <sys_id>481d3751971532108d2abcfce053af3f</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>chrome_header</sys_name>
+        <sys_package display_value="MS AI PoC" source="x_mukl_ms_ai_poc">44f512472b28ba105bfbf6ccce91bf21</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="MS AI PoC">44f512472b28ba105bfbf6ccce91bf21</sys_scope>
+        <sys_update_name>sys_ux_page_property_481d3751971532108d2abcfce053af3f</sys_update_name>
+        <sys_updated_by>vlad.pantiru@computacenter.com</sys_updated_by>
+        <sys_updated_on>2025-11-18 11:57:40</sys_updated_on>
+        <type>json</type>
+        <unique_name/>
+        <value>{
+    "privatePage": {
+        "userPrefsEnabled": false,
+        "searchEnabled": false,
+        "currentScreenLinkConfiguration": {},
+        "globalTools": {
+            "collapsingMenuId": 0,
+            "primaryItems": [],
+            "secondaryItems": []
+        }
+    },
+    "publicPage": {
+        "menuEnabled": false,
+        "searchEnabled": false,
+        "logoRoute": {},
+        "actionButtons": []
+    }
+}</value>
+    </sys_ux_page_property>
+    <sys_translated_text action="DELETE" query="documentkey=481d3751971532108d2abcfce053af3f"/>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="MS AI PoC">44f512472b28ba105bfbf6ccce91bf21</application>
+        <file_path/>
+        <instance_id>3782fa9cdbaedcd05749cac50596194b</instance_id>
+        <instance_name>ven03917</instance_name>
+        <name>sys_ux_page_property_481d3751971532108d2abcfce053af3f</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_ux_page_property"><sys_ux_page_property action="INSERT_OR_UPDATE"><choices/><description/><name>chrome_header</name><page display_value="ms-ai-poc">aa0db351971532108d2abcfce053aff1</page><required_translations>[ ]</required_translations><route/><suffix/><sys_class_name>sys_ux_page_property</sys_class_name><sys_created_by>vlad.pantiru@computacenter.com</sys_created_by><sys_created_on>2025-11-18 11:57:40</sys_created_on><sys_domain>global</sys_domain><sys_domain_path>global</sys_domain_path><sys_id>481d3751971532108d2abcfce053af3f</sys_id><sys_mod_count>0</sys_mod_count><sys_name>chrome_header</sys_name><sys_package display_value="MS AI PoC" source="x_mukl_ms_ai_poc">44f512472b28ba105bfbf6ccce91bf21</sys_package><sys_policy/><sys_scope display_value="MS AI PoC">44f512472b28ba105bfbf6ccce91bf21</sys_scope><sys_update_name>sys_ux_page_property_481d3751971532108d2abcfce053af3f</sys_update_name><sys_updated_by>vlad.pantiru@computacenter.com</sys_updated_by><sys_updated_on>2025-11-18 11:57:40</sys_updated_on><type>json</type><unique_name/><value>{
+    "privatePage": {
+        "userPrefsEnabled": false,
+        "searchEnabled": false,
+        "currentScreenLinkConfiguration": {},
+        "globalTools": {
+            "collapsingMenuId": 0,
+            "primaryItems": [],
+            "secondaryItems": []
+        }
+    },
+    "publicPage": {
+        "menuEnabled": false,
+        "searchEnabled": false,
+        "logoRoute": {},
+        "actionButtons": []
+    }
+}</value></sys_ux_page_property><sys_translated_text action="delete_multiple" query="documentkey=481d3751971532108d2abcfce053af3f"/></record_update>]]></payload>
+        <payload_hash>1345557647</payload_hash>
+        <record_name>chrome_header</record_name>
+        <reverted_from/>
+        <source>90f552872b28ba105bfbf6ccce91bff8</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>vlad.pantiru@computacenter.com</sys_created_by>
+        <sys_created_on>2025-11-18 11:57:41</sys_created_on>
+        <sys_id>c41d3751971532108d2abcfce053af42</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19a96d3e7f20000001</sys_recorded_at>
+        <sys_updated_by>vlad.pantiru@computacenter.com</sys_updated_by>
+        <sys_updated_on>2025-11-18 11:57:41</sys_updated_on>
+        <type>UX Page Property</type>
+        <update_guid>c81d3751df153210135e96893dbe1441</update_guid>
+        <update_guid_history>c81d3751df153210135e96893dbe1441:1345557647</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>vlad.pantiru@computacenter.com</sys_created_by>
+        <sys_created_on>2025-11-18 13:10:40</sys_created_on>
+        <sys_db_object display_value="" name="sys_ux_page_property">sys_ux_page_property</sys_db_object>
+        <sys_id>089939d2a2164d94857ee799df1d6809</sys_id>
+        <sys_metadata>481d3751971532108d2abcfce053af3f</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>chrome_header</sys_name>
+        <sys_package display_value="MS AI PoC" source="x_mukl_ms_ai_poc">44f512472b28ba105bfbf6ccce91bf21</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="MS AI PoC">44f512472b28ba105bfbf6ccce91bf21</sys_scope>
+        <sys_scope_delete display_value="">070ecba170a446d080fe519d1cc56489</sys_scope_delete>
+        <sys_update_name>sys_ux_page_property_481d3751971532108d2abcfce053af3f</sys_update_name>
+        <sys_update_version display_value="sys_ux_page_property_481d3751971532108d2abcfce053af3f">c41d3751971532108d2abcfce053af42</sys_update_version>
+        <sys_updated_by>vlad.pantiru@computacenter.com</sys_updated_by>
+        <sys_updated_on>2025-11-18 13:10:40</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

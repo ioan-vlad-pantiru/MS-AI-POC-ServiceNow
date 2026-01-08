@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_mukl_ms_ai_poc.MSAIPOC</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description/>
+        <mobile_callable>false</mobile_callable>
+        <name>MSAIPOC</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var MSAIPOC = Class.create();
+
+MSAIPOC.getMyProfile = function () {
+  try {
+    var r = new sn_ws.RESTMessageV2(
+      "x_mukl_ms_ai_poc.HelloWorld",
+      "GetMyProfile"
+    );
+
+    var response = r.execute();
+    var responseBody = response.getBody();
+    var httpStatus = response.getStatusCode();
+
+	gs.info("HTTP Status: " + httpStatus);
+    gs.info("Response Body: " + responseBody);
+
+	if (httpStatus == 200) {
+		return JSON.parse(body);
+	} else {
+		return { error: 'HTTP ' + httpStatus, body: body}
+	}
+
+  } catch (ex) {
+    var message = ex.message;
+	return { error: ex.message };
+  }
+};
+]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>ccadmin_ws</sys_created_by>
+        <sys_created_on>2025-10-17 11:51:30</sys_created_on>
+        <sys_id>7d88c38f2b2cba105bfbf6ccce91bfd8</sys_id>
+        <sys_mod_count>13</sys_mod_count>
+        <sys_name>MSAIPOC</sys_name>
+        <sys_package display_value="MS AI PoC" source="x_mukl_ms_ai_poc">44f512472b28ba105bfbf6ccce91bf21</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="MS AI PoC">44f512472b28ba105bfbf6ccce91bf21</sys_scope>
+        <sys_update_name>sys_script_include_7d88c38f2b2cba105bfbf6ccce91bfd8</sys_update_name>
+        <sys_updated_by>robert.popa@computacenter.com</sys_updated_by>
+        <sys_updated_on>2025-10-23 08:10:28</sys_updated_on>
+    </sys_script_include>
+</record_update>

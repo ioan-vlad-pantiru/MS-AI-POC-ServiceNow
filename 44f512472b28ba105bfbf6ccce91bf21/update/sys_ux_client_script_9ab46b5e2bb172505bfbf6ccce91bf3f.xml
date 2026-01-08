@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_client_script">
+    <sys_ux_client_script action="INSERT_OR_UPDATE">
+        <controller_preset/>
+        <includes/>
+        <macroponent display_value="Collaborate Chat Tab">46b42b5e2bb172505bfbf6ccce91bf6a</macroponent>
+        <name>dropdown_4/items</name>
+        <preset/>
+        <required_translations>[
+    {
+        "message": "All"
+    },
+    {
+        "message": "Created by me"
+    },
+    {
+        "message": "Created by others"
+    }
+]</required_translations>
+        <script><![CDATA[/**
+ * @param {params} params
+ * @param {api} params.api
+ * @param {TransformApiHelpers} params.helpers
+ */
+function evaluateProperty({
+    api,
+    helpers
+}) {
+    var options;
+        options = [{
+            "id": "all",
+            "label": helpers.translateSync("All")
+        }, {
+            "id": "created-by-me",
+            "label": helpers.translateSync("Created by me")
+        }, {
+            "id": "created-by-others",
+            "label": helpers.translateSync("Created by others")
+        }];
+      
+    return options;
+}]]></script>
+        <script_api_version>2.0.0</script_api_version>
+        <sys_class_name>sys_ux_client_script</sys_class_name>
+        <sys_created_by>system</sys_created_by>
+        <sys_created_on>2025-12-16 09:16:39</sys_created_on>
+        <sys_id>9ab46b5e2bb172505bfbf6ccce91bf3f</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>dropdown_4/items</sys_name>
+        <sys_package display_value="MS AI PoC" source="x_mukl_ms_ai_poc">44f512472b28ba105bfbf6ccce91bf21</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="MS AI PoC">44f512472b28ba105bfbf6ccce91bf21</sys_scope>
+        <sys_update_name>sys_ux_client_script_9ab46b5e2bb172505bfbf6ccce91bf3f</sys_update_name>
+        <sys_updated_by>system</sys_updated_by>
+        <sys_updated_on>2025-12-16 09:16:39</sys_updated_on>
+        <target>macroponent</target>
+        <type>transform</type>
+    </sys_ux_client_script>
+</record_update>

@@ -1,0 +1,449 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_ux_screen">
+    <sys_ux_screen action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <app_config display_value="Service Operations Workspace">4d69d0ed73c4301045216238edf6a7ea</app_config>
+        <description/>
+        <disable_auto_reflow>false</disable_auto_reflow>
+        <disable_interoperable>false</disable_interoperable>
+        <event_mappings>[
+    {
+        "eventMappingId": "ckyiiggggiirjaaeelyddfggvyxvoljjffi",
+        "isConfiguration": false,
+        "offRowStorageId": null,
+        "sourceEventApiName": "sn_sow_on_call.ONCALL_SHIFT_DETAILS",
+        "sourceEventCorrelationId": null,
+        "sourceEventDefinition": {
+            "apiName": "sn_sow_on_call.ONCALL_SHIFT_DETAILS",
+            "id": null,
+            "type": "UXEVENT"
+        },
+        "sourceEventSysId": null,
+        "targets": [
+            {
+                "broker": null,
+                "clientScript": null,
+                "conditional": null,
+                "declarativeAction": null,
+                "event": {
+                    "apiName": "sn_sow_on_call.RENDER_SHIFT_DETAILS",
+                    "payload": {
+                        "container": {
+                            "group": {
+                                "binding": {
+                                    "address": [
+                                        "group"
+                                    ]
+                                },
+                                "type": "EVENT_PAYLOAD_BINDING"
+                            },
+                            "shift": {
+                                "binding": {
+                                    "address": [
+                                        "shift"
+                                    ]
+                                },
+                                "type": "EVENT_PAYLOAD_BINDING"
+                            },
+                            "shiftStartDateTime": {
+                                "binding": {
+                                    "address": [
+                                        "shiftStartDateTime"
+                                    ]
+                                },
+                                "type": "EVENT_PAYLOAD_BINDING"
+                            }
+                        },
+                        "type": "MAP_CONTAINER"
+                    },
+                    "sysId": "5fff6172733230108ef62d2b04f6a7b6"
+                },
+                "operation": null,
+                "targetId": "ckyiiggggiirjaaeelzddfggvkhhqllbbwdd",
+                "type": "EVENT"
+            }
+        ]
+    },
+    {
+        "eventMappingId": "ckyggeeddbddwaagrgddfggvdgugieeqb",
+        "isConfiguration": false,
+        "offRowStorageId": null,
+        "sourceEventApiName": "x_mukl_ms_ai_poc.RENDER_GROUPS_SEARCH_RELAY_cbb4eb5e2bb172505bfbf6ccce91bf3a",
+        "sourceEventCorrelationId": null,
+        "sourceEventDefinition": {
+            "apiName": "x_mukl_ms_ai_poc.RENDER_GROUPS_SEARCH_RELAY_cbb4eb5e2bb172505bfbf6ccce91bf3a",
+            "id": null,
+            "type": "UXEVENT"
+        },
+        "sourceEventSysId": null,
+        "targets": [
+            {
+                "broker": null,
+                "clientScript": null,
+                "conditional": null,
+                "declarativeAction": null,
+                "event": {
+                    "apiName": "sn_sow_on_call.RENDER_GROUPS_SEARCH",
+                    "payload": {
+                        "type": "JSON_LITERAL",
+                        "value": {}
+                    },
+                    "sysId": "16caf14d53840110a487ddeeff7b1228"
+                },
+                "operation": null,
+                "targetId": "ckyggeeddbddwaagrfddfggvhwslofqk",
+                "type": "EVENT"
+            }
+        ]
+    },
+    {
+        "eventMappingId": "ckwnffccaaspaabbhhgddeggwuxruxnhii",
+        "isConfiguration": false,
+        "offRowStorageId": null,
+        "sourceEventApiName": "x_mukl_ms_ai_poc.RENDER_GROUPS_SEARCH_RELAY_cbb4eb5e2bb172505bfbf6ccce91bf3a",
+        "sourceEventCorrelationId": null,
+        "sourceEventDefinition": {
+            "apiName": "x_mukl_ms_ai_poc.RENDER_GROUPS_SEARCH_RELAY_cbb4eb5e2bb172505bfbf6ccce91bf3a",
+            "id": null,
+            "type": "UXEVENT"
+        },
+        "sourceEventSysId": null,
+        "targets": [
+            {
+                "broker": null,
+                "clientScript": null,
+                "conditional": null,
+                "declarativeAction": null,
+                "event": {
+                    "apiName": "sn_sow_on_call.RENDER_GROUPS_SEARCH",
+                    "payload": {
+                        "type": "JSON_LITERAL",
+                        "value": {}
+                    },
+                    "sysId": "16caf14d53840110a487ddeeff7b1228"
+                },
+                "operation": null,
+                "targetId": "ckwnffccaaspaabbhhfddeggwtlrzqnjjbb",
+                "type": "EVENT"
+            }
+        ]
+    },
+    {
+        "eventMappingId": "ckwfxtyxeeaabbggzddeggwaabaapgrsk",
+        "isConfiguration": false,
+        "offRowStorageId": null,
+        "sourceEventApiName": "x_mukl_ms_ai_poc.RENDER_GROUPS_SEARCH_RELAY_cbb4eb5e2bb172505bfbf6ccce91bf3a",
+        "sourceEventCorrelationId": null,
+        "sourceEventDefinition": {
+            "apiName": "x_mukl_ms_ai_poc.RENDER_GROUPS_SEARCH_RELAY_cbb4eb5e2bb172505bfbf6ccce91bf3a",
+            "id": null,
+            "type": "UXEVENT"
+        },
+        "sourceEventSysId": null,
+        "targets": [
+            {
+                "broker": null,
+                "clientScript": null,
+                "conditional": null,
+                "declarativeAction": null,
+                "event": {
+                    "apiName": "sn_sow_on_call.RENDER_GROUPS_SEARCH",
+                    "payload": {
+                        "type": "JSON_LITERAL",
+                        "value": {}
+                    },
+                    "sysId": "16caf14d53840110a487ddeeff7b1228"
+                },
+                "operation": null,
+                "targetId": "ckwfxtyxeeaabbggyddeggwijjwhggfqo",
+                "type": "EVENT"
+            }
+        ]
+    },
+    {
+        "eventMappingId": "ckwdhhfciiffaadghddeggujprjjyphhjj",
+        "isConfiguration": false,
+        "offRowStorageId": null,
+        "sourceEventApiName": "x_mukl_ms_ai_poc.RENDER_CONTACT_HOME_RELAY_cbb4eb5e2bb172505bfbf6ccce91bf3a",
+        "sourceEventCorrelationId": null,
+        "sourceEventDefinition": {
+            "apiName": "x_mukl_ms_ai_poc.RENDER_CONTACT_HOME_RELAY_cbb4eb5e2bb172505bfbf6ccce91bf3a",
+            "id": null,
+            "type": "UXEVENT"
+        },
+        "sourceEventSysId": null,
+        "targets": [
+            {
+                "broker": null,
+                "clientScript": null,
+                "conditional": null,
+                "declarativeAction": null,
+                "event": {
+                    "apiName": "sn_sow_on_call.RENDER_CONTACT_HOME",
+                    "payload": {
+                        "container": {
+                            "roster": {
+                                "binding": {
+                                    "address": [
+                                        "roster"
+                                    ]
+                                },
+                                "type": "EVENT_PAYLOAD_BINDING"
+                            }
+                        },
+                        "type": "MAP_CONTAINER"
+                    },
+                    "sysId": "13a6dd2853323010610bddeeff7b124a"
+                },
+                "operation": null,
+                "targetId": "ckwdhhfciiffaadggddegguehhffkueej",
+                "type": "EVENT"
+            }
+        ]
+    },
+    {
+        "eventMappingId": "ckwdhhfffjxaadgeddeggucchggccysay",
+        "isConfiguration": false,
+        "offRowStorageId": null,
+        "sourceEventApiName": "sn_sow_on_call.RENDER_ON-CALL_GROUPS_SEARCH",
+        "sourceEventCorrelationId": null,
+        "sourceEventDefinition": {
+            "apiName": "sn_sow_on_call.RENDER_ON-CALL_GROUPS_SEARCH",
+            "id": null,
+            "type": "UXEVENT"
+        },
+        "sourceEventSysId": null,
+        "targets": [
+            {
+                "broker": null,
+                "clientScript": null,
+                "conditional": null,
+                "declarativeAction": null,
+                "event": {
+                    "apiName": "sn_sow_on_call.RENDER_GROUPS_SEARCH",
+                    "payload": {
+                        "type": "JSON_LITERAL",
+                        "value": {}
+                    },
+                    "sysId": "16caf14d53840110a487ddeeff7b1228"
+                },
+                "operation": null,
+                "targetId": "ckwdhhfffjxaadgfddegguddkonujrf",
+                "type": "EVENT"
+            }
+        ]
+    },
+    {
+        "eventMappingId": "ckwddkeesiiiaaiivaddeggwujaalxncee",
+        "isConfiguration": false,
+        "offRowStorageId": null,
+        "sourceEventApiName": "x_mukl_ms_ai_poc.RENDER_CONTACT_HOME_RELAY_cbb4eb5e2bb172505bfbf6ccce91bf3a",
+        "sourceEventCorrelationId": null,
+        "sourceEventDefinition": {
+            "apiName": "x_mukl_ms_ai_poc.RENDER_CONTACT_HOME_RELAY_cbb4eb5e2bb172505bfbf6ccce91bf3a",
+            "id": null,
+            "type": "UXEVENT"
+        },
+        "sourceEventSysId": null,
+        "targets": [
+            {
+                "broker": null,
+                "clientScript": null,
+                "conditional": null,
+                "declarativeAction": null,
+                "event": {
+                    "apiName": "sn_sow_on_call.RENDER_CONTACT_HOME",
+                    "payload": {
+                        "container": {
+                            "roster": {
+                                "binding": {
+                                    "address": [
+                                        "roster"
+                                    ]
+                                },
+                                "type": "EVENT_PAYLOAD_BINDING"
+                            }
+                        },
+                        "type": "MAP_CONTAINER"
+                    },
+                    "sysId": "13a6dd2853323010610bddeeff7b124a"
+                },
+                "operation": null,
+                "targetId": "ckwddkeesiiiaaiivjjddeggwbbddvhhibw",
+                "type": "EVENT"
+            }
+        ]
+    },
+    {
+        "eventMappingId": "ckueeeeovtwaaaaeerddwiiddhijgggeeec",
+        "isConfiguration": false,
+        "offRowStorageId": null,
+        "sourceEventApiName": "x_mukl_ms_ai_poc.RENDER_CONTACT_HOME_RELAY_cbb4eb5e2bb172505bfbf6ccce91bf3a",
+        "sourceEventCorrelationId": null,
+        "sourceEventDefinition": {
+            "apiName": "x_mukl_ms_ai_poc.RENDER_CONTACT_HOME_RELAY_cbb4eb5e2bb172505bfbf6ccce91bf3a",
+            "id": null,
+            "type": "UXEVENT"
+        },
+        "sourceEventSysId": null,
+        "targets": [
+            {
+                "broker": null,
+                "clientScript": null,
+                "conditional": null,
+                "declarativeAction": null,
+                "event": {
+                    "apiName": "sn_sow_on_call.RENDER_CONTACT_HOME",
+                    "payload": {
+                        "container": {
+                            "roster": {
+                                "binding": {
+                                    "address": [
+                                        "roster"
+                                    ]
+                                },
+                                "type": "EVENT_PAYLOAD_BINDING"
+                            }
+                        },
+                        "type": "MAP_CONTAINER"
+                    },
+                    "sysId": "13a6dd2853323010610bddeeff7b124a"
+                },
+                "operation": null,
+                "targetId": "ckueeeeovtwaaaaeeqddwiiddwwgbsccegg",
+                "type": "EVENT"
+            }
+        ]
+    },
+    {
+        "eventMappingId": "cktvrviitdaaaaaasddgiibbloayiiojt",
+        "isConfiguration": false,
+        "offRowStorageId": null,
+        "sourceEventApiName": "sn_sow_on_call.ROSTER_CONTACT",
+        "sourceEventCorrelationId": null,
+        "sourceEventDefinition": {
+            "apiName": "sn_sow_on_call.ROSTER_CONTACT",
+            "id": null,
+            "type": "UXEVENT"
+        },
+        "sourceEventSysId": null,
+        "targets": [
+            {
+                "broker": null,
+                "clientScript": null,
+                "conditional": null,
+                "declarativeAction": null,
+                "event": {
+                    "apiName": "sn_sow_on_call.RENDER_CONTACT_HOME",
+                    "payload": {
+                        "container": {
+                            "roster": {
+                                "binding": {
+                                    "address": [
+                                        "roster"
+                                    ]
+                                },
+                                "type": "EVENT_PAYLOAD_BINDING"
+                            }
+                        },
+                        "type": "MAP_CONTAINER"
+                    },
+                    "sysId": "13a6dd2853323010610bddeeff7b124a"
+                },
+                "operation": null,
+                "targetId": "cktvrviitdaaaaaatddgiibboeeviiijjeei",
+                "type": "EVENT"
+            }
+        ]
+    }
+]</event_mappings>
+        <macroponent display_value="Experts On-call subpage SNC">cbb4eb5e2bb172505bfbf6ccce91bf3a</macroponent>
+        <macroponent_config>{
+    "bare": {
+        "type": "JSON_LITERAL",
+        "value": true
+    },
+    "headerLevel": {
+        "type": "JSON_LITERAL",
+        "value": "1"
+    },
+    "headingOnlyVisibleToScreenReaders": {
+        "type": "JSON_LITERAL",
+        "value": false
+    },
+    "interceptNotifications": {
+        "type": "JSON_LITERAL",
+        "value": false
+    },
+    "label": {
+        "type": "TRANSLATION_LITERAL",
+        "value": {
+            "code": null,
+            "comment": "",
+            "message": ""
+        }
+    },
+    "onCallDateTime": {
+        "type": "JSON_LITERAL",
+        "value": ""
+    },
+    "propagateNotifications": {
+        "type": "JSON_LITERAL",
+        "value": true
+    },
+    "recommendedGroupFields": {
+        "binding": {
+            "address": [
+                "recommendedGroupFields"
+            ],
+            "category": "props"
+        },
+        "type": "CONTEXT_BINDING"
+    },
+    "recordSysId": {
+        "binding": {
+            "address": [
+                "recordSysId"
+            ],
+            "category": "props"
+        },
+        "type": "CONTEXT_BINDING"
+    },
+    "scrollable": {
+        "type": "JSON_LITERAL",
+        "value": "none"
+    },
+    "table": {
+        "binding": {
+            "address": [
+                "table"
+            ],
+            "category": "props"
+        },
+        "type": "CONTEXT_BINDING"
+    }
+}</macroponent_config>
+        <name>Experts On-call subpage SNC</name>
+        <order>100</order>
+        <parent_macroponent display_value="Experts on-call SNC">eba4675e2bb172505bfbf6ccce91bf06</parent_macroponent>
+        <required_translations>[ ]</required_translations>
+        <rollback_screen/>
+        <screen_condition/>
+        <screen_type display_value="Experts On-call subpage">e5b4e75e2bb172505bfbf6ccce91bf7c</screen_type>
+        <sys_class_name>sys_ux_screen</sys_class_name>
+        <sys_created_by>system</sys_created_by>
+        <sys_created_on>2025-12-16 09:16:43</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>57b4eb5e2bb172505bfbf6ccce91bf88</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Experts On-call subpage SNC</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="MS AI PoC" source="x_mukl_ms_ai_poc">44f512472b28ba105bfbf6ccce91bf21</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="MS AI PoC">44f512472b28ba105bfbf6ccce91bf21</sys_scope>
+        <sys_update_name>sys_ux_screen_57b4eb5e2bb172505bfbf6ccce91bf88</sys_update_name>
+        <sys_updated_by>system</sys_updated_by>
+        <sys_updated_on>2025-12-16 09:16:43</sys_updated_on>
+    </sys_ux_screen>
+    <sys_translated_text action="delete_multiple" query="documentkey=57b4eb5e2bb172505bfbf6ccce91bf88"/>
+</record_update>

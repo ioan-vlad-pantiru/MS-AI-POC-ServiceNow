@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_client_script">
+    <sys_ux_client_script action="INSERT_OR_UPDATE">
+        <controller_preset/>
+        <includes>af4b144d48531110f87798560445a45f</includes>
+        <macroponent display_value="On-call Escalations default subpage default">09a4635e2bb172505bfbf6ccce91bf42</macroponent>
+        <name>Format escalation data and load viewport</name>
+        <preset/>
+        <required_translations>[]</required_translations>
+        <script><![CDATA[/**
+* @param {params} params
+* @param {api} params.api
+* @param {any} params.event
+* @param {any} params.imports
+* @param {ApiHelpers} params.helpers
+*/
+async function handler({api, event, helpers, imports}) {
+const {formatDateTime, getTimeTillDateChangeInMillis} = imports['sn_sow_on_call.SOWOnCallFormatEscalationData']();
+
+api.setState('loading', false);
+
+const loadViewport = function() {
+    let escDetailsData = Object.assign([], api.data.oncall_escalation_details.output.formattedEscData);
+    api.emit('MACROPONENT_VIEWPORT_LOAD_REQUESTED', {
+        viewportElementId: 'escalation_card_container',
+        route: 'on-call-escalation-card',
+        fields: {
+            escalationDetails: escDetailsData,
+            sysId: api.context.props.source,
+            table: api.context.props.table,
+            direction: api.data.oncall_escalation_details.output.direction
+        },
+        params: null
+    });
+};
+
+/**
+    * Supported user preference time formats are - 'hh:mm a', 'hh:mm A', 'HH:mm'
+    * If outside of above formats, it will default to HH:mm
+    */
+let userTimeFormat = api.context.session.user.timeFormat;
+let timeFormat = 'HH:mm';
+if (userTimeFormat && userTimeFormat.indexOf('h') !== -1) {
+    timeFormat = 'hh:mm';
+    if (userTimeFormat.indexOf('a') !== -1) timeFormat += ' a';
+    else timeFormat += ' A';
+}
+
+await formatDateTime(api.data.oncall_escalation_details.output.formattedEscData, api.context.session.user.timeZone, helpers, timeFormat);
+loadViewport();
+
+if (api.state['timeoutId']) helpers.timing.clearTimeout(api.state['timeoutId']);
+let time_rem = getTimeTillDateChangeInMillis(api.context.session.user.timeZone);    
+helpers.timing.setTimeout(async () => {
+    await formatDateTime(api.data.oncall_escalation_details.output.formattedEscData, api.context.session.user.timeZone, helpers, timeFormat);
+    loadViewport();
+    api.setState('timeoutId', null);
+}, parseInt(time_rem));
+
+}]]></script>
+        <script_api_version>2.0.0</script_api_version>
+        <sys_class_name>sys_ux_client_script</sys_class_name>
+        <sys_created_by>system</sys_created_by>
+        <sys_created_on>2025-12-16 09:16:17</sys_created_on>
+        <sys_id>4da4635e2bb172505bfbf6ccce91bf48</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Format escalation data and load viewport</sys_name>
+        <sys_package display_value="MS AI PoC" source="x_mukl_ms_ai_poc">44f512472b28ba105bfbf6ccce91bf21</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="MS AI PoC">44f512472b28ba105bfbf6ccce91bf21</sys_scope>
+        <sys_update_name>sys_ux_client_script_4da4635e2bb172505bfbf6ccce91bf48</sys_update_name>
+        <sys_updated_by>system</sys_updated_by>
+        <sys_updated_on>2025-12-16 09:16:17</sys_updated_on>
+        <target>macroponent</target>
+        <type>default</type>
+    </sys_ux_client_script>
+</record_update>

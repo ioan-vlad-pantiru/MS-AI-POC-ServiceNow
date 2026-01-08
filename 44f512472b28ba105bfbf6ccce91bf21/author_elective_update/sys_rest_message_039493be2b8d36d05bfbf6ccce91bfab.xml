@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_rest_message">
+    <sys_rest_message action="DELETE">
+        <access>package_private</access>
+        <authentication_type>no_authentication</authentication_type>
+        <basic_auth_password/>
+        <basic_auth_profile/>
+        <basic_auth_user/>
+        <description/>
+        <name>Get Incidents</name>
+        <oauth2_profile/>
+        <protocol_name/>
+        <rest_endpoint>https://your-instance.service-now.com/api/x_mukl_ms_ai_poc/agent_api/incidents</rest_endpoint>
+        <sys_class_name>sys_rest_message</sys_class_name>
+        <sys_created_by>vlad.pantiru@computacenter.com</sys_created_by>
+        <sys_created_on>2025-11-10 14:39:02</sys_created_on>
+        <sys_id>039493be2b8d36d05bfbf6ccce91bfab</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Get Incidents</sys_name>
+        <sys_package display_value="MS AI PoC" source="x_mukl_ms_ai_poc">44f512472b28ba105bfbf6ccce91bf21</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="MS AI PoC">44f512472b28ba105bfbf6ccce91bf21</sys_scope>
+        <sys_update_name>sys_rest_message_039493be2b8d36d05bfbf6ccce91bfab</sys_update_name>
+        <sys_updated_by>vlad.pantiru@computacenter.com</sys_updated_by>
+        <sys_updated_on>2025-11-10 14:39:02</sys_updated_on>
+        <use_basic_auth>false</use_basic_auth>
+        <use_mutual_auth>false</use_mutual_auth>
+    </sys_rest_message>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="MS AI PoC">44f512472b28ba105bfbf6ccce91bf21</application>
+        <file_path/>
+        <instance_id>3782fa9cdbaedcd05749cac50596194b</instance_id>
+        <instance_name>ven03917</instance_name>
+        <name>sys_rest_message_039493be2b8d36d05bfbf6ccce91bfab</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_rest_message"><sys_rest_message action="INSERT_OR_UPDATE"><access>package_private</access><authentication_type>no_authentication</authentication_type><basic_auth_password/><basic_auth_profile/><basic_auth_user/><description/><name>Get Incidents</name><oauth2_profile/><protocol_name/><rest_endpoint>https://your-instance.service-now.com/api/x_mukl_ms_ai_poc/agent_api/incidents</rest_endpoint><sys_class_name>sys_rest_message</sys_class_name><sys_created_by>vlad.pantiru@computacenter.com</sys_created_by><sys_created_on>2025-11-10 14:39:02</sys_created_on><sys_id>039493be2b8d36d05bfbf6ccce91bfab</sys_id><sys_mod_count>0</sys_mod_count><sys_name>Get Incidents</sys_name><sys_package display_value="MS AI PoC" source="x_mukl_ms_ai_poc">44f512472b28ba105bfbf6ccce91bf21</sys_package><sys_policy/><sys_scope display_value="MS AI PoC">44f512472b28ba105bfbf6ccce91bf21</sys_scope><sys_update_name>sys_rest_message_039493be2b8d36d05bfbf6ccce91bfab</sys_update_name><sys_updated_by>vlad.pantiru@computacenter.com</sys_updated_by><sys_updated_on>2025-11-10 14:39:02</sys_updated_on><use_basic_auth>false</use_basic_auth><use_mutual_auth>false</use_mutual_auth></sys_rest_message></record_update>]]></payload>
+        <payload_hash>1009190985</payload_hash>
+        <record_name>Get Incidents</record_name>
+        <reverted_from/>
+        <source>90f552872b28ba105bfbf6ccce91bff8</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>vlad.pantiru@computacenter.com</sys_created_by>
+        <sys_created_on>2025-11-10 14:39:02</sys_created_on>
+        <sys_id>f9459fbe2b8d36d05bfbf6ccce91bf38</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19a6e34c3480000001</sys_recorded_at>
+        <sys_updated_by>vlad.pantiru@computacenter.com</sys_updated_by>
+        <sys_updated_on>2025-11-10 14:39:02</sys_updated_on>
+        <type>REST Message</type>
+        <update_guid>31459fbe1c8d36d0e771810b87df8838</update_guid>
+        <update_guid_history>31459fbe1c8d36d0e771810b87df8838:1009190985</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>vlad.pantiru@computacenter.com</sys_created_by>
+        <sys_created_on>2025-11-10 14:44:33</sys_created_on>
+        <sys_db_object display_value="" name="sys_rest_message">sys_rest_message</sys_db_object>
+        <sys_id>367c3fc820304b0895dd6569f1f8c769</sys_id>
+        <sys_metadata>039493be2b8d36d05bfbf6ccce91bfab</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Get Incidents</sys_name>
+        <sys_package display_value="MS AI PoC" source="x_mukl_ms_ai_poc">44f512472b28ba105bfbf6ccce91bf21</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="MS AI PoC">44f512472b28ba105bfbf6ccce91bf21</sys_scope>
+        <sys_scope_delete display_value="">070ecba170a446d080fe519d1cc56489</sys_scope_delete>
+        <sys_update_name>sys_rest_message_039493be2b8d36d05bfbf6ccce91bfab</sys_update_name>
+        <sys_update_version display_value="sys_rest_message_039493be2b8d36d05bfbf6ccce91bfab">f9459fbe2b8d36d05bfbf6ccce91bf38</sys_update_version>
+        <sys_updated_by>vlad.pantiru@computacenter.com</sys_updated_by>
+        <sys_updated_on>2025-11-10 14:44:33</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

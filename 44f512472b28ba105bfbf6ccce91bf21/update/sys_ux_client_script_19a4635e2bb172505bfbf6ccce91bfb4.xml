@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_client_script">
+    <sys_ux_client_script action="INSERT_OR_UPDATE">
+        <controller_preset/>
+        <includes/>
+        <macroponent display_value="Escalations contact drill down SNC">d1a4635e2bb172505bfbf6ccce91bf7c</macroponent>
+        <name>Update Teams Chat Link</name>
+        <preset/>
+        <required_translations>[]</required_translations>
+        <script><![CDATA[/**
+ * @param {params} params
+ * @param {api} params.api
+ * @param {any} params.event
+ * @param {any} params.imports
+ * @param {ApiHelpers} params.helpers
+ */
+function handler({
+    api,
+    event,
+    helpers,
+    imports
+}) {
+    if (api.data.get_teams_channel_url.output && api.data.get_teams_channel_url.output.channelData) {
+        if (api.data.get_teams_channel_url.output.channelData.errorMsg) {
+            var payload = {};
+            payload.notificationPayload = {
+                "items": [{
+                    "id": "teams-error-message",
+                    "action": {
+                        "type": "dismiss"
+                    },
+                    "content": api.data.get_teams_channel_url.output.channelData.errorMsg + '',
+                    "status": "critical",
+                }]
+            };
+            api.emit('NOW_UXF_PAGE#ADD_NOTIFICATIONS', payload.notificationPayload);
+        } else {
+            api.emit("REDIRECT_TO_TEAMS_CHANNEL", {
+                url: api.data.get_teams_channel_url.output.channelData
+            });
+        }
+    }
+}]]></script>
+        <script_api_version>2.0.0</script_api_version>
+        <sys_class_name>sys_ux_client_script</sys_class_name>
+        <sys_created_by>system</sys_created_by>
+        <sys_created_on>2025-12-16 09:16:18</sys_created_on>
+        <sys_id>19a4635e2bb172505bfbf6ccce91bfb4</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Update Teams Chat Link</sys_name>
+        <sys_package display_value="MS AI PoC" source="x_mukl_ms_ai_poc">44f512472b28ba105bfbf6ccce91bf21</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="MS AI PoC">44f512472b28ba105bfbf6ccce91bf21</sys_scope>
+        <sys_update_name>sys_ux_client_script_19a4635e2bb172505bfbf6ccce91bfb4</sys_update_name>
+        <sys_updated_by>system</sys_updated_by>
+        <sys_updated_on>2025-12-16 09:16:18</sys_updated_on>
+        <target>macroponent</target>
+        <type>default</type>
+    </sys_ux_client_script>
+</record_update>

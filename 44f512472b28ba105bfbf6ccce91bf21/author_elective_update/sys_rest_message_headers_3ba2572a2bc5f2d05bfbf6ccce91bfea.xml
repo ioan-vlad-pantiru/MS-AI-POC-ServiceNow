@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_rest_message_headers">
+    <sys_rest_message_headers action="DELETE">
+        <name>Content-Type</name>
+        <rest_message display_value="OpenAI_ChatGPT">d44f0be22bc5f2d05bfbf6ccce91bfce</rest_message>
+        <sys_class_name>sys_rest_message_headers</sys_class_name>
+        <sys_created_by>robert.popa@computacenter.com</sys_created_by>
+        <sys_created_on>2025-11-09 19:51:08</sys_created_on>
+        <sys_id>3ba2572a2bc5f2d05bfbf6ccce91bfea</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Content-Type</sys_name>
+        <sys_package display_value="MS AI PoC" source="x_mukl_ms_ai_poc">44f512472b28ba105bfbf6ccce91bf21</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="MS AI PoC">44f512472b28ba105bfbf6ccce91bf21</sys_scope>
+        <sys_update_name>sys_rest_message_headers_3ba2572a2bc5f2d05bfbf6ccce91bfea</sys_update_name>
+        <sys_updated_by>robert.popa@computacenter.com</sys_updated_by>
+        <sys_updated_on>2025-11-09 19:51:08</sys_updated_on>
+        <value>application/json</value>
+    </sys_rest_message_headers>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="MS AI PoC">44f512472b28ba105bfbf6ccce91bf21</application>
+        <file_path/>
+        <instance_id>3782fa9cdbaedcd05749cac50596194b</instance_id>
+        <instance_name>ven03917</instance_name>
+        <name>sys_rest_message_headers_3ba2572a2bc5f2d05bfbf6ccce91bfea</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_rest_message_headers"><sys_rest_message_headers action="INSERT_OR_UPDATE"><name>Content-Type</name><rest_message display_value="OpenAI_ChatGPT">d44f0be22bc5f2d05bfbf6ccce91bfce</rest_message><sys_class_name>sys_rest_message_headers</sys_class_name><sys_created_by>robert.popa@computacenter.com</sys_created_by><sys_created_on>2025-11-09 19:51:08</sys_created_on><sys_id>3ba2572a2bc5f2d05bfbf6ccce91bfea</sys_id><sys_mod_count>0</sys_mod_count><sys_name>Content-Type</sys_name><sys_package display_value="MS AI PoC" source="x_mukl_ms_ai_poc">44f512472b28ba105bfbf6ccce91bf21</sys_package><sys_policy/><sys_scope display_value="MS AI PoC">44f512472b28ba105bfbf6ccce91bf21</sys_scope><sys_update_name>sys_rest_message_headers_3ba2572a2bc5f2d05bfbf6ccce91bfea</sys_update_name><sys_updated_by>robert.popa@computacenter.com</sys_updated_by><sys_updated_on>2025-11-09 19:51:08</sys_updated_on><value>application/json</value></sys_rest_message_headers></record_update>]]></payload>
+        <payload_hash>-1816635841</payload_hash>
+        <record_name>Content-Type</record_name>
+        <reverted_from/>
+        <source>90f552872b28ba105bfbf6ccce91bff8</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>robert.popa@computacenter.com</sys_created_by>
+        <sys_created_on>2025-11-09 19:51:08</sys_created_on>
+        <sys_id>b31313e22bc5f2d05bfbf6ccce91bf61</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19a6a2c20df0000001</sys_recorded_at>
+        <sys_updated_by>robert.popa@computacenter.com</sys_updated_by>
+        <sys_updated_on>2025-11-09 19:51:08</sys_updated_on>
+        <type>HTTP Headers</type>
+        <update_guid>f71313e2d3c5f2d01f562a313c020760</update_guid>
+        <update_guid_history>f71313e2d3c5f2d01f562a313c020760:-1816635841</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>robert.popa@computacenter.com</sys_created_by>
+        <sys_created_on>2026-01-08 07:09:59</sys_created_on>
+        <sys_db_object display_value="" name="sys_rest_message_headers">sys_rest_message_headers</sys_db_object>
+        <sys_id>46eedab05a7a44eb9bc37b9d2d732ca1</sys_id>
+        <sys_metadata>3ba2572a2bc5f2d05bfbf6ccce91bfea</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Content-Type</sys_name>
+        <sys_package display_value="MS AI PoC" source="x_mukl_ms_ai_poc">44f512472b28ba105bfbf6ccce91bf21</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="MS AI PoC">44f512472b28ba105bfbf6ccce91bf21</sys_scope>
+        <sys_scope_delete display_value="">070ecba170a446d080fe519d1cc56489</sys_scope_delete>
+        <sys_update_name>sys_rest_message_headers_3ba2572a2bc5f2d05bfbf6ccce91bfea</sys_update_name>
+        <sys_update_version display_value="sys_rest_message_headers_3ba2572a2bc5f2d05bfbf6ccce91bfea">b31313e22bc5f2d05bfbf6ccce91bf61</sys_update_version>
+        <sys_updated_by>robert.popa@computacenter.com</sys_updated_by>
+        <sys_updated_on>2026-01-08 07:09:59</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

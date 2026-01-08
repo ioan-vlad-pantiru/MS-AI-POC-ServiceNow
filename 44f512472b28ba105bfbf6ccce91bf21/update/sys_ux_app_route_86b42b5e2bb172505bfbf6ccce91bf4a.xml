@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_app_route">
+    <sys_ux_app_route action="INSERT_OR_UPDATE">
+        <app_config display_value="Service Operations Workspace">4d69d0ed73c4301045216238edf6a7ea</app_config>
+        <description/>
+        <extension_point/>
+        <fields>type,table,sysId</fields>
+        <icon/>
+        <interoperable>false</interoperable>
+        <name>Manage Recipients modal</name>
+        <optional_parameters>origin</optional_parameters>
+        <order>0</order>
+        <parent_macroponent display_value="Collaborate Tab Subpage SNC">cdb4a75e2bb172505bfbf6ccce91bfa1</parent_macroponent>
+        <parent_macroponent_composition_element_id>modal_viewport</parent_macroponent_composition_element_id>
+        <route_type>manage-recipients-modal</route_type>
+        <screen_type display_value="Manage Recipients modal">f9b42b5e2bb172505bfbf6ccce91bf41</screen_type>
+        <sys_class_name>sys_ux_app_route</sys_class_name>
+        <sys_created_by>system</sys_created_by>
+        <sys_created_on>2025-12-16 09:16:38</sys_created_on>
+        <sys_id>86b42b5e2bb172505bfbf6ccce91bf4a</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Manage Recipients modal</sys_name>
+        <sys_package display_value="MS AI PoC" source="x_mukl_ms_ai_poc">44f512472b28ba105bfbf6ccce91bf21</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="MS AI PoC">44f512472b28ba105bfbf6ccce91bf21</sys_scope>
+        <sys_update_name>sys_ux_app_route_86b42b5e2bb172505bfbf6ccce91bf4a</sys_update_name>
+        <sys_updated_by>system</sys_updated_by>
+        <sys_updated_on>2025-12-16 09:16:38</sys_updated_on>
+    </sys_ux_app_route>
+    <sys_translated_text action="delete_multiple" query="documentkey=86b42b5e2bb172505bfbf6ccce91bf4a"/>
+</record_update>

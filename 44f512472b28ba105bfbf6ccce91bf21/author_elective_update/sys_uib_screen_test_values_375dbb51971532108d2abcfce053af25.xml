@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_uib_screen_test_values">
+    <sys_uib_screen_test_values action="DELETE">
+        <macroponent/>
+        <macroponent_config/>
+        <screen display_value="Default">775dbb51971532108d2abcfce053af20</screen>
+        <sys_class_name>sys_uib_screen_test_values</sys_class_name>
+        <sys_created_by>vlad.pantiru@computacenter.com</sys_created_by>
+        <sys_created_on>2025-11-18 11:59:02</sys_created_on>
+        <sys_id>375dbb51971532108d2abcfce053af25</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="MS AI PoC" source="x_mukl_ms_ai_poc">44f512472b28ba105bfbf6ccce91bf21</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="MS AI PoC">44f512472b28ba105bfbf6ccce91bf21</sys_scope>
+        <sys_update_name>sys_uib_screen_test_values_375dbb51971532108d2abcfce053af25</sys_update_name>
+        <sys_updated_by>vlad.pantiru@computacenter.com</sys_updated_by>
+        <sys_updated_on>2025-11-18 11:59:02</sys_updated_on>
+    </sys_uib_screen_test_values>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="MS AI PoC">44f512472b28ba105bfbf6ccce91bf21</application>
+        <file_path/>
+        <instance_id>3782fa9cdbaedcd05749cac50596194b</instance_id>
+        <instance_name>ven03917</instance_name>
+        <name>sys_uib_screen_test_values_375dbb51971532108d2abcfce053af25</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_uib_screen_test_values"><sys_uib_screen_test_values action="INSERT_OR_UPDATE"><macroponent/><macroponent_config/><screen display_value="Default">775dbb51971532108d2abcfce053af20</screen><sys_class_name>sys_uib_screen_test_values</sys_class_name><sys_created_by>vlad.pantiru@computacenter.com</sys_created_by><sys_created_on>2025-11-18 11:59:02</sys_created_on><sys_id>375dbb51971532108d2abcfce053af25</sys_id><sys_mod_count>0</sys_mod_count><sys_name/><sys_package display_value="MS AI PoC" source="x_mukl_ms_ai_poc">44f512472b28ba105bfbf6ccce91bf21</sys_package><sys_policy/><sys_scope display_value="MS AI PoC">44f512472b28ba105bfbf6ccce91bf21</sys_scope><sys_update_name>sys_uib_screen_test_values_375dbb51971532108d2abcfce053af25</sys_update_name><sys_updated_by>vlad.pantiru@computacenter.com</sys_updated_by><sys_updated_on>2025-11-18 11:59:02</sys_updated_on></sys_uib_screen_test_values></record_update>]]></payload>
+        <payload_hash>-1170342605</payload_hash>
+        <record_name/>
+        <reverted_from/>
+        <source>90f552872b28ba105bfbf6ccce91bff8</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>vlad.pantiru@computacenter.com</sys_created_by>
+        <sys_created_on>2025-11-18 11:59:02</sys_created_on>
+        <sys_id>775dbb51971532108d2abcfce053af27</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19a96d523fe0000001</sys_recorded_at>
+        <sys_updated_by>vlad.pantiru@computacenter.com</sys_updated_by>
+        <sys_updated_on>2025-11-18 11:59:02</sys_updated_on>
+        <type>UIB Screen Test Values</type>
+        <update_guid>7b5dbb51c7153210035ec59d373de926</update_guid>
+        <update_guid_history>7b5dbb51c7153210035ec59d373de926:-1170342605</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>vlad.pantiru@computacenter.com</sys_created_by>
+        <sys_created_on>2025-11-18 13:11:50</sys_created_on>
+        <sys_db_object display_value="" name="sys_uib_screen_test_values">sys_uib_screen_test_values</sys_db_object>
+        <sys_id>212687d55cf44790bd3c6efae48b4211</sys_id>
+        <sys_metadata>375dbb51971532108d2abcfce053af25</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="MS AI PoC" source="x_mukl_ms_ai_poc">44f512472b28ba105bfbf6ccce91bf21</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="MS AI PoC">44f512472b28ba105bfbf6ccce91bf21</sys_scope>
+        <sys_scope_delete display_value="">070ecba170a446d080fe519d1cc56489</sys_scope_delete>
+        <sys_update_name>sys_uib_screen_test_values_375dbb51971532108d2abcfce053af25</sys_update_name>
+        <sys_update_version display_value="sys_uib_screen_test_values_375dbb51971532108d2abcfce053af25">775dbb51971532108d2abcfce053af27</sys_update_version>
+        <sys_updated_by>vlad.pantiru@computacenter.com</sys_updated_by>
+        <sys_updated_on>2025-11-18 13:11:50</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

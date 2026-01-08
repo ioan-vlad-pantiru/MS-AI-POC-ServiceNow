@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="oauth_entity_profile">
+    <oauth_entity_profile action="INSERT_OR_UPDATE">
+        <default>true</default>
+        <grant_type>authorization_code</grant_type>
+        <jwt_provider/>
+        <name>profile-for-3f7def922b3572505bfbf6ccce91bf17</name>
+        <oauth_entity display_value="MS AI PoC">3f7def922b3572505bfbf6ccce91bf17</oauth_entity>
+        <saml2_assertion_producer/>
+        <sys_class_name>oauth_entity_profile</sys_class_name>
+        <sys_created_by>ccadmin_ws</sys_created_by>
+        <sys_created_on>2025-12-16 09:55:44</sys_created_on>
+        <sys_id>baad67d22b3572505bfbf6ccce91bfad</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>profile-for-3f7def922b3572505bfbf6ccce91bf17</sys_name>
+        <sys_package display_value="MS AI PoC" source="x_mukl_ms_ai_poc">44f512472b28ba105bfbf6ccce91bf21</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="MS AI PoC">44f512472b28ba105bfbf6ccce91bf21</sys_scope>
+        <sys_update_name>oauth_entity_profile_baad67d22b3572505bfbf6ccce91bfad</sys_update_name>
+        <sys_updated_by>vlad.pantiru@computacenter.com</sys_updated_by>
+        <sys_updated_on>2025-12-16 10:08:39</sys_updated_on>
+    </oauth_entity_profile>
+</record_update>

@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_client_script">
+    <sys_ux_client_script action="INSERT_OR_UPDATE">
+        <controller_preset/>
+        <includes/>
+        <macroponent display_value="Record Information - Change SNC">5394ef1e2bb172505bfbf6ccce91bf69</macroponent>
+        <name>scheduleCard</name>
+        <preset/>
+        <required_translations>[]</required_translations>
+        <script><![CDATA[/**
+ * @param {params} params
+ * @param {api} params.api
+ * @param {any} params.event
+ * @param {any} params.imports
+ * @param {ApiHelpers} params.helpers
+ */
+function handler({ api, event, helpers, imports }) {
+    if (!api.data.record_information_change.output || !api.data.record_information_change.output.changeDateInfo)
+        return;
+
+    const changeDateInfo = api.data.record_information_change.output.changeDateInfo;
+    const canWrite = api.data.record_information_change.output.change_request.can_write;
+
+    if (changeDateInfo.heading)
+        api.setState('scheduleHeading', changeDateInfo.heading);
+
+	if (changeDateInfo.actionTooltip && canWrite) {
+		const scheduleCardActions = [{
+			id: 'edit_schedule_action',
+			label: changeDateInfo.actionTooltip,
+			icon: 'calendar-clock-outline'
+		}];
+		api.setState('scheduleCardActions', scheduleCardActions);
+	}
+
+    api.setState('changeDateInfo', changeDateInfo);
+    api.setState('scheduleCardDividerHide', !(changeDateInfo.plannedHasValue && changeDateInfo.actualHasValue));
+
+    if (api.data.record_information_change.output.change_request && api.data.record_information_change.output.change_request.conflict_status) {
+        const changeRequest = api.data.record_information_change.output.change_request;
+        const scheduleConflicts = { ...api.state.scheduleConflicts };
+        scheduleConflicts.conflict_detected_status.hide = changeRequest.conflict_status.value !== 'Conflict';
+        scheduleConflicts.no_conflict_status.hide = changeRequest.conflict_status.value !== 'No Conflict';
+        scheduleConflicts.no_configuration_item_found.hide = !!changeRequest.cmdb_ci.value;
+
+        if (!scheduleConflicts.conflict_detected_status.hide ||
+            !scheduleConflicts.no_conflict_status.hide ||
+            !scheduleConflicts.no_configuration_item_found.hide)
+            scheduleConflicts.conflict_status_title.hide = false;
+        else
+            scheduleConflicts.conflict_status_title.hide = true;
+
+        api.setState('scheduleConflicts', scheduleConflicts);
+    }
+}]]></script>
+        <script_api_version>2.0.0</script_api_version>
+        <sys_class_name>sys_ux_client_script</sys_class_name>
+        <sys_created_by>system</sys_created_by>
+        <sys_created_on>2025-12-16 09:16:12</sys_created_on>
+        <sys_id>ef94ef1e2bb172505bfbf6ccce91bfb7</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>scheduleCard</sys_name>
+        <sys_package display_value="MS AI PoC" source="x_mukl_ms_ai_poc">44f512472b28ba105bfbf6ccce91bf21</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="MS AI PoC">44f512472b28ba105bfbf6ccce91bf21</sys_scope>
+        <sys_update_name>sys_ux_client_script_ef94ef1e2bb172505bfbf6ccce91bfb7</sys_update_name>
+        <sys_updated_by>system</sys_updated_by>
+        <sys_updated_on>2025-12-16 09:16:12</sys_updated_on>
+        <target>macroponent</target>
+        <type>default</type>
+    </sys_ux_client_script>
+</record_update>

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_client_script">
+    <sys_ux_client_script action="INSERT_OR_UPDATE">
+        <controller_preset/>
+        <includes/>
+        <macroponent display_value="Caller Records Default">dcb4275e97b93e108d2abcfce053afd6</macroponent>
+        <name>Set Asset Status</name>
+        <preset/>
+        <required_translations>[]</required_translations>
+        <script><![CDATA[/**
+* @param {params} params
+* @param {api} params.api
+* @param {any} params.event
+* @param {any} params.imports
+* @param {ApiHelpers} params.helpers
+*/
+function handler({api, event, helpers, imports}) {
+    var records = api.context.props.callerRecords;
+    var dexStatus = api.data.get_dex_asset_status.output.availabilityArray;
+
+    if (dexStatus.length !== 0 && dexStatus.length === records.length) {
+        for (var i = 0; i < records.length; i++) {
+            records[i]["dexAsset"] = dexStatus[i];
+        }
+        api.setState("dexRecords", records);
+    }
+}]]></script>
+        <script_api_version>2.0.0</script_api_version>
+        <sys_class_name>sys_ux_client_script</sys_class_name>
+        <sys_created_by>system</sys_created_by>
+        <sys_created_on>2025-12-16 09:16:31</sys_created_on>
+        <sys_id>dcb4675e97b93e108d2abcfce053af03</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Set Asset Status</sys_name>
+        <sys_package display_value="MS AI PoC" source="x_mukl_ms_ai_poc">44f512472b28ba105bfbf6ccce91bf21</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="MS AI PoC">44f512472b28ba105bfbf6ccce91bf21</sys_scope>
+        <sys_update_name>sys_ux_client_script_dcb4675e97b93e108d2abcfce053af03</sys_update_name>
+        <sys_updated_by>system</sys_updated_by>
+        <sys_updated_on>2025-12-16 09:16:31</sys_updated_on>
+        <target>macroponent</target>
+        <type>default</type>
+    </sys_ux_client_script>
+</record_update>

@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="oauth_oidc_entity">
+    <oauth_oidc_entity action="INSERT_OR_UPDATE">
+        <access>public</access>
+        <access_token_lifespan>1800</access_token_lifespan>
+        <active>true</active>
+        <auth_code_lifespan>0</auth_code_lifespan>
+        <auth_url>https://login.microsoftonline.com/6df35604-4416-439c-80b5-e606181836b3/oauth2/v2.0/authorize</auth_url>
+        <automatically_import_users>false</automatically_import_users>
+        <certificate_url/>
+        <client_id>ed265593-b340-4a2f-8b00-71ae1da13be7</client_id>
+        <client_secret/>
+        <client_type/>
+        <client_uuid>fb7def922b3572505bfbf6ccce91bf17</client_uuid>
+        <clock_skew>300</clock_skew>
+        <code_challenge_method>S256</code_challenge_method>
+        <comments/>
+        <default_grant_type>password</default_grant_type>
+        <end_session_endpoint>https://login.microsoftonline.com/6df35604-4416-439c-80b5-e606181836b3/oauth2/v2.0/logout</end_session_endpoint>
+        <extend_refresh_token_expiry>false</extend_refresh_token_expiry>
+        <groups_for_imported_users/>
+        <id_token_lifespan>0</id_token_lifespan>
+        <import_data_source/>
+        <inbound_grant_type>oidc</inbound_grant_type>
+        <jwt_provider/>
+        <login_prompt>false</login_prompt>
+        <login_url/>
+        <logo_url/>
+        <message_signature_lifespan>0</message_signature_lifespan>
+        <mobile_client>false</mobile_client>
+        <name>MS AI PoC</name>
+        <oauth_api_script/>
+        <oidc_provider_configuration display_value="MS AI PoC">bf7def922b3572505bfbf6ccce91bf17</oidc_provider_configuration>
+        <protocol_name/>
+        <provision_source>id_token</provision_source>
+        <public_client>false</public_client>
+        <redirect_url>https://ven03917.service-now.com/oauth_redirect.do</redirect_url>
+        <refresh_token_lifespan>8640000</refresh_token_lifespan>
+        <refresh_token_url/>
+        <restricted_binding>false</restricted_binding>
+        <revoke_token_url/>
+        <roles_for_imported_users/>
+        <salt>0</salt>
+        <send_client_credentials_as>request_body_parameter</send_client_credentials_as>
+        <skip_authorize>false</skip_authorize>
+        <sub_claim>user_name</sub_claim>
+        <sys_class_name>oauth_oidc_entity</sys_class_name>
+        <sys_created_by>ccadmin_ws</sys_created_by>
+        <sys_created_on>2025-12-16 09:54:59</sys_created_on>
+        <sys_id>3f7def922b3572505bfbf6ccce91bf17</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_name>MS AI PoC</sys_name>
+        <sys_package display_value="MS AI PoC" source="x_mukl_ms_ai_poc">44f512472b28ba105bfbf6ccce91bf21</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="MS AI PoC">44f512472b28ba105bfbf6ccce91bf21</sys_scope>
+        <sys_update_name>oauth_oidc_entity_3f7def922b3572505bfbf6ccce91bf17</sys_update_name>
+        <sys_updated_by>ccadmin_ws</sys_updated_by>
+        <sys_updated_on>2025-12-16 09:55:43</sys_updated_on>
+        <token_format>opaque</token_format>
+        <token_url>https://login.microsoftonline.com/6df35604-4416-439c-80b5-e606181836b3/oauth2/v2.0/token</token_url>
+        <type>oauth_provider</type>
+        <update_time_interval>3600</update_time_interval>
+        <update_user_on_login>false</update_user_on_login>
+        <use_mutual_auth>false</use_mutual_auth>
+        <use_pkce>false</use_pkce>
+        <user/>
+        <user_info_data_source/>
+    </oauth_oidc_entity>
+</record_update>

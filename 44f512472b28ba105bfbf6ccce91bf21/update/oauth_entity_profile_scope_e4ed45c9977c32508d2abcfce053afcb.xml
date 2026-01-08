@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="oauth_entity_profile_scope">
+    <oauth_entity_profile_scope action="INSERT_OR_UPDATE">
+        <oauth_entity_profile display_value="HelloWorldProvider default_profile">c544788d97f832508d2abcfce053afeb</oauth_entity_profile>
+        <oauth_entity_scope display_value="Default">9ce901c5977c32508d2abcfce053af56</oauth_entity_scope>
+        <sys_class_name>oauth_entity_profile_scope</sys_class_name>
+        <sys_created_by>robert.popa@computacenter.com</sys_created_by>
+        <sys_created_on>2025-10-23 08:02:52</sys_created_on>
+        <sys_id>e4ed45c9977c32508d2abcfce053afcb</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>c544788d97f832508d2abcfce053afeb</sys_name>
+        <sys_package display_value="MS AI PoC" source="x_mukl_ms_ai_poc">44f512472b28ba105bfbf6ccce91bf21</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="MS AI PoC">44f512472b28ba105bfbf6ccce91bf21</sys_scope>
+        <sys_update_name>oauth_entity_profile_scope_e4ed45c9977c32508d2abcfce053afcb</sys_update_name>
+        <sys_updated_by>robert.popa@computacenter.com</sys_updated_by>
+        <sys_updated_on>2025-10-23 08:02:52</sys_updated_on>
+    </oauth_entity_profile_scope>
+</record_update>

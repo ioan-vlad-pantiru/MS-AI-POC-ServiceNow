@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_properties">
+    <sys_properties action="INSERT_OR_UPDATE">
+        <choices/>
+        <description/>
+        <ignore_cache>true</ignore_cache>
+        <is_private>false</is_private>
+        <name>x_mukl_ms_ai_poc.graph.endpoint</name>
+        <read_roles/>
+        <suffix>graph.endpoint</suffix>
+        <sys_class_name>sys_properties</sys_class_name>
+        <sys_created_by>vlad.pantiru@computacenter.com</sys_created_by>
+        <sys_created_on>2025-12-29 07:54:39</sys_created_on>
+        <sys_id>ec3e4e26970272908d2abcfce053afb4</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_mukl_ms_ai_poc.graph.endpoint</sys_name>
+        <sys_package display_value="MS AI PoC" source="x_mukl_ms_ai_poc">44f512472b28ba105bfbf6ccce91bf21</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="MS AI PoC">44f512472b28ba105bfbf6ccce91bf21</sys_scope>
+        <sys_update_name>sys_properties_ec3e4e26970272908d2abcfce053afb4</sys_update_name>
+        <sys_updated_by>vlad.pantiru@computacenter.com</sys_updated_by>
+        <sys_updated_on>2025-12-29 07:54:39</sys_updated_on>
+        <type>string</type>
+        <value>https://graph.microsoft.com/beta/copilot/conversations</value>
+        <write_roles/>
+    </sys_properties>
+    <sys_translated_text action="delete_multiple" query="documentkey=ec3e4e26970272908d2abcfce053afb4"/>
+</record_update>

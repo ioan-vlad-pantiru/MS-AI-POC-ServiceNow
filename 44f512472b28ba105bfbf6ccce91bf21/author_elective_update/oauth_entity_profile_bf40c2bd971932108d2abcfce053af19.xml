@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="oauth_entity_profile">
+    <oauth_entity_profile action="DELETE">
+        <default>false</default>
+        <grant_type>authorization_code</grant_type>
+        <jwt_provider/>
+        <name>AI Chat Backend Profile</name>
+        <oauth_entity display_value="HelloWorldProvider">bae2f04d97f832508d2abcfce053af43</oauth_entity>
+        <saml2_assertion_producer/>
+        <sys_class_name>oauth_entity_profile</sys_class_name>
+        <sys_created_by>vlad.pantiru@computacenter.com</sys_created_by>
+        <sys_created_on>2025-11-19 16:13:28</sys_created_on>
+        <sys_id>bf40c2bd971932108d2abcfce053af19</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>AI Chat Backend Profile</sys_name>
+        <sys_package display_value="MS AI PoC" source="x_mukl_ms_ai_poc">44f512472b28ba105bfbf6ccce91bf21</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="MS AI PoC">44f512472b28ba105bfbf6ccce91bf21</sys_scope>
+        <sys_update_name>oauth_entity_profile_bf40c2bd971932108d2abcfce053af19</sys_update_name>
+        <sys_updated_by>robert.popa@computacenter.com</sys_updated_by>
+        <sys_updated_on>2025-11-26 12:15:44</sys_updated_on>
+    </oauth_entity_profile>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="MS AI PoC">44f512472b28ba105bfbf6ccce91bf21</application>
+        <file_path/>
+        <instance_id>3782fa9cdbaedcd05749cac50596194b</instance_id>
+        <instance_name>ven03917</instance_name>
+        <name>oauth_entity_profile_bf40c2bd971932108d2abcfce053af19</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="oauth_entity_profile"><oauth_entity_profile action="INSERT_OR_UPDATE"><default>false</default><grant_type>authorization_code</grant_type><jwt_provider/><name>AI Chat Backend Profile</name><oauth_entity display_value="HelloWorldProvider">bae2f04d97f832508d2abcfce053af43</oauth_entity><saml2_assertion_producer/><sys_class_name>oauth_entity_profile</sys_class_name><sys_created_by>vlad.pantiru@computacenter.com</sys_created_by><sys_created_on>2025-11-19 16:13:28</sys_created_on><sys_id>bf40c2bd971932108d2abcfce053af19</sys_id><sys_mod_count>1</sys_mod_count><sys_name>AI Chat Backend Profile</sys_name><sys_package display_value="MS AI PoC" source="x_mukl_ms_ai_poc">44f512472b28ba105bfbf6ccce91bf21</sys_package><sys_policy/><sys_scope display_value="MS AI PoC">44f512472b28ba105bfbf6ccce91bf21</sys_scope><sys_update_name>oauth_entity_profile_bf40c2bd971932108d2abcfce053af19</sys_update_name><sys_updated_by>robert.popa@computacenter.com</sys_updated_by><sys_updated_on>2025-11-26 12:15:44</sys_updated_on></oauth_entity_profile></record_update>]]></payload>
+        <payload_hash>2015980384</payload_hash>
+        <record_name>AI Chat Backend Profile</record_name>
+        <reverted_from/>
+        <source>90f552872b28ba105bfbf6ccce91bff8</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>robert.popa@computacenter.com</sys_created_by>
+        <sys_created_on>2025-11-26 12:15:44</sys_created_on>
+        <sys_id>6aedc1882ba1fa105bfbf6ccce91bf1c</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19ac01751070000001</sys_recorded_at>
+        <sys_updated_by>robert.popa@computacenter.com</sys_updated_by>
+        <sys_updated_on>2025-11-26 12:15:44</sys_updated_on>
+        <type>OAuth Entity Profile</type>
+        <update_guid>6eedc188f1a1fa10c3aa479837a9101b</update_guid>
+        <update_guid_history>6eedc188f1a1fa10c3aa479837a9101b:2015980384,3831ce75d55932109ad4b3455b4f8934:-388660424</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete display_value="AI Chat Backend Profile">f04e89882ba1fa105bfbf6ccce91bf35</sys_audit_delete>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>robert.popa@computacenter.com</sys_created_by>
+        <sys_created_on>2025-11-26 12:17:16</sys_created_on>
+        <sys_db_object display_value="" name="oauth_entity_profile">oauth_entity_profile</sys_db_object>
+        <sys_id>39b3e87fbeaa42b08e5668e3fda52d44</sys_id>
+        <sys_metadata>bf40c2bd971932108d2abcfce053af19</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>AI Chat Backend Profile</sys_name>
+        <sys_package display_value="MS AI PoC" source="x_mukl_ms_ai_poc">44f512472b28ba105bfbf6ccce91bf21</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="MS AI PoC">44f512472b28ba105bfbf6ccce91bf21</sys_scope>
+        <sys_scope_delete display_value="">070ecba170a446d080fe519d1cc56489</sys_scope_delete>
+        <sys_update_name>oauth_entity_profile_bf40c2bd971932108d2abcfce053af19</sys_update_name>
+        <sys_update_version display_value="oauth_entity_profile_bf40c2bd971932108d2abcfce053af19">6aedc1882ba1fa105bfbf6ccce91bf1c</sys_update_version>
+        <sys_updated_by>robert.popa@computacenter.com</sys_updated_by>
+        <sys_updated_on>2025-11-26 12:17:16</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

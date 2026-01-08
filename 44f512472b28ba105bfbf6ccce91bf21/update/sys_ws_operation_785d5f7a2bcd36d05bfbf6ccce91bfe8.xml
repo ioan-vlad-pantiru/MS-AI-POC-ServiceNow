@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ws_operation">
+    <sys_ws_operation action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <consumes>application/json,application/xml,text/xml</consumes>
+        <consumes_customized>false</consumes_customized>
+        <default_operation_uri>/api/x_mukl_ms_ai_poc/agent_api/incident/{sys_id}</default_operation_uri>
+        <enforce_acl/>
+        <http_method>GET</http_method>
+        <name>Get Incident</name>
+        <operation_script><![CDATA[(function process(/*RESTAPIRequest*/ request, /*RESTAPIResponse*/ response) {
+  try {
+    // Get sys_id or incident number from path parameters
+    var identifier = request.pathParams.sys_id;
+
+    if (!identifier) {
+      response.setStatus(400);
+      response.setBody({
+        success: false,
+        error: "incident identifier (sys_id or number) is required",
+      });
+      return;
+    }
+
+    // Use ImpersonationUtil
+    var impersonationUtil = new ImpersonationUtil();
+    var userId = impersonationUtil.getImpersonatedUserId(request);
+
+    // Get the incident - support both sys_id and incident number
+    var gr = new GlideRecord("incident");
+    if (identifier.indexOf("INC") === 0) {
+      gr.addQuery("number", identifier);
+      gr.query();
+      if (!gr.next()) {
+        response.setStatus(404);
+        response.setBody({
+          success: false,
+          error: "Incident not found with number: " + identifier,
+        });
+        return;
+      }
+    } else {
+      if (!gr.get(identifier)) {
+        response.setStatus(404);
+        response.setBody({
+          success: false,
+          error: "Incident not found with sys_id: " + identifier,
+        });
+        return;
+      }
+    }
+
+    // Check if user has permission to view this incident
+    var callerId = gr.getValue("caller_id");
+    var assignedTo = gr.getValue("assigned_to");
+    var canView = callerId == userId || assignedTo == userId;
+
+    if (!canView) {
+      gs.warn(
+        "[Get Incident] User " +
+          userId +
+          " does not have permission to view incident " +
+          sysId
+      );
+      response.setStatus(403);
+      response.setBody({
+        success: false,
+        error: "You do not have permission to view this incident",
+      });
+      return;
+    }
+
+    response.setStatus(200);
+    response.setBody({
+      success: true,
+      incident: {
+        sys_id: gr.getValue("sys_id"),
+        number: gr.getValue("number"),
+        short_description: gr.getValue("short_description"),
+        description: gr.getValue("description"),
+        category: gr.getValue("category"),
+        category_label: gr.getDisplayValue("category"),
+        subcategory: gr.getValue("subcategory"),
+        subcategory_label: gr.getDisplayValue("subcategory"),
+        cmdb_ci: gr.getValue("cmdb_ci"),
+        cmdb_ci_label: gr.getDisplayValue("cmdb_ci"),
+        state: gr.getValue("state"),
+        state_label: gr.getDisplayValue("state"),
+        priority: gr.getValue("priority"),
+        priority_label: gr.getDisplayValue("priority"),
+        urgency: gr.getValue("urgency"),
+        urgency_label: gr.getDisplayValue("urgency"),
+        impact: gr.getValue("impact"),
+        impact_label: gr.getDisplayValue("impact"),
+        assigned_to: gr.getDisplayValue("assigned_to"),
+        assignment_group: gr.getDisplayValue("assignment_group"),
+        assignment_group_id: gr.getValue("assignment_group"),
+        caller: gr.getDisplayValue("caller_id"),
+        opened_by: gr.getDisplayValue("opened_by"),
+        opened_at: gr.getValue("opened_at"),
+        created_on: gr.getValue("sys_created_on"),
+        updated_on: gr.getValue("sys_updated_on"),
+        work_notes: gr.getValue("work_notes"),
+        close_notes: gr.getValue("close_notes"),
+        resolved_at: gr.getValue("resolved_at"),
+        closed_at: gr.getValue("closed_at"),
+      },
+    });
+  } catch (e) {
+    gs.error("[Get Incident Details] Error: " + e.message);
+    response.setStatus(500);
+    response.setBody({
+      success: false,
+      error: e.message,
+    });
+  }
+})(request, response);]]></operation_script>
+        <operation_uri>/api/x_mukl_ms_ai_poc/v1/agent_api/incident/{sys_id}</operation_uri>
+        <produces>application/json,application/xml,text/xml</produces>
+        <produces_customized>false</produces_customized>
+        <relative_path>/incident/{sys_id}</relative_path>
+        <request_example/>
+        <requires_acl_authorization>true</requires_acl_authorization>
+        <requires_authentication>true</requires_authentication>
+        <requires_snc_internal_role>true</requires_snc_internal_role>
+        <short_description/>
+        <sys_class_name>sys_ws_operation</sys_class_name>
+        <sys_created_by>vlad.pantiru@computacenter.com</sys_created_by>
+        <sys_created_on>2025-11-10 15:14:50</sys_created_on>
+        <sys_id>785d5f7a2bcd36d05bfbf6ccce91bfe8</sys_id>
+        <sys_mod_count>7</sys_mod_count>
+        <sys_name>Get Incident</sys_name>
+        <sys_package display_value="MS AI PoC" source="x_mukl_ms_ai_poc">44f512472b28ba105bfbf6ccce91bf21</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="MS AI PoC">44f512472b28ba105bfbf6ccce91bf21</sys_scope>
+        <sys_update_name>sys_ws_operation_785d5f7a2bcd36d05bfbf6ccce91bfe8</sys_update_name>
+        <sys_updated_by>vlad.pantiru@computacenter.com</sys_updated_by>
+        <sys_updated_on>2025-12-22 09:12:40</sys_updated_on>
+        <web_service_definition display_value="Agent API">90999b362bcd36d05bfbf6ccce91bf98</web_service_definition>
+        <web_service_version display_value="v1">965dde189706f6508d2abcfce053afc3</web_service_version>
+    </sys_ws_operation>
+</record_update>

@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_client_script">
+    <sys_ux_client_script action="INSERT_OR_UPDATE">
+        <controller_preset/>
+        <includes/>
+        <macroponent display_value="contact card default">7fa4675e2bb172505bfbf6ccce91bf45</macroponent>
+        <name>Transform User Data</name>
+        <preset/>
+        <required_translations>[
+    {
+        "message": "Local time"
+    },
+    {
+        "message": "Email"
+    },
+    {
+        "message": "Business phone"
+    },
+    {
+        "message": "Mobile phone"
+    },
+    {
+        "message": "Location"
+    }
+]</required_translations>
+        <script><![CDATA[/**
+ * @param {params} params
+ * @param {api} params.api
+ * @param {any} params.event
+ * @param {any} params.imports
+ * @param {ApiHelpers} params.helpers
+ */
+async function handler({
+    api,
+    event,
+    helpers,
+    imports
+}) {
+    const { NowDateTime } = imports['sn_uxf.core_libraries']();
+    // For invalid userSysId return
+    if (!api.context.props.userSysId){
+        return;
+    }
+    
+    var userData = api.data.user_record.result;
+    var timezone = api.data.now_timezone_1.output;
+    var timeFormat = api.context.session.user.timeFormat;
+    var userStackedData = [];
+    userStackedData.push({
+        "label": await helpers.translate("Local time"),
+        "value": NowDateTime().tz(timezone).format(timeFormat) + ' ' + timezone
+    });
+
+    for (const key in userData) {
+        if (!userData[key]) continue;
+        switch (key) {
+            case "name":
+                //Do nothing
+                break;
+            case "_row_data":
+                //Do nothing
+                break;
+            case "email":
+                if (!userData[key].displayValue || !userData[key].value)
+                    break;
+                var obj = {};
+                obj.label = await helpers.translate("Email");
+                obj.value = {
+                    "type": "text-link",
+                    "value": "Email",
+                    "label": userData[key].displayValue,
+                    "href": `mailto:${userData[key].value}`
+                };
+                userStackedData.push(obj);
+                break;
+            case "phone":
+                if (!userData[key].displayValue)
+                    break;
+                var obj = {};
+                obj.label = await helpers.translate("Business phone");
+                obj.value = {
+                    "type": "text-link",
+                    "value": "Phone",
+                    "label": userData[key].displayValue,
+                    "href": "javascript:;"
+                };
+                userStackedData.push(obj);
+                break;
+            case "mobile_phone":
+                if (!userData[key].displayValue || !userData[key].value)
+                    break;
+                var obj = {};
+                obj.label = await helpers.translate("Mobile phone");
+                obj.value = {
+                    "type": "text-link",
+                    "value": "Mobile",
+                    "label": userData[key].displayValue,
+                    "href": "javascript:;"
+                };
+                userStackedData.push(obj);
+                break;
+            case "location":
+                if (!userData[key].displayValue)
+                    break;
+                if (userData[key]["_reference"]) {
+                    var obj = {};
+                    obj.label = await helpers.translate("Location");
+                    var valueString = "";
+                    if (userData[key]["_reference"].city.displayValue) {
+                        valueString += userData[key]["_reference"].city.displayValue + ", ";
+                    }
+                    if (userData[key]["_reference"].state.displayValue) {
+                        valueString += userData[key]["_reference"].state.displayValue + ", ";
+                    }
+                    if (userData[key]["_reference"].country.displayValue) {
+                        valueString += userData[key]["_reference"].country.displayValue;
+                    }
+                    obj.value = valueString;
+                    userStackedData.push(obj);
+                }
+                break;
+            default:
+                //Do nothing
+                break;
+        }
+    }
+
+    api.setState("userStackedData", userStackedData);
+    api.setState("hideLoader", true);
+}]]></script>
+        <script_api_version>2.0.0</script_api_version>
+        <sys_class_name>sys_ux_client_script</sys_class_name>
+        <sys_created_by>system</sys_created_by>
+        <sys_created_on>2025-12-16 09:16:29</sys_created_on>
+        <sys_id>c0b4675e2bb172505bfbf6ccce91bf5b</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Transform User Data</sys_name>
+        <sys_package display_value="MS AI PoC" source="x_mukl_ms_ai_poc">44f512472b28ba105bfbf6ccce91bf21</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="MS AI PoC">44f512472b28ba105bfbf6ccce91bf21</sys_scope>
+        <sys_update_name>sys_ux_client_script_c0b4675e2bb172505bfbf6ccce91bf5b</sys_update_name>
+        <sys_updated_by>system</sys_updated_by>
+        <sys_updated_on>2025-12-16 09:16:29</sys_updated_on>
+        <target>macroponent</target>
+        <type>default</type>
+    </sys_ux_client_script>
+</record_update>

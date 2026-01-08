@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_client_script">
+    <sys_ux_client_script action="INSERT_OR_UPDATE">
+        <controller_preset/>
+        <includes/>
+        <macroponent display_value="Record Information - Change SNC">5394ef1e2bb172505bfbf6ccce91bf69</macroponent>
+        <name>riskCard</name>
+        <preset/>
+        <required_translations>[]</required_translations>
+        <script><![CDATA[/**
+ * @param {params} params
+ * @param {api} params.api
+ * @param {any} params.event
+ * @param {any} params.imports
+ * @param {ApiHelpers} params.helpers
+ */
+function handler({
+    api,
+    event,
+    helpers,
+    imports
+}) {
+
+    if (!api.data.record_information_change.output || !api.data.record_information_change.output.change_request)
+        return;
+
+    const data = api.data.record_information_change.output;
+
+    api.setState("riskValueSidebarColor", data.riskHighlightedValues);
+
+    api.setState("riskHeading", data.change_request.risk.label);
+
+    const labelValueRiskDetails = [
+        {
+            "label": data.change_request.risk.label,
+            "value": {
+                "type": "highlighted-value",
+                "label": data.change_request.risk.display_value,
+                "color": data.change_request.risk.display_value.toLowerCase(),
+                "variant": "tertiary"
+            }
+        }
+    ];
+
+    if (data.change_request.impactStacked.length) {
+        labelValueRiskDetails.push({
+            "label": data.change_request.impactStacked[0].label,
+            "value": {
+                "type": "string",
+                "value": data.change_request.impactStacked[0].value.value,
+            }
+        });
+    }
+
+    if (api.state.riskActions.changeRiskDetails.sys_updated_on) {
+        labelValueRiskDetails.push({
+            "label": api.state.riskActions.changeRiskDetails.sys_updated_on.label,
+            "value": {
+                "type": "string",
+                "value": api.state.riskActions.changeRiskDetails.sys_updated_on.display_value
+            }
+        });
+    };
+
+    api.setState("labelValueRiskDetails", labelValueRiskDetails);
+}]]></script>
+        <script_api_version>2.0.0</script_api_version>
+        <sys_class_name>sys_ux_client_script</sys_class_name>
+        <sys_created_by>system</sys_created_by>
+        <sys_created_on>2025-12-16 09:16:11</sys_created_on>
+        <sys_id>af94ef1e2bb172505bfbf6ccce91bf85</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>riskCard</sys_name>
+        <sys_package display_value="MS AI PoC" source="x_mukl_ms_ai_poc">44f512472b28ba105bfbf6ccce91bf21</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="MS AI PoC">44f512472b28ba105bfbf6ccce91bf21</sys_scope>
+        <sys_update_name>sys_ux_client_script_af94ef1e2bb172505bfbf6ccce91bf85</sys_update_name>
+        <sys_updated_by>system</sys_updated_by>
+        <sys_updated_on>2025-12-16 09:16:11</sys_updated_on>
+        <target>macroponent</target>
+        <type>default</type>
+    </sys_ux_client_script>
+</record_update>

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_client_script">
+    <sys_ux_client_script action="INSERT_OR_UPDATE">
+        <controller_preset/>
+        <includes>6541a416437431107f08ff53e9b8f2fa</includes>
+        <macroponent display_value="Record Information SNC">8aa4a35e2bb172505bfbf6ccce91bfdc</macroponent>
+        <name>Set focus on page element</name>
+        <preset/>
+        <required_translations>[]</required_translations>
+        <script><![CDATA[/**
+ * @param {params} params
+ * @param {api} params.api
+ * @param {any} params.event
+ * @param {any} params.imports
+ * @param {ApiHelpers} params.helpers
+ */
+function handler({
+    api,
+    event,
+    helpers,
+    imports
+}) {
+    const MODELESS_DIALOG = 'modeless_dialog_default';
+    const MODELESS_DIALOG_2 = 'modeless_dialog_default_2';
+    const VIEW_CHAT_TRANSCRIPT = 'view_chat_transcript';
+    const VIEW_WORK_NOTES = 'view_work_notes';
+    var sowRecordInformationUtils = imports['sn_sow_itsm_common.SOWRecordInformationUtils']();
+
+    let element = event.elementId;
+    switch (element) {
+        case MODELESS_DIALOG:
+            sowRecordInformationUtils.setFocus(helpers,200,[VIEW_CHAT_TRANSCRIPT]);
+            break;
+        case MODELESS_DIALOG_2:
+            sowRecordInformationUtils.setFocus(helpers,200,[VIEW_WORK_NOTES]);
+            break;
+        case VIEW_CHAT_TRANSCRIPT:
+            sowRecordInformationUtils.setFocus(helpers,400,["repeater_3", api.state.modelessDialogOpenedCount, MODELESS_DIALOG]);
+            break;
+        case VIEW_WORK_NOTES:
+            sowRecordInformationUtils.setFocus(helpers,400,["repeater_3", api.state.modelessDialogOpenedCount, MODELESS_DIALOG_2]);
+            break;
+    }
+}]]></script>
+        <script_api_version>2.0.0</script_api_version>
+        <sys_class_name>sys_ux_client_script</sys_class_name>
+        <sys_created_by>system</sys_created_by>
+        <sys_created_on>2025-12-16 09:16:23</sys_created_on>
+        <sys_id>92a4e35e2bb172505bfbf6ccce91bf5d</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Set focus on page element</sys_name>
+        <sys_package display_value="MS AI PoC" source="x_mukl_ms_ai_poc">44f512472b28ba105bfbf6ccce91bf21</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="MS AI PoC">44f512472b28ba105bfbf6ccce91bf21</sys_scope>
+        <sys_update_name>sys_ux_client_script_92a4e35e2bb172505bfbf6ccce91bf5d</sys_update_name>
+        <sys_updated_by>system</sys_updated_by>
+        <sys_updated_on>2025-12-16 09:16:23</sys_updated_on>
+        <target>macroponent</target>
+        <type>default</type>
+    </sys_ux_client_script>
+</record_update>

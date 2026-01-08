@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_ux_screen">
+    <sys_ux_screen action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <app_config display_value="Service Operations Workspace">4d69d0ed73c4301045216238edf6a7ea</app_config>
+        <description/>
+        <disable_auto_reflow>false</disable_auto_reflow>
+        <disable_interoperable>false</disable_interoperable>
+        <event_mappings>[
+    {
+        "eventMappingId": "cktbbiibbffkccaaaabbwccahhudqeedbbhhfee",
+        "isConfiguration": false,
+        "offRowStorageId": null,
+        "sourceEventApiName": "x_mukl_ms_ai_poc.MODAL_SELECTED_RELAY_5cc46f5e2bb172505bfbf6ccce91bf0e",
+        "sourceEventCorrelationId": null,
+        "sourceEventDefinition": {
+            "apiName": "x_mukl_ms_ai_poc.MODAL_SELECTED_RELAY_5cc46f5e2bb172505bfbf6ccce91bf0e",
+            "id": null,
+            "type": "UXEVENT"
+        },
+        "sourceEventSysId": null,
+        "targets": [
+            {
+                "broker": null,
+                "clientScript": null,
+                "declarativeAction": null,
+                "event": {
+                    "apiName": "sn_canvas_core.MODAL_SELECTED",
+                    "payload": {
+                        "container": {
+                            "bare": {
+                                "binding": {
+                                    "address": [
+                                        "bare"
+                                    ]
+                                },
+                                "type": "EVENT_PAYLOAD_BINDING"
+                            },
+                            "displayOptions": {
+                                "binding": {
+                                    "address": [
+                                        "displayOptions"
+                                    ]
+                                },
+                                "type": "EVENT_PAYLOAD_BINDING"
+                            },
+                            "modalId": {
+                                "binding": {
+                                    "address": [
+                                        "modalId"
+                                    ]
+                                },
+                                "type": "EVENT_PAYLOAD_BINDING"
+                            },
+                            "showModal": {
+                                "binding": {
+                                    "address": [
+                                        "showModal"
+                                    ]
+                                },
+                                "type": "EVENT_PAYLOAD_BINDING"
+                            }
+                        },
+                        "type": "MAP_CONTAINER"
+                    },
+                    "sysId": "882eed4091382d3a41f1bb3f382ae089"
+                },
+                "operation": null,
+                "targetId": "cktbbiibbffkccaaaabbvccahhuoaubbmccff",
+                "type": "EVENT"
+            }
+        ]
+    }
+]</event_mappings>
+        <macroponent display_value="Import MS Teams Chat SNC">5cc46f5e2bb172505bfbf6ccce91bf0e</macroponent>
+        <macroponent_config>{
+    "bare": false,
+    "headerLevel": "1",
+    "interceptNotifications": false,
+    "journalFields": "",
+    "label": "",
+    "propagateNotifications": false,
+    "scrollable": "y",
+    "sysId": "",
+    "table": ""
+}</macroponent_config>
+        <name>Import MS Teams Chat SNC</name>
+        <order>100</order>
+        <parent_macroponent display_value="Collaborate Chat Tab">46b42b5e2bb172505bfbf6ccce91bf6a</parent_macroponent>
+        <required_translations>[ ]</required_translations>
+        <rollback_screen/>
+        <screen_condition/>
+        <screen_type display_value="Import MS Teams Chat">1cc42f5e2bb172505bfbf6ccce91bfeb</screen_type>
+        <sys_class_name>sys_ux_screen</sys_class_name>
+        <sys_created_by>system</sys_created_by>
+        <sys_created_on>2025-12-16 09:16:48</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>64c46f5e2bb172505bfbf6ccce91bf18</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Import MS Teams Chat SNC</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="MS AI PoC" source="x_mukl_ms_ai_poc">44f512472b28ba105bfbf6ccce91bf21</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="MS AI PoC">44f512472b28ba105bfbf6ccce91bf21</sys_scope>
+        <sys_update_name>sys_ux_screen_64c46f5e2bb172505bfbf6ccce91bf18</sys_update_name>
+        <sys_updated_by>system</sys_updated_by>
+        <sys_updated_on>2025-12-16 09:16:48</sys_updated_on>
+    </sys_ux_screen>
+    <sys_translated_text action="delete_multiple" query="documentkey=64c46f5e2bb172505bfbf6ccce91bf18"/>
+</record_update>

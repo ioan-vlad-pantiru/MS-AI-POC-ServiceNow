@@ -1,0 +1,332 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_client_script">
+    <sys_ux_client_script action="INSERT_OR_UPDATE">
+        <controller_preset/>
+        <includes/>
+        <macroponent display_value="Record Information - Change SNC">5394ef1e2bb172505bfbf6ccce91bf69</macroponent>
+        <name>setRiskPopoverDetails</name>
+        <preset/>
+        <required_translations>[]</required_translations>
+        <script><![CDATA[/**
+ * @param {params} params
+ * @param {api} params.api
+ * @param {any} params.event
+ * @param {any} params.imports
+ * @param {ApiHelpers} params.helpers
+ */
+function handler({
+    api,
+    event,
+    helpers,
+    imports
+}) {
+    
+    if (!(api.data.record_information_change.output || api.data.record_information_change.output.riskDetails))
+        return;
+
+    const result = api.data.record_information_change.output.riskDetails;
+
+    const hasConditionalRulesRun = result.risk_details.risk_condition_has_run && result.risk_details.risk_condition_has_run.value;
+
+    const isConditionalRuleRiskValueSet = result.risk_details.risk_condition_risk && result.risk_details.risk_condition_risk.display_value;
+
+    const hasConditionalRules = () => {
+        return isPluginInstalled(result.pluginsInstalled.BestPractice) && isShowRiskType(result.visibility.BestPractice, hasConditionalRulesRun, isConditionalRuleRiskValueSet);
+    };
+
+    const hasLegacyRiskAssessmentRun = result.risk_details.legacy_risk_assessment_has_run && result.risk_details.legacy_risk_assessment_has_run.value;
+
+    const isLegacyRiskAssessmentRiskValueSet = result.risk_details.legacy_risk_assessment_risk && result.risk_details.legacy_risk_assessment_risk.display_value;
+
+    const hasLegacyRiskAssessment = () => {
+        if (isPluginInstalled(result.pluginsInstalled.RiskAsmt))
+            return false;
+        return isPluginInstalled(result.pluginsInstalled.LegacyRiskAsmt) && isShowRiskType(result.visibility.LegacyRiskAsmt, hasLegacyRiskAssessmentRun, isLegacyRiskAssessmentRiskValueSet);
+    };
+
+    const hasRiskAssmtRulesRun = result.risk_details.risk_assessment_has_run && result.risk_details.risk_assessment_has_run.value;
+
+    const isRiskAssmtRuleRiskValueSet = result.risk_details.risk_assessment_risk && result.risk_details.risk_assessment_risk.display_value;
+
+    const hasRiskAssessment = () => {
+        return isPluginInstalled(result.pluginsInstalled.RiskAsmt) && isShowRiskType(result.visibility.RiskAsmt, hasRiskAssmtRulesRun, isRiskAssmtRuleRiskValueSet);
+    };
+
+    const hasMlRiskRulesRun = result.risk_details.risk_ml_has_run && result.risk_details.risk_ml_has_run.value;
+
+    const isMlRiskRiskValueSet = result.risk_details.risk_ml_risk && result.risk_details.risk_ml_risk.display_value;
+
+    const hasMLResults = () => {
+        return isPluginInstalled(result.pluginsInstalled.MlRisk) && isShowRiskType(result.visibility.MlRisk, hasMlRiskRulesRun, isMlRiskRiskValueSet);
+    };
+
+    const hasCalculatedRiskRulesRun = result.risk_details.calculated_risk_score_has_run && result.risk_details.calculated_risk_score_has_run.value;
+
+    const isCalculatedRiskRiskValueSet = result.risk_details.calculated_risk_score_risk && result.risk_details.calculated_risk_score_risk.display_value;
+
+    const hasCalculatedRiskScore = () => {
+        return isPluginInstalled(result.pluginsInstalled.SuccessProbability) && isShowRiskType(result.visibility.CalculatedRiskScore, hasCalculatedRiskRulesRun, isCalculatedRiskRiskValueSet);
+    };
+
+    const selected = (columnName) => {
+        return columnName === result.risk_details.highestRisk.field;
+    };
+
+
+    const getConditionalRulesName = () => {
+        if (result.risk_details.risk_condition && result.risk_details.risk_condition.display_value)
+            return result.risk_details.risk_condition.display_value;
+        return result.messages.no_match;
+    };
+
+
+    const getConditionalRulesValue = () => {
+        if (hasConditionalRulesRun && !isConditionalRuleRiskValueSet)
+            return result.messages.none;
+        else if (hasConditionalRulesRun)
+            return result.risk_details.risk_condition_risk.display_value || result.messages.none;
+        return result.messages.none;
+    };
+
+    const getCalculatedRiskScoreValue = () => {
+        if (hasConditionalRulesRun && !isConditionalRuleRiskValueSet)
+            return result.messages.none;
+        else if (hasConditionalRulesRun)
+            return result.risk_details.calculated_risk_score_risk.display_value || result.messages.none;
+        return result.messages.none;
+    };
+
+    const getCalculatedRiskScoreName = () => {
+        if (hasCalculatedRiskRulesRun &&
+            result.chg_probability_details && result.chg_probability_details.probabilityType) {
+            return result.chg_probability_details.probabilityType;
+        } else if (!hasCalculatedRiskRulesRun)
+            return result.messages.risk_score_failed;
+        return result.messages.no_probability_match;
+    };
+
+    const getCalculatedRiskScoreStatus = () => {
+        return result.risk_details.calculated_risk_score_has_run && result.risk_details.calculated_risk_score_has_run.value;
+    };
+
+    const getLegacyRiskAssessmentName = () => {
+        if (hasLegacyRiskAssessmentRun) 
+            return result.risk_details.assessment_master.display_value;
+        return result.messages.no_match;
+    };
+
+    const getLegacyRiskAssessmentValue = () => {
+        if (hasLegacyRiskAssessmentRun)
+            return result.risk_details.legacy_risk_assessment.display_value;
+        return result.messages.none;
+    };
+
+    const getRiskAssessmentName = () => {
+        if (hasRiskAssmtRulesRun)
+            return result.risk_details.change_risk_asmt.display_value;
+        return result.messages.no_match;
+    };
+
+
+    const getRiskAssessmentValue = () => {
+        if (hasRiskAssmtRulesRun)
+            return result.risk_details.risk_assessment.display_value;
+        return result.messages.none;
+    };
+
+    const getRiskMLValue = () => {
+        if (hasMlRiskRulesRun)
+            return result.risk_details.risk_ml.display_value || result.messages.none;
+        return result.messages.none;
+    };
+
+    const getRiskMLName = () => {
+        if (hasMlRiskRulesRun)
+            return result.risk_details.risk_ml.display_value || result.messages.unable_to_predict;
+        return result.risk_details.mlOptions.isEnabled ? result.messages.unable_to_predict : result.messages.disabled;
+    };
+
+
+
+    const isPluginInstalled = (name) => {
+        return (result.pluginsInstalled && name === true);
+    };
+
+    const isShowRiskType = (field, hasRun, hasValue) => {
+        if (field === "always")
+            return true;
+        if (field === "match")
+            return hasRun && hasValue;
+        if (field === "never")
+            return false;
+    };
+
+    const getHighlightedValue = (value) => {
+        if (value!==result.messages.none) {
+            var obj = {
+                "value": value,
+                "variant": "tertiary",
+                "color": value.toLowerCase()
+            };
+            return obj;
+        }
+
+        return null;
+    };
+
+    const rows = [];
+
+    if (hasConditionalRules()) {
+        const cond_rule = {
+            "key": "1",
+            "cells": {
+                "risk_indicator": {
+                    "highlightedValue": null,
+                    "value": result.plugins.risk_condition
+                },
+                "level": {
+                    "highlightedValue": getHighlightedValue(getConditionalRulesValue()),
+                    "value": getConditionalRulesValue()
+                },
+                "details": {
+                    "highlightedValue": null,
+                    "value": getConditionalRulesName()
+                }
+            }
+        };
+        rows.push(cond_rule);
+    }
+
+    if (hasRiskAssessment()) {
+        const risk_asmt = {
+            "key": "2",
+            "cells": {
+                "risk_indicator": {
+                    "highlightedValue": null,
+                    "value": result.plugins.risk_assessment
+                },
+                "level": {
+                    "highlightedValue": getHighlightedValue(getRiskAssessmentValue()),
+                    "value": getRiskAssessmentValue()
+                },
+                "details": {
+                    "highlightedValue": null,
+                    "value": getRiskAssessmentName()
+                }
+            }
+        };
+        rows.push(risk_asmt);
+    }
+
+    if (!hasRiskAssessment() && hasLegacyRiskAssessment()) {
+        const leg_risk_asmt = {
+            "key": "3",
+            "cells": {
+                "risk_indicator": {
+                    "highlightedValue": null,
+                    "value": result.plugins.legacy_risk_assessment
+                },
+                "level": {
+                    "highlightedValue": getHighlightedValue(getLegacyRiskAssessmentValue()),
+                    "value": getLegacyRiskAssessmentValue()
+                },
+                "details": {
+                    "highlightedValue": null,
+                    "value": getLegacyRiskAssessmentName()
+                }
+            }
+        };
+        rows.push(leg_risk_asmt);
+    }
+
+    if (hasMLResults()) {
+        const ml_val = {
+            "key": "4",
+            "cells": {
+                "risk_indicator": {
+                    "highlightedValue": null,
+                    "value": result.plugins.risk_intelligence
+                },
+                "level": {
+                    "highlightedValue": getHighlightedValue(getRiskMLValue()),
+                    "value": getRiskMLValue()
+                },
+                "details": {
+                    "highlightedValue": null,
+                    "value": result.ml_review_msg
+                }
+            }
+        };
+        rows.push(ml_val);
+    }
+
+    if (hasCalculatedRiskScore()) {
+        const cal_risk_score = {
+            "key": "5",
+            "cells": {
+                "risk_indicator": {
+                    "highlightedValue": null,
+                    "value": result.plugins.risk_score
+                },
+                "level": {
+                    "highlightedValue": getHighlightedValue(getCalculatedRiskScoreValue()),
+                    "value": getCalculatedRiskScoreValue()
+                },
+                "details": {
+                    "highlightedValue": null,
+                    "value": getCalculatedRiskScoreName()
+                }
+            }
+        };
+        rows.push(cal_risk_score);
+    }
+
+    const riskPopoverDetails = {
+        "rows": rows
+    };
+
+    const risk_indicator = {
+        "headerTextDisabled": true,
+        "key": "risk_indicator",
+        "label": result.labels.risk_indicator,
+        "type": "string"
+    };
+
+    const details = {
+        "headerTextDisabled": true,
+        "key": "level",
+        "label": result.labels.level,
+        "type": "string"
+    };
+
+    const level = {
+        "headerTextDisabled": true,
+        "key": "details",
+        "label": result.labels.details,
+        "type": "string"
+    };
+
+    const riskDetail = [risk_indicator,details,level];
+
+    const riskDetailColumns = {
+            "columns": riskDetail 
+        };
+    api.setState("riskDetailColumns",riskDetailColumns);
+    api.setState("riskPopoverDetails", riskPopoverDetails);
+}]]></script>
+        <script_api_version>2.0.0</script_api_version>
+        <sys_class_name>sys_ux_client_script</sys_class_name>
+        <sys_created_by>system</sys_created_by>
+        <sys_created_on>2025-12-16 09:16:11</sys_created_on>
+        <sys_id>af94ef1e2bb172505bfbf6ccce91bf8a</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>setRiskPopoverDetails</sys_name>
+        <sys_package display_value="MS AI PoC" source="x_mukl_ms_ai_poc">44f512472b28ba105bfbf6ccce91bf21</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="MS AI PoC">44f512472b28ba105bfbf6ccce91bf21</sys_scope>
+        <sys_update_name>sys_ux_client_script_af94ef1e2bb172505bfbf6ccce91bf8a</sys_update_name>
+        <sys_updated_by>system</sys_updated_by>
+        <sys_updated_on>2025-12-16 09:16:11</sys_updated_on>
+        <target>macroponent</target>
+        <type>default</type>
+    </sys_ux_client_script>
+</record_update>

@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_client_script">
+    <sys_ux_client_script action="INSERT_OR_UPDATE">
+        <controller_preset/>
+        <includes>c59b03fa777121103da5e297cd5a99ac</includes>
+        <macroponent display_value="Conference participants SNC">14b4675e2bb172505bfbf6ccce91bfba</macroponent>
+        <name>Update Participants</name>
+        <preset/>
+        <required_translations>[]</required_translations>
+        <script><![CDATA[/**
+ * @param {params} params
+ * @param {api} params.api
+ * @param {any} params.event
+ * @param {any} params.imports
+ * @param {ApiHelpers} params.helpers
+ */
+function handler({
+    api,
+    event,
+    helpers,
+    imports
+}) {
+    const notifyConfUtils = imports["sn_uib_notify.NotifyConferenceUxfClientUtil"]();
+    if (api.state.isLoading && api.state.allContentLoaded) {
+        api.setState("isLoading", false);
+        api.setState("allContentLoaded", false);
+    }
+    const participants = api.data.get_notify_conference_participants.output.participants;
+    const isCallActive = api.data.get_notify_conference_participants.output.isActive;
+    const DEFAULT_NO_OF_PARTICIPANTS_TO_LOAD = notifyConfUtils.DEFAULT_NO_OF_PARTICIPANTS_TO_LOAD;
+    var allParticipantsArrays = {};
+    if (!participants) {
+        return;
+    }
+    var joinedParticipants = [];
+    if (participants.length > 0) {
+        var declinedparticipants = [];
+        let participantsInvited = [];
+        var loadMoreCount = api.state.loadMoreCount;
+
+        if (isCallActive) {
+            for (let index in participants) {
+                if (participants[index].active) {
+                    joinedParticipants.push(participants[index]);
+                } else {
+                    participantsInvited.push(participants[index]);
+                }
+            }
+        } else {
+            for (let index in participants) {
+                if (participants[index].hasJoined) {
+                    joinedParticipants.push(participants[index]);
+                } else {
+                    participantsInvited.push(participants[index]);
+                }
+            }
+        }
+        //Sort the participants by created timestamp of participant session record
+        joinedParticipants.sort(function(a, b) {
+            var keyA = a.joinedTimeEpoch,
+                keyB = b.joinedTimeEpoch;
+            if (keyA > keyB) return -1;
+            if (keyA < keyB) return 1;
+            return 0;
+        });
+
+        allParticipantsArrays.participants = [...joinedParticipants];
+        allParticipantsArrays.participantsInvited = [...participantsInvited];
+        api.setState("allParticipantsArrays", allParticipantsArrays);
+        api.setState("participants", [...joinedParticipants]);
+        api.setState("participantInvited", [...participantsInvited]);
+        api.setState("showLoadMore", false);
+        if (allParticipantsArrays.participantsInvited.length > (DEFAULT_NO_OF_PARTICIPANTS_TO_LOAD * loadMoreCount)) {
+            var numberOfCardsToAppend = (DEFAULT_NO_OF_PARTICIPANTS_TO_LOAD * loadMoreCount);
+            participantsInvited = allParticipantsArrays.participantsInvited.slice(0, numberOfCardsToAppend);
+            api.setState("showLoadMore", true);
+            api.setState("participantInvited", [...participantsInvited]);
+        }
+    }
+
+    let isLoggedInUserInParticipant = false;
+    for (let index in joinedParticipants) {
+        if (joinedParticipants[index].sysId == api.context.session.user.sys_id) {
+            isLoggedInUserInParticipant = true;
+            if (joinedParticipants[index].muted) {
+                api.setState("selfMuteHide", true);
+            } else {
+                api.setState("selfMuteHide", false);
+            }
+            // For initial state set the loggedin user as currentSelected
+            api.setState("currentUserSelected", joinedParticipants[index].notifyParticipantSysId);
+            break;
+        }
+    }
+    api.setState("isLoggedInUserActiveParticipant", isLoggedInUserInParticipant);
+    if (api.state.disableJoinCallButton && isLoggedInUserInParticipant) {
+        api.setState("disableJoinCallButton", false);
+    }
+}]]></script>
+        <script_api_version>2.0.0</script_api_version>
+        <sys_class_name>sys_ux_client_script</sys_class_name>
+        <sys_created_by>system</sys_created_by>
+        <sys_created_on>2025-12-16 09:16:33</sys_created_on>
+        <sys_id>b0b4a75e2bb172505bfbf6ccce91bf60</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Update Participants</sys_name>
+        <sys_package display_value="MS AI PoC" source="x_mukl_ms_ai_poc">44f512472b28ba105bfbf6ccce91bf21</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="MS AI PoC">44f512472b28ba105bfbf6ccce91bf21</sys_scope>
+        <sys_update_name>sys_ux_client_script_b0b4a75e2bb172505bfbf6ccce91bf60</sys_update_name>
+        <sys_updated_by>system</sys_updated_by>
+        <sys_updated_on>2025-12-16 09:16:33</sys_updated_on>
+        <target>macroponent</target>
+        <type>default</type>
+    </sys_ux_client_script>
+</record_update>

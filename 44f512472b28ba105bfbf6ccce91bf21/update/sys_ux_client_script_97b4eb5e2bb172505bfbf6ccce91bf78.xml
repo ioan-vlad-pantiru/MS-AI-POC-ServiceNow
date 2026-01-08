@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_client_script">
+    <sys_ux_client_script action="INSERT_OR_UPDATE">
+        <controller_preset/>
+        <includes>c59b03fa777121103da5e297cd5a99ac</includes>
+        <macroponent display_value="Conference calls SNC">83b4eb5e2bb172505bfbf6ccce91bf1b</macroponent>
+        <name>Conference actions handler</name>
+        <preset/>
+        <required_translations>[]</required_translations>
+        <script><![CDATA[/**
+ * @param {params} params
+ * @param {api} params.api
+ * @param {any} params.event
+ * @param {any} params.imports
+ * @param {ApiHelpers} params.helpers
+ */
+function handler({
+    api,
+    event,
+    helpers,
+    imports
+}) {
+    if (!api.data.fetch_conference_calls.output)
+        return;
+
+    const notifyConfUtils = imports["sn_uib_notify.NotifyConferenceUxfClientUtil"]();
+    const confData = api.data.fetch_conference_calls.output.conferenceTemplate;
+    let conferenceCalls = api.state.conferenceCalls;
+    const ACTIVE_CALL_INDEX = api.data.fetch_conference_calls.output.conferenceCallTypeIndex.ACTIVE;
+    let activeCalls = conferenceCalls[ACTIVE_CALL_INDEX].callRecords;
+    if (event.name == 'NOW_BUTTON#CLICKED') {
+        confData.serviceProvider = event.context.item.value.sp.name;
+        confData.confId = event.context.item.value.callID;
+        if (event.elementId === 'join_call') {
+            confData.addToWorkNotes = true;
+            api.setState("conferenceDoAction", {
+                action: notifyConfUtils.confActions.SELF_JOIN,
+                confData: JSON.stringify(confData)
+            });
+            activeCalls.forEach(function(activeCall) {
+                if (activeCall.callID === event.context.item.value.callID) {
+                    activeCall.disableJoinConference = 1;
+                    activeCall.disableLeaveCallButton = false;
+                }
+            });
+            api.setState("conferenceCalls", [...conferenceCalls]);
+            api.setState("serviceProvider", confData.serviceProvider);
+            api.setState("conferenceID", confData.confId);
+            api.setState("confAction", notifyConfUtils.confActions.SELF_JOIN);
+        } else if (event.elementId === 'reinitiate_call') {
+            if (api.state.reinitiateConfCallID === event.context.item.value.callID) {
+                api.data.fetch_participants_to_reinitiate_call.refresh();
+            } else {
+                api.setState("reinitiateConfCallID", event.context.item.value.callID);
+            }
+            let result = {};
+            result.provider = event.context.item.value.sp.name;
+            result.message = event.context.item.value.message;
+            result.number = "";
+            if (event.context.item.value.sp.name === 'Telephony') {
+                result.number = event.context.item.value.number;
+            }
+            result.conferenceTitle = event.context.item.value.title.original;
+            if (event.context.item.value.invalidProvider) {
+                if (!isNaN(event.context.item.value.alternativeProvider)) {
+                    result.number = event.context.item.value.alternativeProvider;
+                    result.provider = "Telephony";
+                } else {
+                    result.provider = event.context.item.value.alternativeProvider;
+                }
+            }
+            api.setState("reinitiateConfCallDetails", result);
+        }
+    }
+}]]></script>
+        <script_api_version>2.0.0</script_api_version>
+        <sys_class_name>sys_ux_client_script</sys_class_name>
+        <sys_created_by>system</sys_created_by>
+        <sys_created_on>2025-12-16 09:16:43</sys_created_on>
+        <sys_id>97b4eb5e2bb172505bfbf6ccce91bf78</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Conference actions handler</sys_name>
+        <sys_package display_value="MS AI PoC" source="x_mukl_ms_ai_poc">44f512472b28ba105bfbf6ccce91bf21</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="MS AI PoC">44f512472b28ba105bfbf6ccce91bf21</sys_scope>
+        <sys_update_name>sys_ux_client_script_97b4eb5e2bb172505bfbf6ccce91bf78</sys_update_name>
+        <sys_updated_by>system</sys_updated_by>
+        <sys_updated_on>2025-12-16 09:16:43</sys_updated_on>
+        <target>macroponent</target>
+        <type>default</type>
+    </sys_ux_client_script>
+</record_update>

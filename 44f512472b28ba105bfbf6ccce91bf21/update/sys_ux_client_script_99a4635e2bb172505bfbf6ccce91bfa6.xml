@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_client_script">
+    <sys_ux_client_script action="INSERT_OR_UPDATE">
+        <controller_preset/>
+        <includes/>
+        <macroponent display_value="Collaborate Tab SNC">d5a4635e2bb172505bfbf6ccce91bf87</macroponent>
+        <name>Load Collab Tab subpage</name>
+        <preset/>
+        <required_translations>[]</required_translations>
+        <script><![CDATA[/**
+* @param {params} params
+* @param {api} params.api
+* @param {any} params.event
+* @param {any} params.imports
+* @param {ApiHelpers} params.helpers
+*/
+function handler({api, event, helpers, imports}) {
+	let subtabRoute = null;
+	if (event.name === "NOTIFY_PARTICIPANTS_PAGE_BACK") {
+		subtabRoute = "notify-call"
+	}
+    api.emit('MACROPONENT_VIEWPORT_LOAD_REQUESTED', {
+        viewportElementId: "viewport_vnk",
+		route: "collaborate-tab-subpage-snc",
+		fields: {
+			table: api.context.props.parentTable,
+			sysId: api.context.props.parentSysId
+		},
+		params: {
+			subtabRoute: subtabRoute
+		}
+    });
+}]]></script>
+        <script_api_version>2.0.0</script_api_version>
+        <sys_class_name>sys_ux_client_script</sys_class_name>
+        <sys_created_by>system</sys_created_by>
+        <sys_created_on>2025-12-16 09:16:18</sys_created_on>
+        <sys_id>99a4635e2bb172505bfbf6ccce91bfa6</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Load Collab Tab subpage</sys_name>
+        <sys_package display_value="MS AI PoC" source="x_mukl_ms_ai_poc">44f512472b28ba105bfbf6ccce91bf21</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="MS AI PoC">44f512472b28ba105bfbf6ccce91bf21</sys_scope>
+        <sys_update_name>sys_ux_client_script_99a4635e2bb172505bfbf6ccce91bfa6</sys_update_name>
+        <sys_updated_by>system</sys_updated_by>
+        <sys_updated_on>2025-12-16 09:16:18</sys_updated_on>
+        <target>macroponent</target>
+        <type>default</type>
+    </sys_ux_client_script>
+</record_update>

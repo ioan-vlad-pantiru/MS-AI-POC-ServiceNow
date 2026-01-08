@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_documentation element="speaker" label="Speaker" language="en" table="x_mukl_ms_ai_poc_agent_conversation">
+        <sys_documentation action="INSERT_OR_UPDATE">
+            <element>speaker</element>
+            <help/>
+            <hint/>
+            <label>Speaker</label>
+            <language>en</language>
+            <name>x_mukl_ms_ai_poc_agent_conversation</name>
+            <plural>Speakers</plural>
+            <sys_class_name>sys_documentation</sys_class_name>
+            <sys_created_by>vlad.pantiru@computacenter.com</sys_created_by>
+            <sys_created_on>2025-12-30 07:11:03</sys_created_on>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>Speaker</sys_name>
+            <sys_package display_value="MS AI PoC" source="x_mukl_ms_ai_poc">44f512472b28ba105bfbf6ccce91bf21</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="MS AI PoC">44f512472b28ba105bfbf6ccce91bf21</sys_scope>
+            <sys_update_name>sys_documentation_x_mukl_ms_ai_poc_agent_conversation_speaker_en</sys_update_name>
+            <sys_updated_by>vlad.pantiru@computacenter.com</sys_updated_by>
+            <sys_updated_on>2025-12-30 07:11:03</sys_updated_on>
+            <url/>
+            <url_target/>
+        </sys_documentation>
+    </sys_documentation>
+</record_update>

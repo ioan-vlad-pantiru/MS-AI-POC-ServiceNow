@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ws_operation">
+    <sys_ws_operation action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <consumes>application/json,application/xml,text/xml</consumes>
+        <consumes_customized>false</consumes_customized>
+        <default_operation_uri>/api/x_mukl_ms_ai_poc/agent_api/incidents</default_operation_uri>
+        <enforce_acl/>
+        <http_method>GET</http_method>
+        <name>Get Incidents</name>
+        <operation_script><![CDATA[(function process(/*RESTAPIRequest*/ request, /*RESTAPIResponse*/ response) {
+
+    // --- 1. CONFIGURATION ---
+    var CONFIG = {
+        GraphEndpoint: gs.getProperty('x_mukl_ms_ai_poc.graph.endpoint', 'https://graph.microsoft.com/beta/copilot/conversations'),
+        MaxIncidents: parseInt(gs.getProperty('x_mukl_ms_ai_poc.incidents.max_limit', '20'), 10),
+        MaxPromptChars: parseInt(gs.getProperty('x_mukl_ms_ai_poc.prompt.max_chars', '12000'), 10),
+        LogPrefix: '[Mukl AI POC] ',
+        TimeoutMs: 60000
+    };
+
+    // --- 2. HELPERS & ERROR HANDLING ---
+    function ApiError(statusCode, message, details) {
+        this.statusCode = statusCode || 500;
+        this.message = message || "Unknown error";
+        this.details = details || "";
+        this.name = "ApiError";
+    }
+
+    function logError(msg, detail) {
+        gs.error(CONFIG.LogPrefix + msg + (detail ? "\nDetails: " + detail : ""));
+    }
+
+    function safeString(v) {
+        return (v === null || v === undefined) ? "" : String(v).trim();
+    }
+
+    function stripHtml(html) {
+        if (!html) return "";
+        return safeString(html).replace(/<[^>]*>?/gm, ' ').replace(/\s+/g, ' ').trim();
+    }
+
+    function safeJsonParse(text) {
+        if (!text) return {};
+        try { return JSON.parse(text); } 
+        catch (e) { return { _raw: text, _parse_error: e.message }; }
+    }
+
+    function getQueryParam(req, name, defaultVal) {
+        if (!req || !req.queryParams) return defaultVal;
+        var val = req.queryParams[name];
+        return (typeof val !== 'undefined') ? safeString(val) : defaultVal;
+    }
+
+    // --- 3. GRAPH API LOGIC ---
+    function graphPost(url, bearerToken, bodyObj) {
+        var r = new sn_ws.RESTMessageV2();
+        r.setHttpMethod("POST");
+        r.setEndpoint(url);
+        r.setRequestHeader("Accept", "application/json");
+        r.setRequestHeader("Content-Type", "application/json");
+        r.setLogLevel('basic'); 
+        r.setRequestHeader("Authorization", "Bearer " + bearerToken);
+        r.setRequestBody(JSON.stringify(bodyObj || {}));
+        r.setHttpTimeout(CONFIG.TimeoutMs);
+
+        var res, status, bodyText;
+        try {
+            res = r.execute();
+            status = res.getStatusCode();
+            bodyText = res.getBody();
+        } catch (e) {
+            throw new ApiError(504, "Network failure connecting to Microsoft Graph", e.message);
+        }
+
+        if (status === 429) throw new ApiError(429, "Rate Limited by Microsoft", bodyText);
+        if (status >= 500) throw new ApiError(502, "Graph Server Error: " + status, bodyText);
+        if (status === 401 || status === 403) throw new ApiError(status, "Graph Auth Failed", bodyText);
+        if (status >= 300) throw new ApiError(status, "Graph Request Failed: " + status, bodyText);
+
+        return safeJsonParse(bodyText);
+    }
+
+    function retryGraphPost(url, bearerToken, bodyObj) {
+        var maxRetries = 3;
+        var backoffMs = 1000;
+        for (var i = 0; i < maxRetries; i++) {
+            try {
+                return graphPost(url, bearerToken, bodyObj);
+            } catch (e) {
+                if ((e.statusCode < 500 && e.statusCode !== 429) || i === maxRetries - 1) throw e;
+                try { gs.sleep(backoffMs); } catch (ignore) {}
+                backoffMs *= 2; 
+            }
+        }
+    }
+
+    function extractAssistantText(chatObj) {
+        if (chatObj && (chatObj.content || (chatObj.body && chatObj.body.content))) {
+            return safeString(chatObj.content || chatObj.body.content);
+        }
+        var msgs = (chatObj && Array.isArray(chatObj.messages)) ? chatObj.messages : [];
+        if (msgs.length > 0) {
+            for (var i = msgs.length - 1; i >= 0; i--) {
+                var m = msgs[i];
+                if (safeString(m.role).toLowerCase() === 'assistant' || (m.from && m.from.application)) {
+                    return safeString(m.content || (m.body && m.body.content) || m.text);
+                }
+            }
+            var last = msgs[msgs.length - 1];
+            return safeString(last.content || (last.body && last.body.content) || last.text);
+        }
+        return "No assistant response text found.";
+    }
+
+    // --- 4. MAIN EXECUTION ---
+    try {
+        var requestId = gs.generateGUID();
+        
+        // A. Authentication
+        var userId = gs.getUserID();
+        var userName = gs.getUserName();
+        if (!userId || userName === "guest") throw new ApiError(401, "User must be logged in");
+
+        var msToken = request.getHeader("X-Microsoft-Access-Token");
+        if (!msToken) throw new ApiError(400, "Missing X-Microsoft-Access-Token header");
+
+        // B. Parameters
+        var limit = Math.min(parseInt(getQueryParam(request, "limit", "20"), 10), CONFIG.MaxIncidents);
+        var timeZone = getQueryParam(request, "time_zone", "Europe/London");
+
+        // C. Fetch Data (Filtered: My Incidents Only)
+        var gr = new GlideRecordSecure("incident");
+        
+        // --- FILTER APPLIED HERE ---
+        // This ensures you only get tickets where YOU are the caller or assignee.
+        var qc = gr.addQuery("caller_id", userId);
+        qc.addOrCondition("assigned_to", userId);
+        // ---------------------------
+
+        gr.addActiveQuery(); 
+        gr.orderByDesc("sys_created_on"); 
+        gr.setLimit(limit);
+        gr.query();
+
+        var incidentsData = [];
+        while (gr.next()) {
+            incidentsData.push({
+                id: gr.getValue("number"),
+                summary: stripHtml(gr.getValue("short_description")),
+                description: stripHtml(gr.getValue("description")).substring(0, 200),
+                state: gr.getDisplayValue("state"),
+                priority: gr.getDisplayValue("priority"),
+                created: gr.getValue("sys_created_on"),
+                caller: gr.getDisplayValue("caller_id")
+            });
+        }
+
+        // Log count and payload to System Logs
+        gs.info(CONFIG.LogPrefix + "Fetching 'My Incidents' for " + userName + ". Found: " + incidentsData.length + "\nPreview: " + JSON.stringify(incidentsData));
+
+        // D. Build Prompt
+        var promptText = "";
+        if (incidentsData.length === 0) {
+            promptText = "I have no active ServiceNow incidents assigned to me. Please provide a standard system health checklist.";
+        } else {
+            promptText = 
+            "ROLE: Expert Service Desk Assistant.\n" +
+            "GOAL: Provide a concise, action-oriented summary of my active incidents.\n" +
+            "FORMAT:\n" +
+            "1. **Snapshot**: A Markdown table (ID | Priority | State | Summary).\n" +
+            "2. **Action Items**: Bullet points listing the immediate next step for the highest priority items only.\n" +
+            "STYLE: Professional, direct, and succinct. No conversational filler.\n\n" +
+            "DATA:\n" + JSON.stringify(incidentsData);
+        }
+
+        if (promptText.length > CONFIG.MaxPromptChars) {
+            promptText = promptText.substring(0, CONFIG.MaxPromptChars) + "\n...[Data Truncated]";
+        }
+
+        // E. Call Copilot
+        var convUrl = CONFIG.GraphEndpoint;
+        var conversation = retryGraphPost(convUrl, msToken, {});
+        
+        if (!conversation || !conversation.id) {
+            throw new ApiError(502, "Failed to initialize Copilot conversation");
+        }
+
+        var chatUrl = convUrl + "/" + conversation.id + "/chat";
+        var chatPayload = {
+            message: { text: promptText },
+            locationHint: { timeZone: timeZone } 
+        };
+        
+        var chatResponse = retryGraphPost(chatUrl, msToken, chatPayload);
+        var finalText = extractAssistantText(chatResponse);
+
+        // F. Response
+        response.setStatus(200);
+        response.setBody({
+            success: true,
+            request_id: requestId,
+            executed_as_user: userName,
+            incidents_found_count: incidentsData.length,
+            incidents_retrieved: incidentsData.map(function(i){ return i.id; }),
+            copilot_response: finalText
+        });
+
+    } catch (e) {
+        var status = e.statusCode || 500;
+        var msg = e.message || "Internal Server Error";
+        var details = e.details || e.toString();
+        var isAdmin = gs.hasRole('admin');
+
+        logError("Request Failed: " + msg, details);
+
+        response.setStatus(status);
+        response.setBody({
+            success: false,
+            error: msg,
+            debug_details: details 
+        });
+    }
+
+})(request, response);]]></operation_script>
+        <operation_uri>/api/x_mukl_ms_ai_poc/v1/agent_api/incidents</operation_uri>
+        <produces>application/json,application/xml,text/xml</produces>
+        <produces_customized>false</produces_customized>
+        <relative_path>/incidents</relative_path>
+        <request_example/>
+        <requires_acl_authorization>false</requires_acl_authorization>
+        <requires_authentication>false</requires_authentication>
+        <requires_snc_internal_role>false</requires_snc_internal_role>
+        <short_description/>
+        <sys_class_name>sys_ws_operation</sys_class_name>
+        <sys_created_by>vlad.pantiru@computacenter.com</sys_created_by>
+        <sys_created_on>2025-11-10 15:06:48</sys_created_on>
+        <sys_id>d66b93f62bcd36d05bfbf6ccce91bfc3</sys_id>
+        <sys_mod_count>34</sys_mod_count>
+        <sys_name>Get Incidents</sys_name>
+        <sys_package display_value="MS AI PoC" source="x_mukl_ms_ai_poc">44f512472b28ba105bfbf6ccce91bf21</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="MS AI PoC">44f512472b28ba105bfbf6ccce91bf21</sys_scope>
+        <sys_update_name>sys_ws_operation_d66b93f62bcd36d05bfbf6ccce91bfc3</sys_update_name>
+        <sys_updated_by>vlad.pantiru@computacenter.com</sys_updated_by>
+        <sys_updated_on>2025-12-29 10:31:09</sys_updated_on>
+        <web_service_definition display_value="Agent API">90999b362bcd36d05bfbf6ccce91bf98</web_service_definition>
+        <web_service_version display_value="v1">965dde189706f6508d2abcfce053afc3</web_service_version>
+    </sys_ws_operation>
+</record_update>

@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_rest_message">
+    <sys_rest_message action="DELETE">
+        <access>package_private</access>
+        <authentication_type>no_authentication</authentication_type>
+        <basic_auth_password/>
+        <basic_auth_profile/>
+        <basic_auth_user/>
+        <description/>
+        <name>OpenAIDemo</name>
+        <oauth2_profile/>
+        <protocol_name/>
+        <rest_endpoint>https://api.openai.com/v1/chat/completions</rest_endpoint>
+        <sys_class_name>sys_rest_message</sys_class_name>
+        <sys_created_by>robert.popa@computacenter.com</sys_created_by>
+        <sys_created_on>2025-11-09 19:35:03</sys_created_on>
+        <sys_id>d44f0be22bc5f2d05bfbf6ccce91bfce</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_name>OpenAIDemo</sys_name>
+        <sys_package display_value="MS AI PoC" source="x_mukl_ms_ai_poc">44f512472b28ba105bfbf6ccce91bf21</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="MS AI PoC">44f512472b28ba105bfbf6ccce91bf21</sys_scope>
+        <sys_update_name>sys_rest_message_d44f0be22bc5f2d05bfbf6ccce91bfce</sys_update_name>
+        <sys_updated_by>robert.popa@computacenter.com</sys_updated_by>
+        <sys_updated_on>2025-11-10 08:54:07</sys_updated_on>
+        <use_basic_auth>false</use_basic_auth>
+        <use_mutual_auth>false</use_mutual_auth>
+    </sys_rest_message>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="MS AI PoC">44f512472b28ba105bfbf6ccce91bf21</application>
+        <file_path/>
+        <instance_id>3782fa9cdbaedcd05749cac50596194b</instance_id>
+        <instance_name>ven03917</instance_name>
+        <name>sys_rest_message_d44f0be22bc5f2d05bfbf6ccce91bfce</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_rest_message"><sys_rest_message action="INSERT_OR_UPDATE"><access>package_private</access><authentication_type>no_authentication</authentication_type><basic_auth_password/><basic_auth_profile/><basic_auth_user/><description/><name>OpenAIDemo</name><oauth2_profile/><protocol_name/><rest_endpoint>https://api.openai.com/v1/chat/completions</rest_endpoint><sys_class_name>sys_rest_message</sys_class_name><sys_created_by>robert.popa@computacenter.com</sys_created_by><sys_created_on>2025-11-09 19:35:03</sys_created_on><sys_id>d44f0be22bc5f2d05bfbf6ccce91bfce</sys_id><sys_mod_count>2</sys_mod_count><sys_name>OpenAIDemo</sys_name><sys_package display_value="MS AI PoC" source="x_mukl_ms_ai_poc">44f512472b28ba105bfbf6ccce91bf21</sys_package><sys_policy/><sys_scope display_value="MS AI PoC">44f512472b28ba105bfbf6ccce91bf21</sys_scope><sys_update_name>sys_rest_message_d44f0be22bc5f2d05bfbf6ccce91bfce</sys_update_name><sys_updated_by>robert.popa@computacenter.com</sys_updated_by><sys_updated_on>2025-11-10 08:54:07</sys_updated_on><use_basic_auth>false</use_basic_auth><use_mutual_auth>false</use_mutual_auth></sys_rest_message></record_update>]]></payload>
+        <payload_hash>-1800873217</payload_hash>
+        <record_name>OpenAIDemo</record_name>
+        <reverted_from/>
+        <source>90f552872b28ba105bfbf6ccce91bff8</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>robert.popa@computacenter.com</sys_created_by>
+        <sys_created_on>2025-11-10 08:54:07</sys_created_on>
+        <sys_id>5d56463a2b8536d05bfbf6ccce91bf2b</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>19a6cf8fa320000001</sys_recorded_at>
+        <sys_updated_by>robert.popa@computacenter.com</sys_updated_by>
+        <sys_updated_on>2025-11-10 08:54:07</sys_updated_on>
+        <type>REST Message</type>
+        <update_guid>dd56463aad8536d087070f596d567b2a</update_guid>
+        <update_guid_history>dd56463aad8536d087070f596d567b2a:-1800873217,684613e22bc5f2d0c83e4181095e0bdc:-1750787739,547f8fe23ec5f2d09705fe70bc5dd865:1095216865</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>robert.popa@computacenter.com</sys_created_by>
+        <sys_created_on>2026-01-08 07:09:59</sys_created_on>
+        <sys_db_object display_value="" name="sys_rest_message">sys_rest_message</sys_db_object>
+        <sys_id>32f81a39c466459897dd78542f1bb9a4</sys_id>
+        <sys_metadata>d44f0be22bc5f2d05bfbf6ccce91bfce</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>OpenAIDemo</sys_name>
+        <sys_package display_value="MS AI PoC" source="x_mukl_ms_ai_poc">44f512472b28ba105bfbf6ccce91bf21</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="MS AI PoC">44f512472b28ba105bfbf6ccce91bf21</sys_scope>
+        <sys_scope_delete display_value="">070ecba170a446d080fe519d1cc56489</sys_scope_delete>
+        <sys_update_name>sys_rest_message_d44f0be22bc5f2d05bfbf6ccce91bfce</sys_update_name>
+        <sys_update_version display_value="sys_rest_message_d44f0be22bc5f2d05bfbf6ccce91bfce">5d56463a2b8536d05bfbf6ccce91bf2b</sys_update_version>
+        <sys_updated_by>robert.popa@computacenter.com</sys_updated_by>
+        <sys_updated_on>2026-01-08 07:09:59</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

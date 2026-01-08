@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_client_script">
+    <sys_ux_client_script action="INSERT_OR_UPDATE">
+        <controller_preset/>
+        <includes/>
+        <macroponent display_value="Conference calls SNC">83b4eb5e2bb172505bfbf6ccce91bf1b</macroponent>
+        <name>button_iconic_3/configAria</name>
+        <preset/>
+        <required_translations>[
+    {
+        "message": "Collapse active participants list"
+    },
+    {
+        "message": "Collapse pending participants list"
+    },
+    {
+        "message": "Collapse completed participants list"
+    },
+    {
+        "message": "Expand active participants list"
+    },
+    {
+        "message": "Expand pending participants list"
+    },
+    {
+        "message": "Expand completed participants list"
+    }
+]</required_translations>
+        <script><![CDATA[/**
+ * @param {params} params
+ * @param {api} params.api
+ * @param {TransformApiHelpers} params.helpers
+ */
+function evaluateProperty({
+    api,
+    helpers
+}) {
+    let sectionLabel = "";
+    if (api.item.value.expanded) {
+        switch (api.item.value.callLabel) {
+            case "active":
+                sectionLabel = helpers.translateSync("Collapse active participants list");
+                break;
+            case "pending":
+                sectionLabel = helpers.translateSync("Collapse pending participants list");
+                break;
+            case "completed":
+                sectionLabel = helpers.translateSync("Collapse completed participants list");
+                break;
+        }
+    } else {
+        switch (api.item.value.callLabel) {
+            case "active":
+                sectionLabel = helpers.translateSync("Expand active participants list");
+                break;
+            case "pending":
+                sectionLabel = helpers.translateSync("Expand pending participants list");
+                break;
+            case "completed":
+                sectionLabel = helpers.translateSync("Expand completed participants list");
+                break;
+        }
+    }
+    return {
+        "button": {
+            "aria-label": sectionLabel
+        }
+    };
+}]]></script>
+        <script_api_version>2.0.0</script_api_version>
+        <sys_class_name>sys_ux_client_script</sys_class_name>
+        <sys_created_by>system</sys_created_by>
+        <sys_created_on>2025-12-16 09:16:44</sys_created_on>
+        <sys_id>17b4eb5e2bb172505bfbf6ccce91bfcd</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>button_iconic_3/configAria</sys_name>
+        <sys_package display_value="MS AI PoC" source="x_mukl_ms_ai_poc">44f512472b28ba105bfbf6ccce91bf21</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="MS AI PoC">44f512472b28ba105bfbf6ccce91bf21</sys_scope>
+        <sys_update_name>sys_ux_client_script_17b4eb5e2bb172505bfbf6ccce91bfcd</sys_update_name>
+        <sys_updated_by>system</sys_updated_by>
+        <sys_updated_on>2025-12-16 09:16:44</sys_updated_on>
+        <target>macroponent</target>
+        <type>transform</type>
+    </sys_ux_client_script>
+</record_update>

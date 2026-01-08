@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_client_script">
+    <sys_ux_client_script action="INSERT_OR_UPDATE">
+        <controller_preset/>
+        <includes/>
+        <macroponent display_value="Collaborate Chat Tab">46b42b5e2bb172505bfbf6ccce91bf6a</macroponent>
+        <name>Handle Communication Task Card Action Button</name>
+        <preset/>
+        <required_translations>[
+    {
+        "message": "Adding required participants to the chat"
+    },
+    {
+        "message": "Adding required participants to the discussion"
+    }
+]</required_translations>
+        <script><![CDATA[/**
+ * @param {params} params
+ * @param {api} params.api
+ * @param {any} params.event
+ * @param {any} params.imports
+ * @param {ApiHelpers} params.helpers
+ */
+async function handler({api, event, helpers, imports}) {
+    const DELAY_MODAL_CLOSURE_MILLISECONDS = 1000;
+    const LOADER_MODAL_ID = 'custom_loader_modal';
+    const CHAT_CARD_ACTION_BUTTON_ID = 'chat_action_button';
+    const GET_USERS_IN_COMM_PLAN_DATA_RESOURCE_ID = 'get_users_in_communication_plan';
+
+    const openLoader = () => helpers.modal.open(LOADER_MODAL_ID);
+    const closeLoader = () => helpers.modal.close(LOADER_MODAL_ID);
+
+    const viewWorkbench = () => {
+        api.emit('NAV_ITEM_SELECTED', {
+            route: null,
+            fields: null,
+            params: null,
+            redirect: null,
+            passiveNavigation: null,
+            title: null,
+            multiInstField: null,
+            targetRoute: null,
+            external: {
+                url: '$major_incident_workbench.do?sysparm_stack=no&sysparm_sys_id=' + api.context.props.sysId
+            },
+            navigationOptions: null
+        });
+    };
+
+    const openTeamsChatModal = (table, sys_id, participants) => {
+        api.emit('MACROPONENT_VIEWPORT_LOAD_REQUESTED', {
+            viewportElementId: "modal_viewport_chat",
+            route: "start-msteams-chat-modal",
+            fields: null,
+            params: {
+                table: table,
+                sysId: sys_id,
+                descriptionField: "short_description",
+                preSelectedParticipants: participants.join(",")
+            }
+        });
+    };
+
+    const openSidebarDiscussionModal = (table, sys_id, participants) => {
+        api.emit('RECORD#OPEN_COLLAB_CHAT', {
+            fields: {
+                "parentTable": table,
+                "parentSysId": sys_id,
+                "config": {
+                    'participants': participants,
+                    'prefill': false,
+                    'isPermissionCheckNeeded': false // Permission check is done at the data broker
+                }
+            }
+        });
+    };
+
+    switch (event.elementId) {
+        case CHAT_CARD_ACTION_BUTTON_ID:
+            const commTask = event.context.item.value;
+            if (commTask.is_slack_collaboration) viewWorkbench();
+            if (commTask.is_teams_collaboration || commTask.is_sidebar_collaboration) {
+                const modalText = commTask.is_teams_collaboration ? await helpers.translate("Adding required participants to the chat") : await helpers.translate("Adding required participants to the discussion");
+                api.setState("customModalText", modalText);
+                openLoader();
+                api.setState('selectedCommTask', {
+                    comm_plan: {
+                        sys_id: commTask.comm_plan_sys_id
+                    },
+                    comm_task: {
+                        table: commTask.table,
+                        sys_id: commTask.sys_id,
+                        is_teams_collaboration: commTask.is_teams_collaboration,
+                        is_sidebar_collaboration: commTask.is_sidebar_collaboration
+                    },
+                    timestamp: Date.now()
+                });
+            }
+            break;
+        case GET_USERS_IN_COMM_PLAN_DATA_RESOURCE_ID:
+            let {comm_task} = api.state.selectedCommTask;
+            let {users} = api.data.get_users_in_communication_plan.output;
+            let participants = (event.name === 'DATA_FETCH_SUCCEEDED' && users ? users : []);
+            if (comm_task.is_sidebar_collaboration) openSidebarDiscussionModal(comm_task.table, comm_task.sys_id, participants);
+            else openTeamsChatModal(comm_task.table, comm_task.sys_id, participants)
+            helpers.timing.setTimeout(closeLoader, DELAY_MODAL_CLOSURE_MILLISECONDS);   // Delayed loader modal closure for smooth transition
+            break;
+        default:
+            // no operation
+    }
+}]]></script>
+        <script_api_version>2.0.0</script_api_version>
+        <sys_class_name>sys_ux_client_script</sys_class_name>
+        <sys_created_by>system</sys_created_by>
+        <sys_created_on>2025-12-16 09:16:40</sys_created_on>
+        <sys_id>6ab46b5e2bb172505bfbf6ccce91bf76</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Handle Communication Task Card Action Button</sys_name>
+        <sys_package display_value="MS AI PoC" source="x_mukl_ms_ai_poc">44f512472b28ba105bfbf6ccce91bf21</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="MS AI PoC">44f512472b28ba105bfbf6ccce91bf21</sys_scope>
+        <sys_update_name>sys_ux_client_script_6ab46b5e2bb172505bfbf6ccce91bf76</sys_update_name>
+        <sys_updated_by>system</sys_updated_by>
+        <sys_updated_on>2025-12-16 09:16:40</sys_updated_on>
+        <target>macroponent</target>
+        <type>default</type>
+    </sys_ux_client_script>
+</record_update>

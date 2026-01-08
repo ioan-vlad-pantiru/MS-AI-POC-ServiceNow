@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_client_script">
+    <sys_ux_client_script action="INSERT_OR_UPDATE">
+        <controller_preset/>
+        <includes/>
+        <macroponent display_value="Caller Contact default">f4b4675e97b93e108d2abcfce053af4d</macroponent>
+        <name>Handle start chat button click</name>
+        <preset/>
+        <required_translations>[]</required_translations>
+        <script><![CDATA[/**
+ * @param {params} params
+ * @param {api} params.api
+ * @param {any} params.event
+ * @param {any} params.imports
+ * @param {ApiHelpers} params.helpers
+ */
+function handler({
+    api,
+    event,
+    helpers,
+    imports
+}) {
+    if (api.data.check_user_access_token_availability.output) {
+        if (api.data.get_teams_channel_url.output && api.data.get_teams_channel_url.output.channelData && api.data.get_teams_channel_url.output.channelData.errorMsg) {
+            var payload = {};
+            payload.notificationPayload = {
+                "items": [{
+                    "id": "teams-error-message",
+                    "action": {
+                        "type": "dismiss"
+                    },
+                    "content": api.data.get_teams_channel_url.output.channelData.errorMsg + '',
+                    "status": "critical",
+                }]
+            };
+            api.emit('NOW_UXF_PAGE#ADD_NOTIFICATIONS', payload.notificationPayload);
+        } else if (api.data.get_teams_channel_url.output && api.data.get_teams_channel_url.output.channelData)
+            api.emit("REDIRECT_TO_TEAMS_CHANNEL", {
+                url: api.data.get_teams_channel_url.output.channelData
+            });
+        else if (api.state.requesterUserId === api.data.user_record.result._row_data.uniqueValue)
+            api.data.get_teams_channel_url.refresh();
+        else
+            api.setState("requesterUserId", api.data.user_record.result._row_data.uniqueValue);
+    } else {
+        var fieldsObj = {
+            sysId: api.context.props.recordSysId,
+            table: api.context.props.table,
+            descriptionField: "short_description",
+            preSelectedParticipants: api.data.user_record.result._row_data.uniqueValue
+        };
+        api.emit('OPEN_START_CHAT_MODAL', {
+            fieldsValues: fieldsObj
+        });
+    }
+}]]></script>
+        <script_api_version>2.0.0</script_api_version>
+        <sys_class_name>sys_ux_client_script</sys_class_name>
+        <sys_created_by>system</sys_created_by>
+        <sys_created_on>2025-12-16 09:16:33</sys_created_on>
+        <sys_id>f8b4675e97b93e108d2abcfce053af5a</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Handle start chat button click</sys_name>
+        <sys_package display_value="MS AI PoC" source="x_mukl_ms_ai_poc">44f512472b28ba105bfbf6ccce91bf21</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="MS AI PoC">44f512472b28ba105bfbf6ccce91bf21</sys_scope>
+        <sys_update_name>sys_ux_client_script_f8b4675e97b93e108d2abcfce053af5a</sys_update_name>
+        <sys_updated_by>system</sys_updated_by>
+        <sys_updated_on>2025-12-16 09:16:33</sys_updated_on>
+        <target>macroponent</target>
+        <type>default</type>
+    </sys_ux_client_script>
+</record_update>

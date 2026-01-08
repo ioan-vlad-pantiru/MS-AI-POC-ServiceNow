@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_script">
+    <sys_script action="INSERT_OR_UPDATE">
+        <abort_action>false</abort_action>
+        <access>package_private</access>
+        <action_delete>false</action_delete>
+        <action_insert>true</action_insert>
+        <action_query>false</action_query>
+        <action_update>false</action_update>
+        <active>true</active>
+        <add_message>false</add_message>
+        <advanced>true</advanced>
+        <change_fields>false</change_fields>
+        <client_callable>false</client_callable>
+        <collection>incident</collection>
+        <condition/>
+        <description/>
+        <execute_function>false</execute_function>
+        <filter_condition/>
+        <is_rest>false</is_rest>
+        <message/>
+        <name>Notify External System on Creation</name>
+        <order>100</order>
+        <priority>100</priority>
+        <rest_method/>
+        <rest_method_text/>
+        <rest_service/>
+        <rest_service_text/>
+        <rest_variables/>
+        <role_conditions/>
+        <script><![CDATA[(function executeRule(current, previous /*null when async*/) {
+    
+    try {
+        // Webhook URL for external notification (replace with actual URL)
+        var webhookUrl = gs.getProperty('custom.agent.webhook.url');
+        
+        if (!webhookUrl) {
+            gs.info('Webhook URL not configured');
+            return;
+        }
+        
+        // Prepare payload
+        var payload = {
+            event: 'incident.created',
+            incident: {
+                sys_id: current.getValue('sys_id'),
+                number: current.getValue('number'),
+                short_description: current.getValue('short_description'),
+                priority: current.getValue('priority'),
+                urgency: current.getValue('urgency'),
+                impact: current.getValue('impact'),
+                caller: current.getDisplayValue('caller_id'),
+                created_on: current.getValue('sys_created_on')
+            }
+        };
+        
+        // Create REST message
+        var request = new sn_ws.RESTMessageV2();
+        request.setEndpoint(webhookUrl);
+        request.setHttpMethod('POST');
+        request.setRequestHeader('Content-Type', 'application/json');
+        request.setRequestBody(JSON.stringify(payload));
+        
+        // Execute request
+        var response = request.execute();
+        var statusCode = response.getStatusCode();
+        
+        if (statusCode >= 200 && statusCode < 300) {
+            gs.info('Successfully notified external system for incident: ' + current.getValue('number'));
+        } else {
+            gs.error('Failed to notify external system. Status: ' + statusCode);
+        }
+        
+    } catch (e) {
+        gs.error('Error in external notification: ' + e.message);
+    }
+    
+})(current, previous);]]></script>
+        <sys_class_name>sys_script</sys_class_name>
+        <sys_created_by>vlad.pantiru@computacenter.com</sys_created_by>
+        <sys_created_on>2025-11-11 11:07:43</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>27cd6b4b2b85b6d05bfbf6ccce91bfe7</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Notify External System on Creation</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="MS AI PoC" source="x_mukl_ms_ai_poc">44f512472b28ba105bfbf6ccce91bf21</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="MS AI PoC">44f512472b28ba105bfbf6ccce91bf21</sys_scope>
+        <sys_update_name>sys_script_27cd6b4b2b85b6d05bfbf6ccce91bfe7</sys_update_name>
+        <sys_updated_by>vlad.pantiru@computacenter.com</sys_updated_by>
+        <sys_updated_on>2025-11-11 11:07:43</sys_updated_on>
+        <template/>
+        <when>async_always</when>
+    </sys_script>
+    <sys_translated_text action="delete_multiple" query="documentkey=27cd6b4b2b85b6d05bfbf6ccce91bfe7"/>
+</record_update>

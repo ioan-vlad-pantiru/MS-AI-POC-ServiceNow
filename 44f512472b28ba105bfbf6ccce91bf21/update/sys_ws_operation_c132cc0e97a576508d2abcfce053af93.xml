@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ws_operation">
+    <sys_ws_operation action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <consumes>application/json,application/xml,text/xml</consumes>
+        <consumes_customized>false</consumes_customized>
+        <default_operation_uri>/api/x_mukl_ms_ai_poc/agent_api/me</default_operation_uri>
+        <enforce_acl/>
+        <http_method>GET</http_method>
+        <name>Get Current User</name>
+        <operation_script><![CDATA[(function process(/*RESTAPIRequest*/ request, /*RESTAPIResponse*/ response) {
+  try {
+    // Get the current authenticated user (from OAuth token or session)
+    var currentUser = gs.getUser();
+    
+    if (!currentUser || !currentUser.getID()) {
+      response.setStatus(401);
+      response.setBody({
+        success: false,
+        error: "User not authenticated"
+      });
+      return;
+    }
+    
+    // Get user details from sys_user table
+    var userGr = new GlideRecord('sys_user');
+    if (userGr.get(currentUser.getID())) {
+      response.setStatus(200);
+      response.setBody({
+        success: true,
+        user: {
+          sys_id: userGr.getValue('sys_id'),
+          user_name: userGr.getValue('user_name'),
+          name: userGr.getValue('name'),
+          first_name: userGr.getValue('first_name'),
+          last_name: userGr.getValue('last_name'),
+          email: userGr.getValue('email'),
+          title: userGr.getValue('title'),
+          department: userGr.getDisplayValue('department'),
+          company: userGr.getDisplayValue('company')
+        }
+      });
+    } else {
+      response.setStatus(404);
+      response.setBody({
+        success: false,
+        error: "User not found"
+      });
+    }
+  } catch (e) {
+    gs.error('[Get Current User] Error: ' + e.message);
+    response.setStatus(500);
+    response.setBody({
+      success: false,
+      error: e.message
+    });
+  }
+})(request, response);]]></operation_script>
+        <operation_uri>/api/x_mukl_ms_ai_poc/v1/agent_api/me</operation_uri>
+        <produces>application/json,application/xml,text/xml</produces>
+        <produces_customized>false</produces_customized>
+        <relative_path>/me</relative_path>
+        <request_example/>
+        <requires_acl_authorization>true</requires_acl_authorization>
+        <requires_authentication>true</requires_authentication>
+        <requires_snc_internal_role>true</requires_snc_internal_role>
+        <short_description/>
+        <sys_class_name>sys_ws_operation</sys_class_name>
+        <sys_created_by>vlad.pantiru@computacenter.com</sys_created_by>
+        <sys_created_on>2025-12-02 11:53:18</sys_created_on>
+        <sys_id>c132cc0e97a576508d2abcfce053af93</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>Get Current User</sys_name>
+        <sys_package display_value="MS AI PoC" source="x_mukl_ms_ai_poc">44f512472b28ba105bfbf6ccce91bf21</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="MS AI PoC">44f512472b28ba105bfbf6ccce91bf21</sys_scope>
+        <sys_update_name>sys_ws_operation_c132cc0e97a576508d2abcfce053af93</sys_update_name>
+        <sys_updated_by>vlad.pantiru@computacenter.com</sys_updated_by>
+        <sys_updated_on>2025-12-22 09:12:40</sys_updated_on>
+        <web_service_definition display_value="Agent API">90999b362bcd36d05bfbf6ccce91bf98</web_service_definition>
+        <web_service_version display_value="v1">965dde189706f6508d2abcfce053afc3</web_service_version>
+    </sys_ws_operation>
+</record_update>

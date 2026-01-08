@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>public</access>
+        <active>true</active>
+        <api_name>x_mukl_ms_ai_poc.GraphCopilotIntegration</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description>Sends SN data to Microsoft Graph Chat (Copilot-style)</description>
+        <mobile_callable>false</mobile_callable>
+        <name>GraphCopilotIntegration</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var GraphCopilotIntegration = Class.create();
+GraphCopilotIntegration.prototype = {
+    initialize: function() {},
+
+    sendDataToCopilot: function(query) {
+        // Step 1: Collect data from ServiceNow (KB as example)
+        var kbList = [];
+        var gr = new GlideRecord('kb_knowledge');
+        gr.query();
+        var count = 0;
+        while (gr.next() && count < 2) {  // just grab 2 for testing
+            kbList.push(gr.short_description + ": " + gr.text);
+            count++;
+        }
+        var context = kbList.join("\n\n");
+
+        // Step 2: Create a chat in Graph
+        var r1 = new sn_ws.RESTMessageV2('GraphChat', 'post');
+        var response1 = r1.execute();
+        var body1 = response1.getBody();
+        var status1 = response1.getStatusCode();
+        gs.info("Create Chat - Status: " + status1 + " Body: " + body1);
+
+        if (status1 != 201 && status1 != 200) {
+            gs.error("Failed to create chat. Check permissions and endpoint.");
+            return;
+        }
+
+        var chatData = JSON.parse(body1);
+        var chatId = chatData.id;
+        gs.info("Chat created successfully: " + chatId);
+
+        // Step 3: Send a message to Copilot
+        var r2 = new sn_ws.RESTMessageV2('GraphChat', 'SendMessage');
+        r2.setStringParameter('chat_id', chatId);
+        r2.setStringParameter('message',
+            "You are Microsoft Copilot. Use the following internal ServiceNow knowledge base data to answer:\n\n" + 
+            context + "\n\nQuestion: " + query);
+        var response2 = r2.execute();
+        var body2 = response2.getBody();
+        var status2 = response2.getStatusCode();
+
+        gs.info("Send Message - Status: " + status2 + " Body: " + body2);
+        return body2;
+    },
+
+    type: 'GraphCopilotIntegration'
+};]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>vlad.pantiru@computacenter.com</sys_created_by>
+        <sys_created_on>2025-11-07 10:37:47</sys_created_on>
+        <sys_id>1de0433997cd32508d2abcfce053af0a</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>GraphCopilotIntegration</sys_name>
+        <sys_package display_value="MS AI PoC" source="x_mukl_ms_ai_poc">44f512472b28ba105bfbf6ccce91bf21</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="MS AI PoC">44f512472b28ba105bfbf6ccce91bf21</sys_scope>
+        <sys_update_name>sys_script_include_1de0433997cd32508d2abcfce053af0a</sys_update_name>
+        <sys_updated_by>vlad.pantiru@computacenter.com</sys_updated_by>
+        <sys_updated_on>2025-11-07 10:37:47</sys_updated_on>
+    </sys_script_include>
+</record_update>

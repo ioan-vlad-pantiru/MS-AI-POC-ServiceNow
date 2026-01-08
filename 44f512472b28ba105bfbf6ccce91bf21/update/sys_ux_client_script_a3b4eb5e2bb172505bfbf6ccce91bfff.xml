@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_client_script">
+    <sys_ux_client_script action="INSERT_OR_UPDATE">
+        <controller_preset/>
+        <includes>c59b03fa777121103da5e297cd5a99ac</includes>
+        <macroponent display_value="Conference calls SNC">83b4eb5e2bb172505bfbf6ccce91bf1b</macroponent>
+        <name>Load more handler</name>
+        <preset/>
+        <required_translations>[]</required_translations>
+        <script><![CDATA[/**
+* @param {params} params
+* @param {api} params.api
+* @param {any} params.event
+* @param {any} params.imports
+* @param {ApiHelpers} params.helpers
+*/
+function handler({api, event, helpers, imports}) {
+    if (!api.data.fetch_conference_calls.output)
+        return;
+    const notifyConfUtils = imports["sn_uib_notify.NotifyConferenceUxfClientUtil"]();
+    const COMPLETED_CALL_INDEX = api.data.fetch_conference_calls.output.conferenceCallTypeIndex.COMPLETED;
+    const allConferenceCalls = api.data.fetch_conference_calls.output.calls;
+    const allCompletedConfCalls = allConferenceCalls[COMPLETED_CALL_INDEX].callRecords;
+
+    const conferenceCalls = api.state.conferenceCalls;
+    if (!conferenceCalls)
+        return;
+    const completedConfCallsCount = conferenceCalls[COMPLETED_CALL_INDEX].callRecords.length;
+
+    if (event && event.context && event.context.item && event.context.item.index === COMPLETED_CALL_INDEX) {
+        conferenceCalls[COMPLETED_CALL_INDEX].callRecords = allCompletedConfCalls.slice(0, completedConfCallsCount + notifyConfUtils.DEFAULT_NO_OF_CARDS_TO_LOAD);
+    }
+
+    if (conferenceCalls[COMPLETED_CALL_INDEX].callRecords.length === allCompletedConfCalls.length)
+        api.setState("hideLoadMore", true);
+    api.setState("conferenceCalls", [...conferenceCalls]);
+}]]></script>
+        <script_api_version>2.0.0</script_api_version>
+        <sys_class_name>sys_ux_client_script</sys_class_name>
+        <sys_created_by>system</sys_created_by>
+        <sys_created_on>2025-12-16 09:16:44</sys_created_on>
+        <sys_id>a3b4eb5e2bb172505bfbf6ccce91bfff</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Load more handler</sys_name>
+        <sys_package display_value="MS AI PoC" source="x_mukl_ms_ai_poc">44f512472b28ba105bfbf6ccce91bf21</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="MS AI PoC">44f512472b28ba105bfbf6ccce91bf21</sys_scope>
+        <sys_update_name>sys_ux_client_script_a3b4eb5e2bb172505bfbf6ccce91bfff</sys_update_name>
+        <sys_updated_by>system</sys_updated_by>
+        <sys_updated_on>2025-12-16 09:16:44</sys_updated_on>
+        <target>macroponent</target>
+        <type>default</type>
+    </sys_ux_client_script>
+</record_update>

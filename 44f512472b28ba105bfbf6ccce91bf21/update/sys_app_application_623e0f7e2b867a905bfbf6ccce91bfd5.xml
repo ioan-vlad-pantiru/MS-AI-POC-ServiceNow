@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_app_application">
+    <sys_app_application action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <category display_value="Custom Applications">e0355b31ef303000a61d5a3615c0fb78</category>
+        <description/>
+        <device_type>browser</device_type>
+        <hint/>
+        <name>Agent Conversation</name>
+        <order>100</order>
+        <roles>x_mukl_ms_ai_poc.agent_conversation_user</roles>
+        <sys_class_name>sys_app_application</sys_class_name>
+        <sys_created_by>vlad.pantiru@computacenter.com</sys_created_by>
+        <sys_created_on>2025-12-30 07:11:02</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>623e0f7e2b867a905bfbf6ccce91bfd5</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Agent Conversation</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="MS AI PoC" source="x_mukl_ms_ai_poc">44f512472b28ba105bfbf6ccce91bf21</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="MS AI PoC">44f512472b28ba105bfbf6ccce91bf21</sys_scope>
+        <sys_update_name>sys_app_application_623e0f7e2b867a905bfbf6ccce91bfd5</sys_update_name>
+        <sys_updated_by>vlad.pantiru@computacenter.com</sys_updated_by>
+        <sys_updated_on>2025-12-30 07:11:02</sys_updated_on>
+        <title>Agent Conversation</title>
+        <view_name/>
+    </sys_app_application>
+</record_update>

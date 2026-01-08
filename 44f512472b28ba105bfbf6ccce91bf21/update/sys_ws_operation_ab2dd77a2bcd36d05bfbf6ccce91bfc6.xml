@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ws_operation">
+    <sys_ws_operation action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <consumes>application/json,application/xml,text/xml</consumes>
+        <consumes_customized>false</consumes_customized>
+        <default_operation_uri>/api/x_mukl_ms_ai_poc/agent_api/knowledge</default_operation_uri>
+        <enforce_acl/>
+        <http_method>GET</http_method>
+        <name>Search Knowledge</name>
+        <operation_script><![CDATA[/**
+ * ServiceNow Scripted REST API - Search Knowledge Base (FINAL VERSION)
+ * 
+ * HTTP Method: GET
+ * Path: /knowledge
+ * 
+ * This version prioritizes individual word matching with relevance scoring
+ * to handle queries like "password reset" matching "How to reset your password"
+ */
+
+(function process(/*RESTAPIRequest*/ request, /*RESTAPIResponse*/ response) {
+  try {
+    // Ensure searchQuery is a string
+    var searchQuery = String(request.queryParams.query || "");
+    var limit = parseInt(request.queryParams.limit || 5);
+
+    if (!searchQuery || searchQuery.length === 0) {
+      response.setStatus(400);
+      response.setBody({
+        success: false,
+        error: "query parameter is required",
+      });
+      return;
+    }
+
+    var articles = [];
+    var foundSysIds = {};
+
+    // Extract keywords from query
+    var words = searchQuery.toLowerCase()
+      .replace(/[^\w\s]/g, " ")
+      .split(/\s+/)
+      .filter(function(word) { return word.length > 2; });
+
+    gs.info("KB Search: Query '" + searchQuery + "' -> Keywords: " + words.join(", "));
+
+    if (words.length === 0) {
+      response.setStatus(200);
+      response.setBody({
+        success: true,
+        count: 0,
+        articles: [],
+        original_query: searchQuery,
+      });
+      return;
+    }
+
+    // Search strategy: Match articles containing ANY of the keywords
+    var gr = new GlideRecord("kb_knowledge");
+    gr.addQuery("workflow_state", "published");
+
+    // Build OR query for all keywords across title and text
+    var qc = gr.addQuery("short_description", "CONTAINS", words[0]);
+    qc.addOrCondition("text", "CONTAINS", words[0]);
+
+    for (var i = 1; i < words.length && i < 10; i++) {
+      qc.addOrCondition("short_description", "CONTAINS", words[i]);
+      qc.addOrCondition("text", "CONTAINS", words[i]);
+    }
+
+    gr.setLimit(limit * 5); // Get more results for better scoring
+    gr.query();
+
+    gs.info("KB Search: Found " + gr.getRowCount() + " candidate articles");
+
+    // Process results and calculate relevance
+    var candidateArticles = [];
+    
+    while (gr.next()) {
+      var sysId = gr.getValue("sys_id");
+      if (!foundSysIds[sysId]) {
+        foundSysIds[sysId] = true;
+
+        // Get article text for scoring
+        var title = String(gr.getValue("short_description") || "").toLowerCase();
+        var text = String(gr.getValue("text") || "").toLowerCase();
+        var fullText = title + " " + text;
+
+        // Calculate relevance score
+        var titleMatches = 0;
+        var textMatches = 0;
+        var exactPhraseInTitle = title.indexOf(searchQuery.toLowerCase()) !== -1;
+        var exactPhraseInText = text.indexOf(searchQuery.toLowerCase()) !== -1;
+
+        // Count keyword matches
+        for (var j = 0; j < words.length; j++) {
+          if (title.indexOf(words[j]) !== -1) {
+            titleMatches++;
+          }
+          if (fullText.indexOf(words[j]) !== -1) {
+            textMatches++;
+          }
+        }
+
+        // Calculate score:
+        // - Exact phrase in title: +100 points
+        // - Exact phrase in text: +50 points
+        // - Each keyword in title: +30 points
+        // - Each keyword in text: +10 points
+        var score = 0;
+        if (exactPhraseInTitle) score += 100;
+        if (exactPhraseInText) score += 50;
+        score += titleMatches * 30;
+        score += textMatches * 10;
+
+        // Normalize to 0-100
+        var maxPossibleScore = 100 + 50 + (words.length * 40);
+        var normalizedScore = Math.min(100, Math.round((score / maxPossibleScore) * 100));
+
+        candidateArticles.push({
+          sys_id: sysId,
+          number: gr.getValue("number"),
+          short_description: gr.getValue("short_description"),
+          text: gr.getValue("text"),
+          article_type: gr.getDisplayValue("article_type") || "",
+          view_count: parseInt(gr.getValue("sys_view_count") || 0),
+          created_on: gr.getValue("sys_created_on") || "",
+          kb_category: gr.getDisplayValue("kb_category") || "",
+          relevance_score: normalizedScore,
+          title_matches: titleMatches,
+          text_matches: textMatches,
+        });
+      }
+    }
+
+    // Sort by relevance score (descending), then by view count
+    candidateArticles.sort(function(a, b) {
+      if (b.relevance_score !== a.relevance_score) {
+        return b.relevance_score - a.relevance_score;
+      }
+      return b.view_count - a.view_count;
+    });
+
+    // Take top N articles
+    for (var k = 0; k < candidateArticles.length && k < limit; k++) {
+      articles.push(candidateArticles[k]);
+    }
+
+    gs.info("KB Search: Returning " + articles.length + " articles");
+
+    // Set response
+    response.setStatus(200);
+    response.setBody({
+      success: true,
+      count: articles.length,
+      articles: articles,
+      original_query: searchQuery,
+    });
+  } catch (e) {
+    gs.error("Knowledge Base Search Error: " + e.message);
+    response.setStatus(500);
+    response.setBody({
+      success: false,
+      error: e.message,
+      stack: e.stack || "No stack trace available",
+    });
+  }
+})(request, response);
+
+]]></operation_script>
+        <operation_uri>/api/x_mukl_ms_ai_poc/v1/agent_api/knowledge</operation_uri>
+        <produces>application/json,application/xml,text/xml</produces>
+        <produces_customized>false</produces_customized>
+        <relative_path>/knowledge</relative_path>
+        <request_example/>
+        <requires_acl_authorization>true</requires_acl_authorization>
+        <requires_authentication>true</requires_authentication>
+        <requires_snc_internal_role>true</requires_snc_internal_role>
+        <short_description/>
+        <sys_class_name>sys_ws_operation</sys_class_name>
+        <sys_created_by>vlad.pantiru@computacenter.com</sys_created_by>
+        <sys_created_on>2025-11-10 15:14:06</sys_created_on>
+        <sys_id>ab2dd77a2bcd36d05bfbf6ccce91bfc6</sys_id>
+        <sys_mod_count>6</sys_mod_count>
+        <sys_name>Search Knowledge</sys_name>
+        <sys_package display_value="MS AI PoC" source="x_mukl_ms_ai_poc">44f512472b28ba105bfbf6ccce91bf21</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="MS AI PoC">44f512472b28ba105bfbf6ccce91bf21</sys_scope>
+        <sys_update_name>sys_ws_operation_ab2dd77a2bcd36d05bfbf6ccce91bfc6</sys_update_name>
+        <sys_updated_by>vlad.pantiru@computacenter.com</sys_updated_by>
+        <sys_updated_on>2025-12-22 09:12:40</sys_updated_on>
+        <web_service_definition display_value="Agent API">90999b362bcd36d05bfbf6ccce91bf98</web_service_definition>
+        <web_service_version display_value="v1">965dde189706f6508d2abcfce053afc3</web_service_version>
+    </sys_ws_operation>
+</record_update>

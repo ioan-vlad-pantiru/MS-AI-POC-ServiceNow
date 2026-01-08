@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_client_script">
+    <sys_ux_client_script action="INSERT_OR_UPDATE">
+        <controller_preset/>
+        <includes/>
+        <macroponent display_value="User Contact Card SNC">9fb4eb5e2bb172505bfbf6ccce91bfbd</macroponent>
+        <name>Open CTI</name>
+        <preset/>
+        <required_translations>[]</required_translations>
+        <script><![CDATA[function handler({
+    api,
+    event,
+    helpers,
+    imports
+}) {
+    var number = event.payload.item.label,
+        configValue = api.data.query_default_call_config.output.data.GlideRecord_Query.sys_properties._results[0].value.value,
+        computerTelephonyIntegration = 'CTI',
+        isOpenFrameConfigValid = false,
+        recordOpenCall = "RECORD#OPEN_CALL",
+        navigate = "NAV_ITEM_SELECTED";
+
+    if (api.context.props.isCtiEnabled === true)
+        isOpenFrameConfigValid = true;
+
+    if (configValue === computerTelephonyIntegration) {
+        if (isOpenFrameConfigValid) {
+            let table = api.context.props.table,
+                sysId = api.context.props.recordSysId,
+                source = "form_field";
+            api.emit(recordOpenCall, {
+                "route": "cti",
+                "fields": {
+                    "opened": true
+                },
+                "iconSelected": true,
+                "params": {
+                    "number": number,
+                    "sysId": sysId,
+                    "table": table,
+                    "source": source
+                }
+            });
+            return;
+        } else {
+            console.log("CTI is not configured properly or logged-in user does not have the necessary roles");
+        }
+    }
+
+    let url = `tel:${number}`;
+    api.emit(navigate, {
+        "external": {
+            "url": url
+        }
+    });
+}]]></script>
+        <script_api_version>2.0.0</script_api_version>
+        <sys_class_name>sys_ux_client_script</sys_class_name>
+        <sys_created_by>system</sys_created_by>
+        <sys_created_on>2025-12-16 09:16:44</sys_created_on>
+        <sys_id>2bb4eb5e2bb172505bfbf6ccce91bfe1</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Open CTI</sys_name>
+        <sys_package display_value="MS AI PoC" source="x_mukl_ms_ai_poc">44f512472b28ba105bfbf6ccce91bf21</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="MS AI PoC">44f512472b28ba105bfbf6ccce91bf21</sys_scope>
+        <sys_update_name>sys_ux_client_script_2bb4eb5e2bb172505bfbf6ccce91bfe1</sys_update_name>
+        <sys_updated_by>system</sys_updated_by>
+        <sys_updated_on>2025-12-16 09:16:44</sys_updated_on>
+        <target>macroponent</target>
+        <type>default</type>
+    </sys_ux_client_script>
+</record_update>

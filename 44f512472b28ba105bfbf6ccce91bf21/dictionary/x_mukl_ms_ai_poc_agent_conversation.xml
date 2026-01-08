@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element db_object_id="fe3cc3fa2b867a905bfbf6ccce91bfa0" label="Agent Conversation" max_length="40" name="x_mukl_ms_ai_poc_agent_conversation" type="collection">
+        <element label="Message" max_length="4000" name="message" type="string"/>
+        <element label="Session ID" max_length="40" name="session_id" type="string"/>
+        <element label="Speaker" max_length="40" name="speaker" type="string"/>
+    </element>
+</database>

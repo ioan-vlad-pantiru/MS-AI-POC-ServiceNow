@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_mukl_ms_ai_poc.AgentSkills</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description/>
+        <mobile_callable>false</mobile_callable>
+        <name>AgentSkills</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var AgentSkills = Class.create();
+AgentSkills.prototype = {
+    initialize: function() {},
+
+    // --- 1. THE MANIFEST ---
+    getManifest: function() {
+        return "TOOLS AVAILABLE (Reply with 'EXECUTE: <ToolName> <Args>' to use):\n" +
+               "- getMyIncidents: Lists the user's active incidents. (No args required)\n" +
+               "- searchKB: Searches Knowledge Base articles. (Arg: Search Query)\n" +
+               "- getCatalogItems: Searches Service Catalog for items/forms. (Arg: Search Query)\n" +
+               "- checkSystemStatus: Checks the status of critical business services. (No args required)";
+    },
+
+    // --- 2. THE SKILLS ---
+
+    /* Skill: Get Incidents (FIXED SIGNATURE) */
+    // Added 'args' as the first parameter so 'userId' lands correctly in the second spot
+    getMyIncidents: function(args, userId) {
+        
+        // Debugging: Ensure we have a valid user ID now
+        if (!userId) return "Error: No User ID provided to tool.";
+
+        var gr = new GlideRecordSecure('incident');
+        // Strict Filter: Caller IS Me OR Assigned To IS Me
+        var qc = gr.addQuery('caller_id', userId);
+        qc.addOrCondition('assigned_to', userId);
+        
+        gr.addActiveQuery();
+        gr.orderByDesc('sys_created_on');
+        gr.setLimit(5);
+        gr.query();
+
+        var list = [];
+        while (gr.next()) {
+            list.push({
+                number: gr.getValue('number'),
+                summary: gr.getValue('short_description'),
+                state: gr.getDisplayValue('state'),
+                priority: gr.getDisplayValue('priority'), // Added Priority for better context
+                updated: gr.getValue('sys_updated_on')
+            });
+        }
+        
+        if (list.length === 0) {
+            return "No active incidents found for user " + userId + ".";
+        }
+        
+        return JSON.stringify(list);
+    },
+
+    /* Skill: Search Knowledge Base */
+    searchKB: function(query, userId) {
+        if (!query) return "Error: No search query provided.";
+        var gr = new GlideRecordSecure('kb_knowledge');
+        gr.addQuery('workflow_state', 'published');
+        gr.addQuery('short_description', 'CONTAINS', query).addOrCondition('text', 'CONTAINS', query);
+        gr.setLimit(3);
+        gr.query();
+
+        var list = [];
+        while (gr.next()) {
+            list.push({
+                number: gr.getValue('number'),
+                title: gr.getValue('short_description'),
+                link: gs.getProperty('glide.servlet.uri') + 'kb_view.do?sys_kb_id=' + gr.getUniqueValue()
+            });
+        }
+        return list.length ? JSON.stringify(list) : "No relevant articles found for '" + query + "'.";
+    },
+
+    /* Skill: Search Catalog */
+    getCatalogItems: function(query) {
+        if (!query) return "Error: No search query provided.";
+        var gr = new GlideRecordSecure('sc_cat_item');
+        gr.addActiveQuery();
+        gr.addQuery('name', 'CONTAINS', query);
+        gr.setLimit(3);
+        gr.query();
+
+        var list = [];
+        while (gr.next()) {
+            list.push({
+                name: gr.getValue('name'),
+                price: gr.getDisplayValue('price'),
+                link: gs.getProperty('glide.servlet.uri') + 'sp?id=sc_cat_item&sys_id=' + gr.getUniqueValue()
+            });
+        }
+        return list.length ? JSON.stringify(list) : "No catalog items found for '" + query + "'.";
+    },
+
+    /* Skill: Check System Status */
+    checkSystemStatus: function() {
+        return JSON.stringify([
+            { service: "Email", status: "Operational" },
+            { service: "ERP", status: "Degraded Performance" },
+            { service: "VPN", status: "Operational" }
+        ]);
+    },
+
+    /* Helper: User Context */
+    getUserContext: function(userId) {
+        var gr = new GlideRecord('sys_user');
+        if (gr.get(userId)) {
+            return "User: " + gr.getValue('name') + " | Location: " + gr.getDisplayValue('location');
+        }
+        return "Unknown User";
+    },
+
+    type: 'AgentSkills'
+};]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>vlad.pantiru@computacenter.com</sys_created_by>
+        <sys_created_on>2025-12-30 06:57:25</sys_created_on>
+        <sys_id>94fa477a2b867a905bfbf6ccce91bfea</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_name>AgentSkills</sys_name>
+        <sys_package display_value="MS AI PoC" source="x_mukl_ms_ai_poc">44f512472b28ba105bfbf6ccce91bf21</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="MS AI PoC">44f512472b28ba105bfbf6ccce91bf21</sys_scope>
+        <sys_update_name>sys_script_include_94fa477a2b867a905bfbf6ccce91bfea</sys_update_name>
+        <sys_updated_by>vlad.pantiru@computacenter.com</sys_updated_by>
+        <sys_updated_on>2025-12-30 09:07:45</sys_updated_on>
+    </sys_script_include>
+</record_update>

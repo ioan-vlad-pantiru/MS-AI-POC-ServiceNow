@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ux_client_script">
+    <sys_ux_client_script action="INSERT_OR_UPDATE">
+        <controller_preset/>
+        <includes>c59b03fa777121103da5e297cd5a99ac</includes>
+        <macroponent display_value="Conference participants SNC">14b4675e2bb172505bfbf6ccce91bfba</macroponent>
+        <name>Update conference calls on AMB event</name>
+        <preset/>
+        <required_translations>[]</required_translations>
+        <script><![CDATA[/**
+ * @param {params} params
+ * @param {api} params.api
+ * @param {any} params.event
+ * @param {any} params.imports
+ * @param {ApiHelpers} params.helpers
+ */
+function handler({
+    api,
+    event,
+    helpers,
+    imports
+}) {
+    const notifyConfUtils = imports["sn_uib_notify.NotifyConferenceUxfClientUtil"]();
+    const eventData = event.payload.data;
+    if (event.elementId === "conference_calls_watcher" && event.name === "RECORD_WATCHER#MESSAGE_RECEIVED") {
+        let confDetails = api.state.confDetails;
+        if (eventData.action === "change" && eventData.operation === "update") {
+            if (Array.isArray(eventData.changes) && eventData.changes.indexOf("active") !== -1) {
+                const conferenceSysId = eventData.sys_id;
+                if (conferenceSysId == confDetails.callID) {
+                    if (eventData.record && eventData.record.active && eventData.record.active.value === "false") {
+                        confDetails.active = false;
+                        confDetails.callDuration = eventData.record.duration.value.split(" ")[1];
+                        api.setState("confDetails", { ...confDetails
+                        });
+                        if (api.state.isLoading)
+                            api.setState("isLoading", false);
+                    }
+                }
+            }
+        }
+    } else if (event.elementId === "participant_session_watcher" && event.name === "RECORD_WATCHER#MESSAGE_RECEIVED") {
+        let loggedInUserActiveParticipantSessionsPerCall = api.state.loggedInUserActiveParticipantSessionsPerCall;
+        if (Array.isArray(eventData.changes) && eventData.changes.indexOf("active") !== -1) {
+            const sessionID = eventData.sys_id;
+            if (eventData.record && eventData.record.active && eventData.record.active.value === "true") {
+                const callID = api.context.props.confId;
+                if (!loggedInUserActiveParticipantSessionsPerCall[callID])
+                    loggedInUserActiveParticipantSessionsPerCall[callID] = {};
+                loggedInUserActiveParticipantSessionsPerCall[callID][sessionID] = null;
+            } else {
+                for (let callID in loggedInUserActiveParticipantSessionsPerCall) {
+                    if (loggedInUserActiveParticipantSessionsPerCall[callID][sessionID] === null) {
+                        delete loggedInUserActiveParticipantSessionsPerCall[callID][sessionID];
+                    }
+                }
+            }
+            const callID = api.context.props.confId;
+            if (loggedInUserActiveParticipantSessionsPerCall[callID]) {
+                api.setState("disableJoinCallButton", Object.keys(loggedInUserActiveParticipantSessionsPerCall[callID]).length !== 0);
+            }
+            api.setState("loggedInUserActiveParticipantSessionsPerCall", { ...loggedInUserActiveParticipantSessionsPerCall
+            });
+        }
+    }
+}]]></script>
+        <script_api_version>2.0.0</script_api_version>
+        <sys_class_name>sys_ux_client_script</sys_class_name>
+        <sys_created_by>system</sys_created_by>
+        <sys_created_on>2025-12-16 09:16:33</sys_created_on>
+        <sys_id>b8b4a75e2bb172505bfbf6ccce91bf53</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Update conference calls on AMB event</sys_name>
+        <sys_package display_value="MS AI PoC" source="x_mukl_ms_ai_poc">44f512472b28ba105bfbf6ccce91bf21</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="MS AI PoC">44f512472b28ba105bfbf6ccce91bf21</sys_scope>
+        <sys_update_name>sys_ux_client_script_b8b4a75e2bb172505bfbf6ccce91bf53</sys_update_name>
+        <sys_updated_by>system</sys_updated_by>
+        <sys_updated_on>2025-12-16 09:16:33</sys_updated_on>
+        <target>macroponent</target>
+        <type>default</type>
+    </sys_ux_client_script>
+</record_update>

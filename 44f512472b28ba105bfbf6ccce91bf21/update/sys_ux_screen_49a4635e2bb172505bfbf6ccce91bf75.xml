@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_ux_screen">
+    <sys_ux_screen action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <app_config display_value="Service Operations Workspace">4d69d0ed73c4301045216238edf6a7ea</app_config>
+        <description/>
+        <disable_auto_reflow>false</disable_auto_reflow>
+        <disable_interoperable>false</disable_interoperable>
+        <event_mappings>[
+    {
+        "eventMappingId": "claakkaaddaaddncddbhhsueeornbmz",
+        "isConfiguration": false,
+        "offRowStorageId": null,
+        "sourceEventApiName": "x_mukl_ms_ai_poc.OPEN_MODAL_HANDLER_RELAY_09a4635e2bb172505bfbf6ccce91bf42",
+        "sourceEventCorrelationId": null,
+        "sourceEventDefinition": {
+            "apiName": "x_mukl_ms_ai_poc.OPEN_MODAL_HANDLER_RELAY_09a4635e2bb172505bfbf6ccce91bf42",
+            "id": null,
+            "type": "UXEVENT"
+        },
+        "sourceEventSysId": null,
+        "targets": [
+            {
+                "broker": null,
+                "clientScript": null,
+                "conditional": null,
+                "declarativeAction": null,
+                "event": {
+                    "apiName": "sn_sow_on_call.OPEN_MODAL_HANDLER",
+                    "payload": {
+                        "container": {
+                            "fieldsValues": {
+                                "binding": {
+                                    "address": [
+                                        "fieldsValues"
+                                    ]
+                                },
+                                "type": "EVENT_PAYLOAD_BINDING"
+                            }
+                        },
+                        "type": "MAP_CONTAINER"
+                    },
+                    "sysId": "1d08bedd978f1110669dfe8c1253afca"
+                },
+                "operation": null,
+                "targetId": "claakkaaddaaddnbddbhhsgaaumlvnjj",
+                "type": "EVENT"
+            }
+        ]
+    },
+    {
+        "eventMappingId": "clajjkiibqhaacclaaddbhhsfffksqbjd",
+        "isConfiguration": false,
+        "offRowStorageId": null,
+        "sourceEventApiName": "x_mukl_ms_ai_poc.OPEN_DEVICE_DRILLDOWN_MODAL_RELAY_09a4635e2bb172505bfbf6ccce91bf42",
+        "sourceEventCorrelationId": null,
+        "sourceEventDefinition": {
+            "apiName": "x_mukl_ms_ai_poc.OPEN_DEVICE_DRILLDOWN_MODAL_RELAY_09a4635e2bb172505bfbf6ccce91bf42",
+            "id": null,
+            "type": "UXEVENT"
+        },
+        "sourceEventSysId": null,
+        "targets": [
+            {
+                "broker": null,
+                "clientScript": null,
+                "conditional": null,
+                "declarativeAction": null,
+                "event": {
+                    "apiName": "sn_sow_on_call.OPEN_DEVICE_DRILLDOWN_MODAL",
+                    "payload": {
+                        "container": {
+                            "deviceInfo": {
+                                "binding": {
+                                    "address": [
+                                        "deviceInfo"
+                                    ]
+                                },
+                                "type": "EVENT_PAYLOAD_BINDING"
+                            }
+                        },
+                        "type": "MAP_CONTAINER"
+                    },
+                    "sysId": "ccd189b5b8831110f877661228345695"
+                },
+                "operation": null,
+                "targetId": "clajjkiibqgaacckzddbhhshhkurisnee",
+                "type": "EVENT"
+            }
+        ]
+    },
+    {
+        "eventMappingId": "claccfffjjqnaajjteeddbhhsggrthhcvpcc",
+        "isConfiguration": false,
+        "offRowStorageId": null,
+        "sourceEventApiName": "x_mukl_ms_ai_poc.ONCALL_ESCALATION_DETAILS_REFRESH_RELAY_09a4635e2bb172505bfbf6ccce91bf42",
+        "sourceEventCorrelationId": null,
+        "sourceEventDefinition": {
+            "apiName": "x_mukl_ms_ai_poc.ONCALL_ESCALATION_DETAILS_REFRESH_RELAY_09a4635e2bb172505bfbf6ccce91bf42",
+            "id": null,
+            "type": "UXEVENT"
+        },
+        "sourceEventSysId": null,
+        "targets": [
+            {
+                "broker": null,
+                "clientScript": null,
+                "conditional": null,
+                "declarativeAction": null,
+                "event": null,
+                "operation": {
+                    "dataBrokerId": "fd93776c87e25110a4b9ca29dabb3568",
+                    "operationName": "REFRESH",
+                    "parentResourceId": "oncall_escalation_details",
+                    "payload": {
+                        "type": "JSON_LITERAL",
+                        "value": {}
+                    }
+                },
+                "targetId": "claccfffjjqmaajjtddddbhhsaaaaadddaaccl",
+                "type": "DATABROKER_OP"
+            }
+        ]
+    }
+]</event_mappings>
+        <macroponent display_value="On-call Escalations default subpage default">09a4635e2bb172505bfbf6ccce91bf42</macroponent>
+        <macroponent_config>{
+    "bare": {
+        "type": "JSON_LITERAL",
+        "value": true
+    },
+    "headerLevel": {
+        "type": "JSON_LITERAL",
+        "value": "1"
+    },
+    "headingOnlyVisibleToScreenReaders": {
+        "type": "JSON_LITERAL",
+        "value": false
+    },
+    "interceptNotifications": {
+        "type": "JSON_LITERAL",
+        "value": false
+    },
+    "label": {
+        "type": "TRANSLATION_LITERAL",
+        "value": {
+            "code": null,
+            "comment": "",
+            "message": ""
+        }
+    },
+    "propagateNotifications": {
+        "type": "JSON_LITERAL",
+        "value": true
+    },
+    "scrollable": {
+        "type": "JSON_LITERAL",
+        "value": "y"
+    }
+}</macroponent_config>
+        <name>On-call Escalations default subpage default</name>
+        <order>0</order>
+        <parent_macroponent display_value="On-call Escalations default">1394ef1e2bb172505bfbf6ccce91bf45</parent_macroponent>
+        <required_translations>[ ]</required_translations>
+        <rollback_screen/>
+        <screen_condition/>
+        <screen_type display_value="On-call Escalations default subpage">01a4635e2bb172505bfbf6ccce91bf29</screen_type>
+        <sys_class_name>sys_ux_screen</sys_class_name>
+        <sys_created_by>system</sys_created_by>
+        <sys_created_on>2025-12-16 09:16:18</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>49a4635e2bb172505bfbf6ccce91bf75</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>On-call Escalations default subpage default</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="MS AI PoC" source="x_mukl_ms_ai_poc">44f512472b28ba105bfbf6ccce91bf21</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="MS AI PoC">44f512472b28ba105bfbf6ccce91bf21</sys_scope>
+        <sys_update_name>sys_ux_screen_49a4635e2bb172505bfbf6ccce91bf75</sys_update_name>
+        <sys_updated_by>system</sys_updated_by>
+        <sys_updated_on>2025-12-16 09:16:18</sys_updated_on>
+    </sys_ux_screen>
+    <sys_translated_text action="delete_multiple" query="documentkey=49a4635e2bb172505bfbf6ccce91bf75"/>
+</record_update>
